@@ -5,6 +5,7 @@
 // and what moves with them). Android's adaptive icon takes the scene as its background layer and the mark as
 // its foreground. 100×100 viewBox, like brand.mjs.
 import { letters as outline, THEMES, cloud } from './brand.mjs'
+import { WEATHER } from './weather-icon.mjs'
 
 const SLATE = '#0f151b', INK = '#f6f8fc', GOLD = '#ffd98a', DEEP_GOLD = '#a86e00'
 const L = outline()
@@ -22,13 +23,6 @@ const snow = fill => SNOW.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r
 const snowLine = fill => `<path d="M0 100V86q25-7 50 0t50-2v16z" fill="${fill}"/>`
 const dots = (n, mid) => [30, 40, 50, 60, 70].map(x => `<circle cx="${x}" cy="80" r="3" fill="${x === 50 ? mid : n}"/>`).join('')
 const sun = fill => `<circle cx="77" cy="25" r="14" fill="${fill}"/>`
-// "Wetter" (owner, 2026-11-28, his sketch): a wide, flat cloud, 64 by 32, on a straight base with a rounded right
-// end; the left end one puff whose bottom touches the base line (no step); the base one path ending in its own
-// arc (no seam where shapes would meet at a point); the sun a third of the tile, rising behind the top right. All
-// 10 % up around the motif's centre: still 13.75 units from every edge, inside Android's round mask too
-const flatUp = s => `<g transform="translate(49.5 49.75) scale(1.1) translate(-49.5 -49.75)">${s}</g>`
-const flatSun = fill => flatUp(`<circle cx="64" cy="42" r="16.5" fill="${fill}"/>`)
-const flatCloud = fill => flatUp(`<g fill="${fill}"><circle cx="27" cy="64" r="10"/><path d="M27 74H75a7 7 0 0 0 0-14H27z"/><circle cx="46" cy="56" r="14"/><circle cx="63" cy="59" r="11"/></g>`)
 const vgrad = (id, stops) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${stops.map((c, i) => `<stop offset="${(i / (stops.length - 1)).toFixed(2)}" stop-color="${c}"/>`).join('')}</linearGradient>`
 const GLOW = '<radialGradient id="glow" cx="50%" cy="-10%" r="82%"><stop offset="0" stop-color="#ffe4a6" stop-opacity=".95"/><stop offset=".3" stop-color="#ffd36f" stop-opacity=".42"/><stop offset=".65" stop-color="#ffcc5c" stop-opacity=".1"/><stop offset="1" stop-color="#ffcc5c" stop-opacity="0"/></radialGradient>'
 const white = (o = {}) => letters('#fff', '#fff', o)
@@ -52,10 +46,7 @@ export const ICONS = [
     icon: [ridge('#1e2833', '#2b3744') + halfSun(GOLD), letters(INK, GOLD, { dy: -15, scale: 0.84 })],
     dark: [ridge('#262f39', '#333d48') + halfSun(GOLD), letters(INK, GOLD, { dy: -15, scale: 0.84 })],
     tinted: [ridge('#3a3a3a', '#555') + halfSun('#cfcfcf'), white({ dy: -15, scale: 0.84 })] },
-  { id: 'weather', bg: SLATE,
-    icon: [flatSun(GOLD), flatCloud(INK)],
-    dark: [flatSun(GOLD), flatCloud('#dfe5ee')],
-    tinted: [flatSun('#9a9a9a'), flatCloud('#fff')] },
+  WEATHER, // weather-icon.mjs
   { id: 'dots', bg: SLATE,
     icon: ['', letters(INK, GOLD, { dy: -6 }) + dots('rgba(226,234,247,.45)', GOLD)],
     dark: ['', letters(INK, GOLD, { dy: -6 }) + dots('rgba(226,234,247,.45)', GOLD)],
