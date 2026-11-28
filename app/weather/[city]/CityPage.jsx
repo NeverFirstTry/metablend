@@ -20,14 +20,16 @@ const wholeDelta = (d, unit) => {
 
 // One city in the visitor's language and unit. The server renders it in English for
 // search engines; the URL stays the same in every language.
-export default function CityPage({ slug, name: englishName, country, consensus, condition, sourceCount, topWeights, others, outlook }) {
+// rainNow: half the sources this page shows report precipitation right now (page.js); only then does the
+// outlook sentence say "it is raining" (lib/outlook/text.js)
+export default function CityPage({ slug, name: englishName, country, consensus, condition, sourceCount, topWeights, others, outlook, rainNow = false }) {
   const lang = useLang()
   const unit = useUnit()
   const fmt = tempFormatter(unit)
   const name = cityName(slug, lang, englishName)
   const todayLocal = outlook?.nowLocal?.slice(0, 10)
   const words = { todayLocal, fmtTemp: fmt, fmtSpan: spanFormatter(unit) }
-  const today = outlook ? headlineText(lang, 'today', outlook.headlines?.today, words) : null
+  const today = outlook ? headlineText(lang, 'today', outlook.headlines?.today, { ...words, rainNow }) : null
   const tomorrow = outlook ? headlineText(lang, 'tomorrow', outlook.headlines?.tomorrow, words) : null
   const week = outlook?.days ?? []
   const weekday = d => formatCalendarDate(d, lang, { weekday: 'short', month: 'short', day: 'numeric' })

@@ -5,6 +5,13 @@ All notable changes to MetaBlend. Format loosely follows
 
 ## 2026-11-28
 
+### Fixed: the headline says "it is raining" only when it is
+- Today's headline read "Rain now, easing around 01:00" ("Es regnet, lässt gegen 01:00 nach") whenever the current hour's rain chance was 50% or more, also at 51% with half the sources dry, and it could stand directly above "Dry for the next 2 hours" (Sydney, 29 November). It now says so only when the present confirms it: at least half the sources report precipitation right now, or short-range models have the current quarter of an hour wet. Otherwise it reads "Rain likely 00:00-01:00 today" ("Regen wahrscheinlich heute 00:00-01:00"), the sentence a later rain window already had.
+- Where no short-range model covers a place, the two-hour line is one coarse model's estimate. Its "Dry for the next 2 hours" is no longer shown while the headline calls rain within those two hours.
+- A city page's outlook sentence follows the same rule by the sources it shows, the morning briefing by short-range models.
+- No new texts. /api/outlook: a "rain now" headline also carries its window (from, to), nothing removed.
+- Open-Meteo: no change.
+
 ### Changed: the "Wetter" app icon
 - The "Wetter" choice among the app icons is a wide, flat white cloud with a large gold sun rising behind it, on Slate, with room around it; the old one's cloud nearly touched the edges, its sun was squeezed into the corner and its small letters clashed with the sun's gold. On iPhone with its dark and tinted looks, on Android with its two layers. It reaches phones with the next app build (owner, 28 November).
 
