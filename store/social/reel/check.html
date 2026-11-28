@@ -47,12 +47,12 @@ section > ul { margin-top: 1rem; }
 <main>
   <header>
     <h1>Meta<b>Blend</b> has a new look</h1>
-    <p class="lede">Two reels, English and German, and a Reduce Motion version of each. 1080 × 1920, 60 frames a second, 24 seconds, H.264, no sound. Pictured on 23 November 2026, the newest stage from production as it is. Nothing is posted.</p>
+    <p class="lede">Two reels, English and German, and a Reduce Motion version of each. 1080 × 1920, 60 frames a second, 25.6 seconds, H.264, no sound. Before and Slate pictured on 23 November 2026, the Now stage retaken from production on 28 November. Nothing is posted.</p>
   </header>
 
   <section>
     <h2>The films</h2>
-    <p class="lede">The title alone, then the phone rises in. Before to Slate: only the background. Slate to Now: only what changed. Two close-ups held 2.5 s, the summit page on its Now stage only, the end card held 2 s.</p>
+    <p class="lede">The title alone, then the phone rises in. Before to Slate: only the background, with a line of text. Slate to Now: a line of text, a thin outline around the search row, then only what changed, then the outline around the new place line. Two close-ups held 2.5 s, the summit page on its Now stage only, the end card held 2 s.</p>
     <div class="films">
       <figure>
         <div class="frame"><video controls playsinline preload="metadata" poster="metablend-new-look-en-cover.png" src="metablend-new-look-en.mp4"></video></div>
@@ -86,21 +86,23 @@ section > ul { margin-top: 1rem; }
 
   <section>
     <h2>Contact sheets</h2>
-    <p class="lede">Sixteen frames of each film, taken from the rendered file, with their time and moment.</p>
+    <p class="lede">Twenty frames of each film, taken from the rendered file, with their time and moment.</p>
     <div class="sheets">
-      <figure><img src="contact-sheet-en.png" alt="Sixteen frames of the English film, from the title to the end card" loading="lazy"><figcaption>contact-sheet-en.png</figcaption></figure>
-      <figure><img src="contact-sheet-de.png" alt="Sixteen frames of the German film, from the title to the end card" loading="lazy"><figcaption>contact-sheet-de.png</figcaption></figure>
+      <figure><img src="contact-sheet-en.png" alt="Twenty frames of the English film, from the title to the end card" loading="lazy"><figcaption>contact-sheet-en.png</figcaption></figure>
+      <figure><img src="contact-sheet-de.png" alt="Twenty frames of the German film, from the title to the end card" loading="lazy"><figcaption>contact-sheet-de.png</figcaption></figure>
     </div>
   </section>
 
   <section>
     <h2>What to check</h2>
     <ul>
-      <li>The first close-up is new. Production's forecast no longer has the row of labelled buttons; the place's name opens Change place. The line reads "Tap the place to change it" and "Zum Wechseln auf den Ort tippen".</li>
-      <li>The second close-up is unchanged: "Best day at a glance", "Bester Tag auf einen Blick".</li>
-      <li>The place is Vienna and the summit Schneeberg (Klosterwappen), both from production's answers of 00:38. Before and Slate show the same weather.</li>
-      <li>The end card stays for two seconds: metablend.app, the free line, December for iOS and Android.</li>
-      <li>The cover is the frame at one second, the title alone.</li>
+      <li>New on 28 November: each stage change has a line of text. Before to Slate: "A calmer background. The weather comes first." and "Ruhiger Hintergrund. Das Wetter steht im Mittelpunkt.", on two lines at the size of the close-up lines (on one line it would be about 1,250 px wide, the frame has 800 px for text). Slate to Now: "Fewer buttons, more forecast." and "Weniger Knöpfe, mehr Vorhersage."</li>
+      <li>New: during Slate to Now a thin neutral outline marks the search row before it leaves, and the place line once it stands. Not gold.</li>
+      <li>The film is 25.6 s long (was 24.0 s): Slate is held 1.1 s longer and Now 0.5 s longer, so that each line stands whole for its reading time.</li>
+      <li>The end card: "Coming soon to iOS and Android" and "Bald für iOS und Android".</li>
+      <li>The summit page is retaken from production with the snow fixes. This week is dry on the Schneeberg, so no Week row names what falls: none says "Regen" any more, and none says "Schnee" either.</li>
+      <li>The forecast shows the weather of 23 November (like Before and Slate), the summit page that of 28 November: the forecast's chart starts on a Monday, the summit's week on a Saturday.</li>
+      <li>Both close-ups are unchanged: "Tap the place to change it", "Best day at a glance" and their German lines. The cover is the frame at one second, the title alone.</li>
     </ul>
   </section>
 
@@ -140,10 +142,10 @@ section > ul { margin-top: 1rem; }
   <section>
     <h2>How the pictures were made</h2>
     <dl>
-      <dt>Now</dt><dd>Production as it is, after the tenth deploy (main <code>09bd252a</code>), on 23 November 2026 at 00:38. Its answers were recorded.</dd>
+      <dt>Now</dt><dd>Production as it is on 28 November 2026 (main <code>816fea03</code>, with the snow fixes). The forecast and the first start: today's pages, given the answers recorded on 23 November at 00:38, nothing asked. The summit page: its answers recorded on 28 November at 14:12, which made production ask Open-Meteo once.</dd>
       <dt>Slate</dt><dd>Commit <code>37fb3d5</code> of 7 November, the switch to solid Slate, as a local build.</dd>
       <dt>Before</dt><dd>Commit <code>48603a1</code> of 7 November, the last one whose page wore the weather sky, as a local build. Its sunrise sky is switched on: the sky followed the hour.</dd>
-      <dt>The same weather</dt><dd>Slate and Before were given production's recorded answers and asked nothing themselves; the browser's clock stood still at the recording. App view, dark, German and English. The status bar with 18:41 is drawn on.</dd>
+      <dt>The same weather</dt><dd>Slate and Before were given production's recorded answers of 23 November and asked nothing themselves; the browser's clock stood still at the recording. Their summit pictures show that day's weather, the Now summit pictures show 28 November's. App view, dark, German and English. The status bar with 18:41 is drawn on.</dd>
       <dt>Again</dt><dd><code>scripts/brand/reel-shots.mjs</code> in MetaBlend, <code>scripts/render-new-look.mjs</code> in the Remotion project my-video. The README beside this page has the commands.</dd>
     </dl>
   </section>
