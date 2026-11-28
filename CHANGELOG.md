@@ -5,6 +5,12 @@ All notable changes to MetaBlend. Format loosely follows
 
 ## 2026-11-28
 
+### Fixed: a rainy summit day shows the rain cloud, not the showers cloud
+- The showers icon is a cloud with six short dashes; the snow icon is the same cloud with six dots. At the size of a row in a summit's 7-day forecast the two are almost the same picture, so a day with showers at noon looked like snow beside "94% rain". A day now never keeps the showers cloud beside its word: rain and rain and snow mixed get the rain cloud, snow the snow cloud.
+- A correction to the entry "a summit day's icon agrees with the word beside its chance": the row seen on Ben Nevis had the showers cloud, not a snow cloud.
+- /api/hike keeps its fields. A day's icon can differ from before.
+- Open-Meteo: no change.
+
 ### Changed: the "Wetter" app icon
 - The "Wetter" choice among the app icons is a wide, flat white cloud with a large gold sun rising behind it, on Slate, with room around it; the old one's cloud nearly touched the edges, its sun was squeezed into the corner and its small letters clashed with the sun's gold. On iPhone with its dark and tinted looks, on Android with its two layers. It reaches phones with the next app build (owner, 28 November).
 
