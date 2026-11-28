@@ -263,6 +263,20 @@ try {
       console.log(`  ${lang} forecast: ${(await ev('document.body.innerText')).replace(/\s+/g, ' ').slice(0, 260)}`)
       await save(`forecast-${lang}`, 'forecast', PLACE[lang])
     }
+    // what a tap on the place line opens (stage 3 only): the film's first close-up shows the tap (owner 2026-11-28).
+    // Production has no sheet for it: the name is the button that folds the search block open in the page
+    // (app/HomePage.jsx toggleSearch, #home-search-block). The film's picture says where that block stands.
+    if (want('place') && stage === '3-now') {
+      await open(lang, `/?city=${encodeURIComponent(PLACE[lang])}&app=1`)
+      if (!(await settled(PLACE[lang]))) throw new Error(`${lang}: the forecast for ${PLACE[lang]} did not load`)
+      await ev(`(document.querySelector('button[aria-controls=home-search-block]')?.click(), true)`)
+      await sleep(1500)
+      const block = await ev(`(() => { const b = document.getElementById('home-search-block'); return b && { tall: b.getBoundingClientRect().height, text: b.innerText.replace(/\\s+/g, ' ').slice(0, 220) } })()`)
+      if (!block || block.tall < 40) throw new Error(`${lang}: the place line opened no search block (${JSON.stringify(block)})`)
+      console.log(`  ${lang} place line tapped, the block it opens: ${block.text}`)
+      // the same parts as the forecast: "search" is now the open block, and the film folds one picture into the other
+      await save(`place-open-${lang}`, 'forecast', PLACE[lang])
+    }
     if (want('peak')) {
       await open(lang, `/hike?${PEAK.query}&app=1`)
       if (!(await settled(PEAK.name))) throw new Error(`${lang}: the peak did not load`)

@@ -20,8 +20,8 @@ Two films for Instagram Reels and TikTok, English and German, each also as a Red
 | 2.05 s | The phone rises in, showing Before |
 | 4.7 s | Before to Slate: only the background dissolves, everything else stands still. Its line, until 8.5 s: "A calmer background. The weather comes first." / "Ruhiger Hintergrund. Das Wetter steht im Mittelpunkt." |
 | 8.7 s | Slate to Now. Its line, until 11.9 s: "Fewer buttons, more forecast." / "Weniger Knöpfe, mehr Vorhersage." A thin neutral outline marks the search row |
-| 9.3 s | Only the parts that changed fade out and in, top to bottom; the search row leaves with its outline. From about 10.5 to 11.8 s the outline marks the new place line |
-| 12.1 s | Close-up on the place line, 2.5 s: "Tap the place to change it" / "Zum Wechseln auf den Ort tippen" |
+| 9.3 s | A Magic Move, one thing after another, 0.2 s apart, 1.2 s in all, the screen never empty: the tagline and the search row slide up and go (with the outline); the place line moves up, its refresh and share buttons change into the new ones, the code button goes, the chevron comes; the temperature moves up and turns gold, the tabs restyle, the Current details card grows in; the headline card loses its green and its gold edge. From 10.1 to 11.4 s the outline marks the new place line |
+| 12.1 s | Close-up on the place line, 2.5 s: "Tap the place to change it" / "Zum Wechseln auf den Ort tippen". At 13.3 s a soft neutral disc taps the name, at 13.7 s the search block folds open above it as it does in the app (the search field, Location, Compare, Save), a second tap at 14.6 s, and from 15.0 s it folds away |
 | 16.55 s | Push to the summit page, Week tab, Now only |
 | 18.65 s | Close-up on the best day, 2.5 s: "Best day at a glance" / "Bester Tag auf einen Blick" |
 | 23.05 s | The end card, its words held 2 s: "Coming soon to iOS and Android" / "Bald für iOS und Android" |
@@ -63,6 +63,7 @@ REPLAY=<answers.json> ONLY=forecast,peak node scripts/brand/reel-shots.mjs 2-sla
 REPLAY=<answers.json> ONLY=forecast,peak SKY=dawn node scripts/brand/reel-shots.mjs 1-before ../reel-stage
 ```
 
+- `ONLY=place` (stage 3) pictures the forecast after a tap on the place line, `3-now-place-open-<lang>.png`: production has no sheet for changing the place, the name is a button that folds the search block open in the page. The film folds the forecast's picture into this one and back. Taken on 28 November with the recording of 23 November, nothing asked.
 - The recordings made so far are kept in `recordings/`: `answers-2026-11-23.json` (Vienna, the Schneeberg and their warnings, 23 November 00:38) and `answers-peak-2026-11-28.json` (the Schneeberg, 28 November 14:12).
 - `3-now` alone, after a deploy: `ONLY=forecast,first` with the existing recording asks nothing and keeps the forecast's weather; `ONLY=peak` with a new file records the summit's answers (one summit forecast when the CDN has none). `OUT=<folder>` writes somewhere else first, to look before anything is replaced.
 - With an existing `REPLAY` file a stage asks nothing: an address the recording lacks fails in the page and is named at the end. Production is allowed for `3-now` only, and only with `REPLAY`.
