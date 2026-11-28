@@ -5,6 +5,9 @@ All notable changes to MetaBlend. Format loosely follows
 
 ## 2026-11-28
 
+### Fixed: the Wetter icon's test runs on a plain install
+- Nothing changes for users. `lib/weather-icon.test.js` failed wherever the icon scripts' hand-installed `opentype.js` was missing ("Cannot find module 'opentype.js'", 1,556 of 1,557); the icon's shapes now live in `scripts/brand/weather-icon.mjs`, which the test and `icons.mjs` both read, and the one step that loads `icons.mjs` is skipped without `opentype.js`. Every icon's art is unchanged, byte for byte.
+
 ### Changed: the "Wetter" app icon
 - The "Wetter" choice among the app icons is a wide, flat white cloud with a large gold sun rising behind it, on Slate, with room around it; the old one's cloud nearly touched the edges, its sun was squeezed into the corner and its small letters clashed with the sun's gold. On iPhone with its dark and tinted looks, on Android with its two layers. It reaches phones with the next app build (owner, 28 November).
 
