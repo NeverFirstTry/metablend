@@ -5,6 +5,12 @@ All notable changes to MetaBlend. Format loosely follows
 
 ## 2026-11-28
 
+### Fixed: a summit day's icon agrees with the word beside its chance
+- A summit's 7-day forecast could read "94% rain" beside a snow cloud: the icon was noon's, the word is what most of the day's chance falls as. From a 30% chance on (the chance at which the summit window itself calls an hour precipitation) the day's icon is the word's: the snow cloud for snow, the rain cloud for rain and for rain and snow mixed.
+- Under 30% the day keeps noon's condition. A precipitation cloud at noon still takes the word's kind, so "rain" never stands beside a snow cloud. A thunderstorm at noon stays a thunderstorm.
+- /api/hike keeps its fields. A day's icon can differ from before.
+- Open-Meteo: no change.
+
 ### Fixed: "sources report rain now" says what they report, and the snow rule goes by the degrees shown
 - The line beside the current temperature counted every source that reports precipitation, snow included, and called it rain: "6 of 14 sources report rain now" at -9°. It now quotes the sources: "… report snow now" ("… melden gerade Schnee") when most of them say snow, "… rain and snow now" when most say sleet, "… rain now" when most say rain or drizzle, at any temperature.
 - Where no source names a kind (showers, hail, thunder, or the sources that report are not among those the page is given), or as many say snow as say rain, the temperature beside the line decides. "Precipitation" ("Niederschlag") only when there is no temperature either.
