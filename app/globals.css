@@ -162,8 +162,9 @@ body {
 /* A headline whose sentence changes in place (the two-hour data arrives) fades across: the old sentence out, over
    the new one coming in. Reduce Motion (the rule below) makes it a plain swap. */
 @keyframes mb-fade-out { to { opacity: 0; } }
-.headline-in { animation: mb-fade-in 0.3s var(--ease-out) both; }
-.headline-out { animation: mb-fade-out 0.3s var(--ease-out) both; }
+/* plain ease, not --ease-out: that curve is half done after 30 ms, which reads as a swap */
+.headline-in { animation: mb-fade-in 0.3s ease both; }
+.headline-out { animation: mb-fade-out 0.3s ease both; }
 .animate-scale-in   { animation: mb-scale-in 0.35s var(--ease-spring) both; }
 .animate-pop        { animation: mb-pop 0.4s var(--ease-spring); }
 .animate-spin-slow  { animation: mb-spin 0.8s linear infinite; }
