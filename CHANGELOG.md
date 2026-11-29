@@ -5,6 +5,9 @@ All notable changes to MetaBlend. Format loosely follows
 
 ## 2026-11-29
 
+### Changed: the store texts say rain or snow, and that a hike can be planned without alerts
+- The App Store and Google Play descriptions, in all 13 languages: the alerts line names rain or snow, in the words of the app's switch, and the Mountains section gains "Plan a hike, with or without alerts". Every field stays within the stores' limits.
+
 ### Changed: a headline keeps its hour range on one line and fades when the present changes it
 - A headline's hour range ("Regen wahrscheinlich heute 17:00-19:00", "Gipfelfenster heute 11:00-14:00") no longer breaks after its hyphen on a narrow screen: "17:00-" above "19:00" read as two times. The range now moves to the next line whole.
 - When the two-hour forecast arrives a moment after the page and turns today's headline from "Regen wahrscheinlich …" into "Es regnet …" (or back), the sentence fades across in 0.3 seconds. Before, the whole box left and played its entrance again. With Reduce Motion it is a plain swap.
