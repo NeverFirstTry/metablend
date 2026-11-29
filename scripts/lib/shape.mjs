@@ -10,9 +10,11 @@ const typeOf = v => v === null ? 'null' : Array.isArray(v) ? 'array' : typeof v
 // set on an answer from the route's own cache; warning.type is there only while a warning is on (lib/consensus.js:
 // { active: false } without one, so a rainy day in Vienna must not read as a changed API); kept is set on the
 // place's last full blend, served when every Open-Meteo source failed. Summit forecast:
-// kept is set on the last good answer served during an outage (lib/last-answer.js).
+// kept is set on the last good answer served during an outage (lib/last-answer.js); a window's next stop carries
+// precip only when snow or rain and snow falls there (lib/hike/window.js: rain has no field), so it comes with the
+// snow and goes with it (the workflow was red on main for three deploys from 2026-11-28).
 export const FORECAST_SHAPE = { maps: ['.weights', '.recentScores'], optional: ['.cached', '.warning.type', '.kept'] }
-export const SUMMIT_SHAPE = { optional: ['.kept'] }
+export const SUMMIT_SHAPE = { optional: ['.kept', '.windows.today.next.precip', '.windows.tomorrow.next.precip', '.windows.days[].w.next.precip'] }
 
 function paths(v, maps, p = '', out = new Map()) {
   const t = typeOf(v)

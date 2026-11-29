@@ -29,6 +29,25 @@ test('weather is no change of shape: a warning that is on, an answer from the ca
   assert.deepEqual(shapeDiff(summit, { ...without, kept: 'x' }, SUMMIT_SHAPE).slice(0, 1), ['.hourly is gone'])
 })
 
+// The Phone layout workflow was red on main for three deploys from 2026-11-28 13:28 UTC, each with the one finding
+// "live summit forecast: its shape differs from the recording (.windows.days[].w.next.precip is new)". A window's
+// next stop says what falls only when that is snow or rain and snow (lib/hike/window.js, since 2026-11-26); rain
+// has no field. Snow at the Großglockner in late November is the weather, not a changed API.
+test('a summit window whose next stop is snow is no change of shape', () => {
+  const summit = recorded('GET /api/hike?')
+  const snowy = w => (w?.next ? { ...w, next: { ...w.next, precip: 'snow' } } : w)
+  const windows = { today: { window: null, next: { reason: 'rain', at: '2026-11-21T08:00', precip: 'mixed' } }, tomorrow: snowy(summit.windows.tomorrow), days: summit.windows.days.map(d => ({ ...d, w: snowy(d.w) })) }
+  const live = { ...summit, windows }
+  assert.equal(live.windows.tomorrow.next.precip, 'snow', 'the recording has a next stop to put the kind on')
+  assert.deepEqual(shapeDiff(summit, live, SUMMIT_SHAPE), [])
+  assert.deepEqual(shapeDiff(live, summit, SUMMIT_SHAPE), [], 'recorded on a snowy day, checked on a rainy one')
+  // what the workflow reported, without the option
+  assert.deepEqual(shapeDiff(summit, live, { optional: ['.kept'] }), ['.windows.tomorrow.next.precip is new', '.windows.days[].w.next.precip is new'])
+  // a renamed field beside it still counts
+  const renamed = { ...live, windows: { ...windows, tomorrow: { window: null, next: { why: 'rain', at: '2026-11-21T08:00', precip: 'snow' } } } }
+  assert.deepEqual(shapeDiff(summit, renamed, SUMMIT_SHAPE), ['.windows.tomorrow.next.reason is gone', '.windows.tomorrow.next.why is new'])
+})
+
 const forecast = { city: 'Vienna', consensus: { temp: 7.3, rainPct: 2 }, sources: [{ id: 'icon', temp: 7.1 }, { id: 'gfs', temp: 7.6 }], warning: null, notes: [] }
 
 test('the same shape with other values is no difference', () => {

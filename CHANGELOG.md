@@ -3,6 +3,31 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
+## 2026-11-29
+
+### Changed: a headline keeps its hour range on one line and fades when the present changes it
+- A headline's hour range ("Regen wahrscheinlich heute 17:00-19:00", "Gipfelfenster heute 11:00-14:00") no longer breaks after its hyphen on a narrow screen: "17:00-" above "19:00" read as two times. The range now moves to the next line whole.
+- When the two-hour forecast arrives a moment after the page and turns today's headline from "Regen wahrscheinlich …" into "Es regnet …" (or back), the sentence fades across in 0.3 seconds. Before, the whole box left and played its entrance again. With Reduce Motion it is a plain swap.
+- No new texts, no API change. Open-Meteo: no change.
+
+### Fixed: a rainy summit day shows the rain cloud, not the showers cloud
+- The showers icon is a cloud with six short dashes; the snow icon is the same cloud with six dots. At the size of a row in a summit's 7-day forecast the two are almost the same picture, so a day with showers at noon looked like snow beside "94% rain". A day now never keeps the showers cloud beside its word: rain and rain and snow mixed get the rain cloud, snow the snow cloud.
+- A correction to the entry "a summit day's icon agrees with the word beside its chance": the row seen on Ben Nevis had the showers cloud, not a snow cloud.
+- /api/hike keeps its fields. A day's icon can differ from before.
+
+### Fixed: the headline says "it is raining" only when it is
+- Today's headline read "Rain now, easing around 01:00" ("Es regnet, lässt gegen 01:00 nach") whenever the current hour's rain chance was 50% or more, also at 51% with half the sources dry, and it could stand directly above "Dry for the next 2 hours" (Sydney, 29 November). It now says so only when the present confirms it: at least half the sources report precipitation right now, or short-range models have the current quarter of an hour wet. Otherwise it reads "Rain likely 00:00-01:00 today" ("Regen wahrscheinlich heute 00:00-01:00"), the sentence a later rain window already had.
+- Where no short-range model covers a place, the two-hour line is one coarse model's estimate. Its "Dry for the next 2 hours" is no longer shown while the headline calls rain within those two hours.
+- A city page's outlook sentence follows the same rule by the sources it shows, the morning briefing by short-range models.
+- No new texts. /api/outlook: a "rain now" headline also carries its window (from, to), nothing removed.
+- Open-Meteo: no change.
+
+### Fixed: the Wetter icon's test runs on a plain install
+- Nothing changes for users. `lib/weather-icon.test.js` failed wherever the icon scripts' hand-installed `opentype.js` was missing ("Cannot find module 'opentype.js'", 1,556 of 1,557); the icon's shapes now live in `scripts/brand/weather-icon.mjs`, which the test and `icons.mjs` both read, and the one step that loads `icons.mjs` is skipped without `opentype.js`. Every icon's art is unchanged, byte for byte.
+
+### Fixed: the phone layout check no longer goes red when snow falls on a summit
+- Nothing changes for users. The workflow that checks the live site after every deploy failed three times from 28 November with one finding, "live summit forecast: its shape differs from the recording (.windows.days[].w.next.precip is new)". A summit window's next stop says what falls only when that is snow or rain and snow, so the field comes and goes with the weather; `scripts/lib/shape.mjs` now lists it that way. The 133 page checks themselves were not affected.
+
 ## 2026-11-28
 
 ### Changed: the "Wetter" app icon
