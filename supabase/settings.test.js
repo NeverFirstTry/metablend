@@ -1,6 +1,6 @@
 // supabase/settings.sql in a real Postgres (PGlite): the switch for our own Open-Meteo server is there and
-// off after the first run, a second run of the file never switches it back, and the three changes the file
-// gives the owner do what they say. Owner, 2026-11-29: "off by default until I say the server is ready".
+// off after the first run, a second run of the file never switches it back, and the changes the file gives
+// the owner do what they say. Owner, 2026-11-29: "off by default until I say the server is ready".
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -41,9 +41,11 @@ test('only the site\'s own key reads it: row level security on, nothing for the 
   assert.equal((await db.query("select count(*)::int as n from pg_policies where tablename = 'settings'")).rows[0].n, 0)
 })
 
-test('the folders to watch are one more change, also on a row made before the file knew them', async () => {
+test('the box and the status file are two more changes, also on a row made before the file knew them', async () => {
   const before = await value()
-  assert.equal('runs' in before, false, 'a row from the first version of the file has no such list')
-  await db.exec(change('the runs'))
-  assert.deepEqual(await value(), { ...before, runs: ['dwd_icon_d2', 'ecmwf_ifs025'] })
+  assert.deepEqual(Object.keys(before).sort(), ['models', 'on'])
+  await db.exec(change('the box'))
+  assert.deepEqual(await value(), { ...before, box: [34, -25, 72, 45] }, 'lat1, lon1, lat2, lon2, as the sync has them')
+  await db.exec(change('the status file'))
+  assert.deepEqual(await value(), { ...before, box: [34, -25, 72, 45], status: true })
 })
