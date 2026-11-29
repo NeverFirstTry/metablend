@@ -40,3 +40,10 @@ test('only the site\'s own key reads it: row level security on, nothing for the 
   assert.deepEqual([...new Set(grants.map(g => g.grantee))], ['service_role'])
   assert.equal((await db.query("select count(*)::int as n from pg_policies where tablename = 'settings'")).rows[0].n, 0)
 })
+
+test('the folders to watch are one more change, also on a row made before the file knew them', async () => {
+  const before = await value()
+  assert.equal('runs' in before, false, 'a row from the first version of the file has no such list')
+  await db.exec(change('the runs'))
+  assert.deepEqual(await value(), { ...before, runs: ['dwd_icon_d2', 'ecmwf_ifs025'] })
+})
