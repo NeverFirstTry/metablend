@@ -35,7 +35,7 @@ export default function TabToday({ outlook, now, unit, lang, fmt, prompt = null 
   const rainNow = rainConfirmed(now?.rainingNow, two.nc, two.now)
   return (
     <div className="space-y-4 animate-fade-in">
-      <Headline text={headlineText(lang, 'today', h, { todayLocal, ...fmt, rainNow })} tone={headlineTone('today', h)} />
+      <Headline text={headlineText(lang, 'today', h, { todayLocal, ...fmt, rainNow })} same={headlineText(lang, 'today', h, { todayLocal, ...fmt })?.title} tone={headlineTone('today', h)} />
       {now?.lat != null && now?.lon != null && <WarningsCard lat={now.lat} lon={now.lon} cc={outlook?.cc} lang={lang} todayLocal={todayLocal} />}
       {/* the official warnings come first, then the rain prompt (owner, 2026-11-22) */}
       {prompt}

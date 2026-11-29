@@ -5,6 +5,11 @@ All notable changes to MetaBlend. Format loosely follows
 
 ## 2026-11-28
 
+### Changed: a headline keeps its hour range on one line and fades when the present changes it
+- A headline's hour range ("Regen wahrscheinlich heute 17:00-19:00", "Gipfelfenster heute 11:00-14:00") no longer breaks after its hyphen on a narrow screen: "17:00-" above "19:00" read as two times. The range now moves to the next line whole.
+- When the two-hour forecast arrives a moment after the page and turns today's headline from "Regen wahrscheinlich …" into "Es regnet …" (or back), the sentence fades across in 0.3 seconds. Before, the whole box left and played its entrance again. With Reduce Motion it is a plain swap.
+- No new texts, no API change. Open-Meteo: no change.
+
 ### Fixed: a rainy summit day shows the rain cloud, not the showers cloud
 - The showers icon is a cloud with six short dashes; the snow icon is the same cloud with six dots. At the size of a row in a summit's 7-day forecast the two are almost the same picture, so a day with showers at noon looked like snow beside "94% rain". A day now never keeps the showers cloud beside its word: rain and rain and snow mixed get the rain cloud, snow the snow cloud.
 - A correction to the entry "a summit day's icon agrees with the word beside its chance": the row seen on Ben Nevis had the showers cloud, not a snow cloud.
