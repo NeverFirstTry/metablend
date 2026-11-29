@@ -25,6 +25,9 @@ All notable changes to MetaBlend. Format loosely follows
 ### Fixed: the Wetter icon's test runs on a plain install
 - Nothing changes for users. `lib/weather-icon.test.js` failed wherever the icon scripts' hand-installed `opentype.js` was missing ("Cannot find module 'opentype.js'", 1,556 of 1,557); the icon's shapes now live in `scripts/brand/weather-icon.mjs`, which the test and `icons.mjs` both read, and the one step that loads `icons.mjs` is skipped without `opentype.js`. Every icon's art is unchanged, byte for byte.
 
+### Fixed: the phone layout check no longer goes red when snow falls on a summit
+- Nothing changes for users. The workflow that checks the live site after every deploy failed three times from 28 November with one finding, "live summit forecast: its shape differs from the recording (.windows.days[].w.next.precip is new)". A summit window's next stop says what falls only when that is snow or rain and snow, so the field comes and goes with the weather; `scripts/lib/shape.mjs` now lists it that way. The 133 page checks themselves were not affected.
+
 ## 2026-11-28
 
 ### Changed: the "Wetter" app icon
