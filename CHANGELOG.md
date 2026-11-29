@@ -3,7 +3,7 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
-## 2026-11-28
+## 2026-11-29
 
 ### Changed: a headline keeps its hour range on one line and fades when the present changes it
 - A headline's hour range ("Regen wahrscheinlich heute 17:00-19:00", "Gipfelfenster heute 11:00-14:00") no longer breaks after its hyphen on a narrow screen: "17:00-" above "19:00" read as two times. The range now moves to the next line whole.
@@ -24,6 +24,8 @@ All notable changes to MetaBlend. Format loosely follows
 
 ### Fixed: the Wetter icon's test runs on a plain install
 - Nothing changes for users. `lib/weather-icon.test.js` failed wherever the icon scripts' hand-installed `opentype.js` was missing ("Cannot find module 'opentype.js'", 1,556 of 1,557); the icon's shapes now live in `scripts/brand/weather-icon.mjs`, which the test and `icons.mjs` both read, and the one step that loads `icons.mjs` is skipped without `opentype.js`. Every icon's art is unchanged, byte for byte.
+
+## 2026-11-28
 
 ### Changed: the "Wetter" app icon
 - The "Wetter" choice among the app icons is a wide, flat white cloud with a large gold sun rising behind it, on Slate, with room around it; the old one's cloud nearly touched the edges, its sun was squeezed into the corner and its small letters clashed with the sun's gold. On iPhone with its dark and tinted looks, on Android with its two layers. It reaches phones with the next app build (owner, 28 November).
