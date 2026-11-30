@@ -10,6 +10,7 @@ All notable changes to MetaBlend. Format loosely follows
 - DWD's regular ICON grids and their native twins count as one part, as fresh as the fresher of the two, so DWD stopping the regular grids (30 November) raises no alarm while the native ones arrive.
 - A row model with no folder in the status file is an alarm and named; a row model the check has no folders for is named and raises none. A status file older than 30 minutes stays an alarm.
 - The check also watches the two air-quality folders (CAMS Europe and global): our server answers air quality whatever the row's models.
+- A run counts as old after twice its model's interval, but never before 3 hours: the hourly models (KNMI, ICON-D2's rapid update, AROME's quarter-hour data, MET Nordic) would otherwise raise the alarm whenever the sync runs an hour late.
 
 ### Changed: our own Open-Meteo server gets more time for the 7-day outlook, and the public service is no longer asked for models that have nothing at the place
 - An outlook request waits for our server as long as its caller waits anyway (8 seconds for all models, 7 for the three-model fallback) before the public service is asked; everything else keeps 4 seconds. In the first fifteen hours 18 outlooks waited the full 4 seconds and then went to the public service whole.

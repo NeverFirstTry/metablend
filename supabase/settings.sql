@@ -14,7 +14,7 @@
 --   every place is tried on our server first.
 -- status: true makes GET /api/health/meteo read the server's status file (/sync-status.json: when each data
 --   folder's newest run arrived) and answer 503 when a run of one of the models in "models" is older than twice
---   its interval, or the file cannot be read or is older than 30 minutes. Folders of other models are not looked
+--   its interval (at least 3 hours), or the file cannot be read or is older than 30 minutes. Folders of other models are not looked
 --   at. Anything else: the file is not read.
 -- The site reads the row at most once a minute per server, so a change is in effect within a minute.
 --
