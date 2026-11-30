@@ -15,6 +15,7 @@ All notable changes to MetaBlend. Format loosely follows
 - An outlook request waits for our server as long as its caller waits anyway (8 seconds for all models, 7 for the three-model fallback) before the public service is asked; everything else keeps 4 seconds. In the first fifteen hours 18 outlooks waited the full 4 seconds and then went to the public service whole.
 - When our server leaves a model empty because the place lies outside that model's area, the public service is not asked for it either: it has nothing there and answered such requests with an error (127 in the morning of 30 November, from the two-hour rain's AROME France, MET Nordic and US models and the station check's MET Nordic). ICON-D2, AROME France HD and RRFS now have their areas.
 - Each pause of our server after three failures in a row is counted once (`self-pause:<kind>`), so a report can count them instead of estimating.
+- The weather along a route is answered by our server: a request for several places gets a list, one answer per place, and that list was taken as empty, so every route also went to the public service whole. A list is now our answer when every place in it is answered; when one place lacks a model, the public service answers the whole list, as before.
 
 ## 2026-11-29
 
