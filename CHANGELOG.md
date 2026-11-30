@@ -3,7 +3,51 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
+## 2026-11-29
+
+### Added: our own Open-Meteo server can answer first, switched from the database, with a health address of its own
+- Nothing changes for visitors yet: the switch is off and production has no address set.
+- An answer from our server without values counts as not answered (the fix that had to come before it ever answers first). A model it has no values for, because the place lies outside the data it syncs, it does not hold the model, or its data has run out at the current hour, is asked from the public service alone and put into the same answer; an answer that is empty altogether sends the whole request there. Counted as `self-fill:<kind>` and `self-empty:<kind>`.
+- The switch is a row in the database (`supabase/settings.sql`, table `settings`, row `open_meteo_self`), read once a minute: on, off and the models our server holds, each without a deploy. A Vercel environment variable only reaches a new deployment. No row, or a table that cannot be read, means off.
+- The row also holds the box our server's sync covers (`"box": [34, -25, 72, 45]`, lat1, lon1, lat2, lon2). A request with a place outside it goes straight to the public service: our server is not asked, so nothing counts as its failure. On dev, New York's forecast took 5.6 seconds on first contact without the box, and our server was then left out for a minute; with the box 1.8 seconds, and Vienna's requests right after it stayed on our server.
+- `GET /api/health/meteo` for an outside monitor: 200 while our server answers with a value for the current hour from every model it holds and its data reaches at least 6 hours on, 503 otherwise. It is not part of `/api/health`. A regional model that does not cover the place asked (Vienna) is named and not counted as a fault.
+- The same address can watch for a sync that has stopped, within hours. The server writes a small status file by cron (`/sync-status.json`: when the file was written and, per data folder, when its newest run began and arrived and how often the model comes) and serves it through the same tunnel and token; the row's `"status": true` makes the check read it. 503 when no newer run has arrived for twice the model's own interval while the public service has one (a model late at its source is named, no alarm), and when the file is missing, lists nothing or is itself more than 30 minutes old. Until the server has that file the row leaves it off.
+- Two places read a blank as a number, whichever server sent it: a model with a temperature and no wind was counted with 0 km/h in the "right now" blend, and a current-conditions answer without a temperature would have made the blend's result NaN. Both now count as a missing source.
+- Needs `supabase/settings.sql` on dev and on production before the merge. Open-Meteo: no change while the switch is off. With it on, a request our server answers costs the public service nothing, and a model filled from there costs its own small request.
+
+### Changed: a headline keeps its hour range on one line and fades when the present changes it
+- A headline's hour range ("Regen wahrscheinlich heute 17:00-19:00", "Gipfelfenster heute 11:00-14:00") no longer breaks after its hyphen on a narrow screen: "17:00-" above "19:00" read as two times. The range now moves to the next line whole.
+- When the two-hour forecast arrives a moment after the page and turns today's headline from "Regen wahrscheinlich …" into "Es regnet …" (or back), the sentence fades across in 0.3 seconds. Before, the whole box left and played its entrance again. With Reduce Motion it is a plain swap.
+- No new texts, no API change. Open-Meteo: no change.
+
+### Fixed: a rainy summit day shows the rain cloud, not the showers cloud
+- The showers icon is a cloud with six short dashes; the snow icon is the same cloud with six dots. At the size of a row in a summit's 7-day forecast the two are almost the same picture, so a day with showers at noon looked like snow beside "94% rain". A day now never keeps the showers cloud beside its word: rain and rain and snow mixed get the rain cloud, snow the snow cloud.
+- A correction to the entry "a summit day's icon agrees with the word beside its chance": the row seen on Ben Nevis had the showers cloud, not a snow cloud.
+- /api/hike keeps its fields. A day's icon can differ from before.
+
+### Fixed: the headline says "it is raining" only when it is
+- Today's headline read "Rain now, easing around 01:00" ("Es regnet, lässt gegen 01:00 nach") whenever the current hour's rain chance was 50% or more, also at 51% with half the sources dry, and it could stand directly above "Dry for the next 2 hours" (Sydney, 29 November). It now says so only when the present confirms it: at least half the sources report precipitation right now, or short-range models have the current quarter of an hour wet. Otherwise it reads "Rain likely 00:00-01:00 today" ("Regen wahrscheinlich heute 00:00-01:00"), the sentence a later rain window already had.
+- Where no short-range model covers a place, the two-hour line is one coarse model's estimate. Its "Dry for the next 2 hours" is no longer shown while the headline calls rain within those two hours.
+- A city page's outlook sentence follows the same rule by the sources it shows, the morning briefing by short-range models.
+- No new texts. /api/outlook: a "rain now" headline also carries its window (from, to), nothing removed.
+- Open-Meteo: no change.
+
+### Fixed: the Wetter icon's test runs on a plain install
+- Nothing changes for users. `lib/weather-icon.test.js` failed wherever the icon scripts' hand-installed `opentype.js` was missing ("Cannot find module 'opentype.js'", 1,556 of 1,557); the icon's shapes now live in `scripts/brand/weather-icon.mjs`, which the test and `icons.mjs` both read, and the one step that loads `icons.mjs` is skipped without `opentype.js`. Every icon's art is unchanged, byte for byte.
+
+### Fixed: the phone layout check no longer goes red when snow falls on a summit
+- Nothing changes for users. The workflow that checks the live site after every deploy failed three times from 28 November with one finding, "live summit forecast: its shape differs from the recording (.windows.days[].w.next.precip is new)". A summit window's next stop says what falls only when that is snow or rain and snow, so the field comes and goes with the weather; `scripts/lib/shape.mjs` now lists it that way. The 133 page checks themselves were not affected.
+
 ## 2026-11-28
+
+### Changed: the "Wetter" app icon
+- The "Wetter" choice among the app icons is a wide, flat white cloud with a large gold sun rising behind it, on Slate, with room around it; the old one's cloud nearly touched the edges, its sun was squeezed into the corner and its small letters clashed with the sun's gold. On iPhone with its dark and tinted looks, on Android with its two layers. It reaches phones with the next app build (owner, 28 November).
+
+### Fixed: a summit day's icon agrees with the word beside its chance
+- A summit's 7-day forecast could read "94% rain" beside a snow cloud: the icon was noon's, the word is what most of the day's chance falls as. From a 30% chance on (the chance at which the summit window itself calls an hour precipitation) the day's icon is the word's: the snow cloud for snow, the rain cloud for rain and for rain and snow mixed.
+- Under 30% the day keeps noon's condition. A precipitation cloud at noon still takes the word's kind, so "rain" never stands beside a snow cloud. A thunderstorm at noon stays a thunderstorm.
+- /api/hike keeps its fields. A day's icon can differ from before.
+- Open-Meteo: no change.
 
 ### Fixed: "sources report rain now" says what they report, and the snow rule goes by the degrees shown
 - The line beside the current temperature counted every source that reports precipitation, snow included, and called it rain: "6 of 14 sources report rain now" at -9°. It now quotes the sources: "… report snow now" ("… melden gerade Schnee") when most of them say snow, "… rain and snow now" when most say sleet, "… rain now" when most say rain or drizzle, at any temperature.

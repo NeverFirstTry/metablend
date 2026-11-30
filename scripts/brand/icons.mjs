@@ -5,6 +5,7 @@
 // and what moves with them). Android's adaptive icon takes the scene as its background layer and the mark as
 // its foreground. 100×100 viewBox, like brand.mjs.
 import { letters as outline, THEMES, cloud } from './brand.mjs'
+import { WEATHER } from './weather-icon.mjs'
 
 const SLATE = '#0f151b', INK = '#f6f8fc', GOLD = '#ffd98a', DEEP_GOLD = '#a86e00'
 const L = outline()
@@ -17,7 +18,6 @@ function letters(m, b, { dy = 0, scale = 1, cx = 50, cy = 50 } = {}) {
 }
 const ridge = (back, front) => `<path d="M0 100V80l18-17 16 11h44l10-10 12 8v28z" fill="${back}"/><path d="M0 100V88l22-7 18 8 20-7 20 8 20-5v15z" fill="${front}"/>`
 const halfSun = fill => `<path d="M44 74a12 12 0 0 1 24 0z" fill="${fill}"/>`
-const puff = fill => `<g fill="${fill}"><circle cx="30" cy="58" r="17"/><circle cx="52" cy="46" r="23"/><circle cx="74" cy="58" r="17"/><rect x="13" y="56" width="74" height="27" rx="13.5"/></g>`
 const SNOW = [[12, 14, 1.6], [26, 8, 1.2], [44, 12, 1.4], [63, 7, 1.1], [81, 13, 1.7], [90, 30, 1.2], [8, 34, 1.1], [18, 74, 1.3], [33, 82, 1], [70, 80, 1.2], [86, 72, 1.5], [55, 88, 1.1]]
 const snow = fill => SNOW.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`).join('')
 const snowLine = fill => `<path d="M0 100V86q25-7 50 0t50-2v16z" fill="${fill}"/>`
@@ -46,10 +46,7 @@ export const ICONS = [
     icon: [ridge('#1e2833', '#2b3744') + halfSun(GOLD), letters(INK, GOLD, { dy: -15, scale: 0.84 })],
     dark: [ridge('#262f39', '#333d48') + halfSun(GOLD), letters(INK, GOLD, { dy: -15, scale: 0.84 })],
     tinted: [ridge('#3a3a3a', '#555') + halfSun('#cfcfcf'), white({ dy: -15, scale: 0.84 })] },
-  { id: 'weather', bg: SLATE,
-    icon: [sun(GOLD), puff(INK) + letters(SLATE, DEEP_GOLD, { scale: 0.62, cy: 66 })],
-    dark: [sun(GOLD), puff('#dfe5ee') + letters(SLATE, DEEP_GOLD, { scale: 0.62, cy: 66 })],
-    tinted: [sun('#9a9a9a'), puff('#fff') + letters('#000', '#000', { scale: 0.62, cy: 66 })] },
+  WEATHER, // weather-icon.mjs
   { id: 'dots', bg: SLATE,
     icon: ['', letters(INK, GOLD, { dy: -6 }) + dots('rgba(226,234,247,.45)', GOLD)],
     dark: ['', letters(INK, GOLD, { dy: -6 }) + dots('rgba(226,234,247,.45)', GOLD)],

@@ -3,6 +3,7 @@ import { jsonForScript } from '@/lib/html'
 import { notFound, permanentRedirect } from 'next/navigation'
 import { CITIES, findCity, slugToQuery, canonicalCitySlug } from '@/lib/cities'
 import { heroCondition } from '@/lib/conditions'
+import { showRainNow } from '@/lib/forecast-hints'
 import { blendShares } from '@/lib/consensus'
 import { readForecast } from '@/lib/weather-page'
 import { atNow } from '@/lib/outlook/at-now'
@@ -115,6 +116,7 @@ export default async function CityWeather({ params }) {
         country={data.country}
         consensus={{ temp, feelsLike, rainPct, windKmh, confidencePct }}
         condition={heroCondition(data)}
+        rainNow={showRainNow(data.rainingNow)}
         sourceCount={upSources.length}
         topWeights={topWeights}
         others={others}
