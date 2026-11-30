@@ -9,6 +9,12 @@ All notable changes to MetaBlend. Format loosely follows
 - Nothing changes for visitors. With the row's `"status": true`, `/api/health/meteo` now judges only the data folders of the models in the switch's row, not every folder our server keeps: a folder of a model that is not in the row (air quality, the ensembles nobody asks for) never raises an alarm.
 - DWD's regular ICON grids and their native twins count as one part, as fresh as the fresher of the two, so DWD stopping the regular grids (30 November) raises no alarm while the native ones arrive.
 - A row model with no folder in the status file is an alarm and named; a row model the check has no folders for is named and raises none. A status file older than 30 minutes stays an alarm.
+- The check also watches the two air-quality folders (CAMS Europe and global): our server answers air quality whatever the row's models.
+
+### Changed: our own Open-Meteo server gets more time for the 7-day outlook, and the public service is no longer asked for models that have nothing at the place
+- An outlook request waits for our server as long as its caller waits anyway (8 seconds for all models, 7 for the three-model fallback) before the public service is asked; everything else keeps 4 seconds. In the first fifteen hours 18 outlooks waited the full 4 seconds and then went to the public service whole.
+- When our server leaves a model empty because the place lies outside that model's area, the public service is not asked for it either: it has nothing there and answered such requests with an error (127 in the morning of 30 November, from the two-hour rain's AROME France, MET Nordic and US models and the station check's MET Nordic). ICON-D2, AROME France HD and RRFS now have their areas.
+- Each pause of our server after three failures in a row is counted once (`self-pause:<kind>`), so a report can count them instead of estimating.
 
 ## 2026-11-29
 
