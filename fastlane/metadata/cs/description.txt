@@ -10,9 +10,10 @@ Hory
 • Příznivé okno na vrcholu
 • 195 vybraných vrcholů s obtížností SAC, od slavných po ty za rohem
 • Značené trasy a import GPX s navrženým časem startu
+• Plánování túr, s upozorněním i bez
 
 Upozornění a widgety
-• Upozornění na déšť, bouřky, nebezpečné počasí a horko, ranní přehled a upozornění na túry
+• Upozornění na déšť nebo sníh, bouřky, nebezpečné počasí a horko, ranní přehled a upozornění na túry
 • Widgety pro vaše město a příští túru
 
 Bez účtu, bez reklam, zdarma. Ve 13 jazycích.

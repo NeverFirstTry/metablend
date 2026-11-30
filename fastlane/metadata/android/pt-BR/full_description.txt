@@ -10,9 +10,10 @@ Montanhas
 • A janela favorável para estar no cume
 • 195 picos em destaque com grau SAC, dos famosos aos que estão logo ali
 • Rotas sinalizadas e importação de GPX com horário de saída sugerido
+• Planejamento de trilhas, com ou sem alertas
 
 Alertas e widgets
-• Alertas de chuva, tempestades, tempo severo e calor, resumo da manhã e alertas de trilha
+• Alertas de chuva ou neve, tempestades, tempo severo e calor, resumo da manhã e alertas de trilha
 • Widgets para sua cidade e sua próxima trilha
 
 Sem conta, sem anúncios, grátis. Em 13 idiomas.
