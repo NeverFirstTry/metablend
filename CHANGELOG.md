@@ -3,6 +3,13 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
+## 2026-11-30
+
+### Changed: the stalled-sync check looks only at the folders of the models the site asks our server for
+- Nothing changes for visitors. With the row's `"status": true`, `/api/health/meteo` now judges only the data folders of the models in the switch's row, not every folder our server keeps: a folder of a model that is not in the row (air quality, the ensembles nobody asks for) never raises an alarm.
+- DWD's regular ICON grids and their native twins count as one part, as fresh as the fresher of the two, so DWD stopping the regular grids (30 November) raises no alarm while the native ones arrive.
+- A row model with no folder in the status file is an alarm and named; a row model the check has no folders for is named and raises none. A status file older than 30 minutes stays an alarm.
+
 ## 2026-11-29
 
 ### Added: our own Open-Meteo server can answer first, switched from the database, with a health address of its own
