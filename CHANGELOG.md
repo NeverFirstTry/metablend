@@ -3,7 +3,7 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
-## 2026-11-30
+## 2026-12-01
 
 ### Changed: the iPhone app's privacy manifest names Analytics as a second purpose of the approximate location
 - The app's privacy manifest (`PrivacyInfo.xcprivacy`) now matches the App Store form as filled in on 30 November: Coarse Location for App Functionality and Analytics (Plausible keeps country, region and city per visit, Vercel's analytics the country). It reaches phones with the next iPhone build.
