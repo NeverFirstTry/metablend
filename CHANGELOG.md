@@ -3,6 +3,12 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
+## 2026-11-30
+
+### Changed: the iPhone app's privacy manifest names Analytics as a second purpose of the approximate location
+- The app's privacy manifest (`PrivacyInfo.xcprivacy`) now matches the App Store form as filled in on 30 November: Coarse Location for App Functionality and Analytics (Plausible keeps country, region and city per visit, Vercel's analytics the country). It reaches phones with the next iPhone build.
+- `store/compliance.md` records the forms as filled in: Play's approximate location not ephemeral, for App functionality and Analytics; App interactions and Diagnostics required; the delete data URL https://metablend.app/privacy. A test now holds every data type's purposes in the manifest to the App Store answers.
+
 ## 2026-11-29
 
 ### Added: our own Open-Meteo server can answer first, switched from the database, with a health address of its own
