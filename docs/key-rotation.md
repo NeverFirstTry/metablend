@@ -219,5 +219,5 @@ need a rollback: the rollback runs through this login.
 | `CRON_SECRET` | Vercel Production (Vercel sends it to its crons; renew in the Vercel UI), `.env.production-admin`, `.env.local` |
 | `RAPIDAPI_KEY` (Meteostat, nightly validation in `app/api/cleanup`) | Vercel Production, `.env.local`; RapidAPI allows a second key per app |
 | Android upload key | `mobile/android/keystore.properties` and the keystore file, never in git. Play App Signing holds the app's signing key; a lost or leaked upload key is replaced through Play Console |
-| `WEATHERSTACK_KEY`, `WUNDERGROUND_KEY` | in the main folder's `.env.local`, read by no code (retired sources): delete the keys at the providers and the lines |
+| `WEATHERSTACK_KEY`, `WUNDERGROUND_KEY` | read by no code (retired sources). Their lines left the main folder's `.env.local` on 2026-12-01; the owner revokes both keys at the providers |
 | `PIRATE_WEATHER_KEY` | read by `lib/weather.js`, set nowhere: that source is off |

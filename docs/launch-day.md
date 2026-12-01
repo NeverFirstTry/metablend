@@ -6,8 +6,9 @@ production, 23 November to 1 December 2026; the own Open-Meteo server answers fi
 
 ## Rules for the day
 
-- **No merges and no code deploys.** The one planned deploy is the store-badge switch below: two Vercel
-  variables and a redeploy, no merge (`lib/hike/stores.js`).
+- **No merges and no code deploys.** The one planned exception (owner, 2026-12-01): set the two store-badge
+  variables in Vercel, then push one changelog-only commit to main with the `### Release:` entry. Its build
+  is the day's one redeploy and carries both the badges (`lib/hike/stores.js`) and the Discord release post.
 - No SQL on production except the switch-off line under "Own Open-Meteo server", and only if that server
   fails.
 - Tell Design and the other sessions the day before that main is closed on the 15th.
@@ -32,11 +33,14 @@ production, 23 November to 1 December 2026; the own Open-Meteo server answers fi
 3. **Right after: Google Play.** Publishing overview > Publish changes.
 4. **When both listings open on a phone: store badges.** Vercel > Settings > Environment Variables,
    Production: `NEXT_PUBLIC_STORE_BADGES=on` and `NEXT_PUBLIC_APP_STORE_URL=` the App Store listing's
-   address. Then one redeploy. A badge must never lead to a missing page, so this waits for both listings.
+   address. Then push the changelog-only commit with the `### Release:` entry to main (prepared and
+   reviewed before the day; once posted, its heading is never edited). Its build is the one redeploy. A
+   badge must never lead to a missing page, so this waits for both listings.
    After Ready: `/api/health` 200, `/api/forecast?city=Wien` 200, the search for "Wie" offers Wien first,
    twice three minutes apart. A failed check means the rollback below, at once. The redeploy renders the
-   summit pages again: about 1,000 Open-Meteo calls.
-5. **Then the announcements:** Discord (see "Decide before the day"), the social posts, the newspaper.
+   summit pages again: about 1,000 Open-Meteo calls. Within 10 minutes the bot posts the entry to the
+   updates channel with a ping.
+5. **Then the other announcements:** the social posts, the newspaper.
 
 ## What to watch
 
@@ -61,7 +65,7 @@ production, 23 November to 1 December 2026; the own Open-Meteo server answers fi
   deployment just before it. Rolling back hides the badges again (they are built into the pages).
 - After a rollback, pushes to main no longer go live by themselves until a deployment is promoted again
   (`npx vercel promote <url> --scope never-s-projects1`), on the owner's go.
-- A rollback does not undo database rows or Vercel variables. The apps load their pages from metablend.app,
+- A rollback does not undo database rows, Vercel variables or the Discord post. The apps load their pages from metablend.app,
   so a rollback reaches them at once; the store releases themselves cannot be rolled back.
 
 ## Queries (production, read-only)
@@ -81,15 +85,11 @@ select job, started_at, status_code, error from public.job_runs
 where started_at >= current_date and status_code <> 200 order by started_at desc;
 ```
 
-## Decide before the day
+## Why the release post rides on the redeploy
 
-**The Discord release post.** The bot reads `CHANGELOG.md` from main every 10 minutes and posts each new
-`### Release:` entry to the updates channel with a ping. Getting that entry onto main on the 15th is a push
-to main, and every push to main deploys (`vercel.json` has no step that skips a changelog-only commit). Three
-ways:
-
-- **a.** Set the two badge variables first, then push the changelog-only commit: its build is the day's one
-  redeploy, and it carries both the badges and the post. Needs the owner's yes, since the day has no merges.
-- **b.** Post the release in Discord by hand, and add the entry to the changelog with the next deploy after
-  the 15th. Then the bot posts it a second time unless that entry is headed `### Changed:` instead.
-- **c.** Put the entry into the last deploy before the 15th. The bot posts it then, before the apps are live.
+The bot reads `CHANGELOG.md` from main every 10 minutes and posts each new `### Release:` entry to the
+updates channel with a ping. Getting that entry onto main is a push, and every push to main deploys
+(`vercel.json` has no step that skips a changelog-only commit). Decided (owner, 2026-12-01): the badge
+variables plus the changelog-only commit make the day's one redeploy. Not chosen: a post by hand (the bot
+would post the entry again later), or the entry in the last deploy before the 15th (posted before the apps
+are live).
