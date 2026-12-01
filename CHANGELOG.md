@@ -5,6 +5,9 @@ All notable changes to MetaBlend. Format loosely follows
 
 ## 2026-12-01
 
+### Changed: the Mac store run no longer tells anyone to copy the env file
+- `scripts/store-run.sh` used to say "copy it over from the PC" when `.env.local` was missing. It now says never to copy it from the PC or another checkout, and to ask the owner how the Mac gets its env values (owner's rule of 1 December). Only the message changes; the check stays.
+
 ### Changed: the iPhone app's privacy manifest names Analytics as a second purpose of the approximate location
 - The app's privacy manifest (`PrivacyInfo.xcprivacy`) now matches the App Store form as filled in on 30 November: Coarse Location for App Functionality and Analytics (Plausible keeps country, region and city per visit, Vercel's analytics the country). It reaches phones with the next iPhone build.
 - `store/compliance.md` records the forms as filled in: Play's approximate location not ephemeral, for App functionality and Analytics; App interactions and Diagnostics required; the delete data URL https://metablend.app/privacy. A test now holds every data type's purposes in the manifest to the App Store answers.
