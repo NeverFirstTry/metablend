@@ -1,0 +1,210 @@
+{
+ "written": 1796132401,
+ "runs": {
+  "cams_europe": {
+   "last_run_initialisation_time": 1796083200,
+   "last_run_availability_time": 1796125088,
+   "update_interval_seconds": 86400
+  },
+  "cams_global": {
+   "last_run_initialisation_time": 1796083200,
+   "last_run_availability_time": 1796118792,
+   "update_interval_seconds": 43200
+  },
+  "chmi_aladin_central_europe_2km": {
+   "last_run_initialisation_time": 1796104800,
+   "last_run_availability_time": 1796125735,
+   "update_interval_seconds": 21600
+  },
+  "cma_grapes_global": {
+   "last_run_initialisation_time": 1796083200,
+   "last_run_availability_time": 1796121883,
+   "update_interval_seconds": 21600
+  },
+  "cmc_gem_gdps_15km": {
+   "last_run_initialisation_time": 1796083200,
+   "last_run_availability_time": 1796107420,
+   "update_interval_seconds": 43200
+  },
+  "cmc_gem_gdps_15km_upper_level": {
+   "last_run_initialisation_time": 1796083200,
+   "last_run_availability_time": 1796107750,
+   "update_interval_seconds": 43200
+  },
+  "cmc_gem_geps": {
+   "last_run_initialisation_time": 1796083200,
+   "last_run_availability_time": 1796107971,
+   "update_interval_seconds": 43200
+  },
+  "cmc_gem_rdps_10km": {
+   "last_run_initialisation_time": 1796104800,
+   "last_run_availability_time": 1796120097,
+   "update_interval_seconds": 21600
+  },
+  "dmi_harmonie_arome_europe": {
+   "last_run_initialisation_time": 1796115600,
+   "last_run_availability_time": 1796127037,
+   "update_interval_seconds": 10800
+  },
+  "dwd_icon": {
+   "last_run_initialisation_time": 1796040000,
+   "last_run_availability_time": 1796064135,
+   "update_interval_seconds": 21600
+  },
+  "dwd_icon_d2": {
+   "last_run_initialisation_time": 1796050800,
+   "last_run_availability_time": 1796059261,
+   "update_interval_seconds": 10800
+  },
+  "dwd_icon_d2_15min": {
+   "last_run_initialisation_time": 1796050800,
+   "last_run_availability_time": 1796059801,
+   "update_interval_seconds": 10800
+  },
+  "dwd_icon_d2_native": {
+   "last_run_initialisation_time": 1796126400,
+   "last_run_availability_time": 1796130899,
+   "update_interval_seconds": 10800
+  },
+  "dwd_icon_d2_native_15min": {
+   "last_run_initialisation_time": 1796126400,
+   "last_run_availability_time": 1796131476,
+   "update_interval_seconds": 10800
+  },
+  "dwd_icon_d2_ruc_native": {
+   "last_run_initialisation_time": 1796126400,
+   "last_run_availability_time": 1796129630,
+   "update_interval_seconds": 3600
+  },
+  "dwd_icon_d2_ruc_native_15min": {
+   "last_run_initialisation_time": 1796126400,
+   "last_run_availability_time": 1796130310,
+   "update_interval_seconds": 3600
+  },
+  "dwd_icon_eu": {
+   "last_run_initialisation_time": 1796040000,
+   "last_run_availability_time": 1796053419,
+   "update_interval_seconds": 10800
+  },
+  "dwd_icon_eu_eps_native": {
+   "last_run_initialisation_time": 1796104800,
+   "last_run_availability_time": 1796121302,
+   "update_interval_seconds": 21600
+  },
+  "dwd_icon_eu_native": {
+   "last_run_initialisation_time": 1796115600,
+   "last_run_availability_time": 1796128646,
+   "update_interval_seconds": 10800
+  },
+  "dwd_icon_global_eps_native": {
+   "last_run_initialisation_time": 1796083200,
+   "last_run_availability_time": 1796106729,
+   "update_interval_seconds": 43200
+  },
+  "dwd_icon_global_native": {
+   "last_run_initialisation_time": 1796104800,
+   "last_run_availability_time": 1796118584,
+   "update_interval_seconds": 21600
+  },
+  "ecmwf_aifs025_single": {
+   "last_run_initialisation_time": 1796104800,
+   "last_run_availability_time": 1796129448,
+   "update_interval_seconds": 21600
+  },
+  "ecmwf_ifs": {
+   "last_run_initialisation_time": 1796104800,
+   "last_run_availability_time": 1796131531,
+   "update_interval_seconds": 21600
+  },
+  "ecmwf_ifs025": {
+   "last_run_initialisation_time": 1796083200,
+   "last_run_availability_time": 1796112133,
+   "update_interval_seconds": 21600
+  },
+  "ecmwf_ifs025_ensemble": {
+   "last_run_initialisation_time": 1796083200,
+   "last_run_availability_time": 1796123700,
+   "update_interval_seconds": 21600
+  },
+  "italia_meteo_arpae_icon_2i": {
+   "last_run_initialisation_time": 1796083200,
+   "last_run_availability_time": 1796091690,
+   "update_interval_seconds": 43200
+  },
+  "jma_gsm": {
+   "last_run_initialisation_time": 1796083200,
+   "last_run_availability_time": 1796117715,
+   "update_interval_seconds": 21600
+  },
+  "knmi_harmonie_arome_europe": {
+   "last_run_initialisation_time": 1796112000,
+   "last_run_availability_time": 1796123862,
+   "update_interval_seconds": 3600
+  },
+  "meteofrance_arome_france0025": {
+   "last_run_initialisation_time": 1796104800,
+   "last_run_availability_time": 1796124222,
+   "update_interval_seconds": 10800
+  },
+  "meteofrance_arome_france0025_15min": {
+   "last_run_initialisation_time": 1796119200,
+   "last_run_availability_time": 1796124650,
+   "update_interval_seconds": 3600
+  },
+  "meteofrance_arome_france_hd": {
+   "last_run_initialisation_time": 1796104800,
+   "last_run_availability_time": 1796124917,
+   "update_interval_seconds": 10800
+  },
+  "meteofrance_arome_france_hd_15min": {
+   "last_run_initialisation_time": 1796122800,
+   "last_run_availability_time": 1796125533,
+   "update_interval_seconds": 3600
+  },
+  "meteofrance_arpege_europe": {
+   "last_run_initialisation_time": 1796104800,
+   "last_run_availability_time": 1796125784,
+   "update_interval_seconds": 21600
+  },
+  "meteofrance_arpege_world025": {
+   "last_run_initialisation_time": 1796104800,
+   "last_run_availability_time": 1796126222,
+   "update_interval_seconds": 21600
+  },
+  "meteoswiss_icon_ch1": {
+   "last_run_initialisation_time": 1796115600,
+   "last_run_availability_time": 1796126983,
+   "update_interval_seconds": 10800
+  },
+  "meteoswiss_icon_ch1_ensemble": {
+   "last_run_initialisation_time": 1796115600,
+   "last_run_availability_time": 1796127064,
+   "update_interval_seconds": 10800
+  },
+  "metno_nordic_pp": {
+   "last_run_initialisation_time": 1796122800,
+   "last_run_availability_time": 1796127356,
+   "update_interval_seconds": 3600
+  },
+  "ncep_gefs025": {
+   "last_run_initialisation_time": 1796104800,
+   "last_run_availability_time": 1796127766,
+   "update_interval_seconds": 21600
+  },
+  "ncep_gefs05": {
+   "last_run_initialisation_time": 1796083200,
+   "last_run_availability_time": 1796109691,
+   "update_interval_seconds": 21600
+  },
+  "ncep_gfs013": {
+   "last_run_initialisation_time": 1796104800,
+   "last_run_availability_time": 1796128486,
+   "update_interval_seconds": 21600
+  },
+  "ncep_gfs025": {
+   "last_run_initialisation_time": 1796083200,
+   "last_run_availability_time": 1796108025,
+   "update_interval_seconds": 21600
+  }
+ }
+}
