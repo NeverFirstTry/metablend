@@ -3,6 +3,11 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
+## 2026-12-02
+
+### Changed: the press kit refuses an evening shot by what is on screen
+- `scripts/brand/press-kit.mjs` refuses a shot whose data is as of another day, that says "No daylight left" or "No favourable", that has the Tomorrow or Week tab selected, or whose route stands on a day after today (`scripts/brand/press-kit-guard.mjs`, with a test from the evening screens of 1 December). Before, it knew only "No favourable" and the tabs, so the kit of 1 December, taken at about 20:00, passed. A route without a favourable start today is now refused instead of shown for tomorrow. One request before the shots renews the stored summit page, so a morning run shows today's "As of".
+
 ## 2026-12-01
 
 ### Changed: the iPhone app's privacy manifest names Analytics as a second purpose of the approximate location

@@ -7,8 +7,9 @@
 //   Store's size: the forecast in the app view, a summit page (with its "Live with all models" button and
 //   "As of" line) in the website view, and one of its routes in the app view (routes live only in the app;
 //   owner 2026-11-12); read-only page loads with
-//   the analytics blocked, like the other captures. A route with no favourable start today shows tomorrow's.
-//   Run it in the morning, Alps time: it refuses a summit past Today or "No favourable" (from the evening on).
+//   the analytics blocked, like the other captures.
+//   Run it in the morning, Alps time: it refuses a shot by what is on screen (press-kit-guard.mjs): data as of
+//   another day, "No daylight left", "No favourable", a Tomorrow or Week tab, a route on a day after today.
 //   It also refuses a shot that shows a dash or a safety word anywhere on screen.
 //   KEEP=2-summit,3-route keeps those shots from the last kit in public/press/ instead of taking them again
 //   (while a page they show is about to change).
@@ -26,6 +27,7 @@ import { launchBrowser } from '../lib/browser.mjs'
 import { blockAnalytics, analyticsLeak } from '../lib/analytics-block.mjs'
 import { PRESS } from '../../lib/press.js'
 import { TERMS_CAPTURE_SCRIPT } from '../../lib/terms.js'
+import { eveningReasons } from './press-kit-guard.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const P = (...p) => path.join(ROOT, ...p)
@@ -81,6 +83,9 @@ const ON_SCREEN = `(() => { const out = [], r = document.createRange(), w = docu
     if (b.width && b.height && b.bottom > 0 && b.top < innerHeight && b.right > 0 && b.left < innerWidth && n.parentElement.checkVisibility({ opacityProperty: true, visibilityProperty: true })) out.push(n.textContent.trim()) }
   return out })()`
 const sleep = ms => new Promise(r => setTimeout(r, ms))
+// the summit page is stored for six hours: one request first starts the renewal of a copy from the evening before,
+// so the shot shows today's "As of" instead of being refused for it
+if (!KEEP.includes('2-summit')) { await fetch(BASE + '/mountains/schafberg').catch(() => {}); await sleep(15000) }
 const { targets, close } = await launchBrowser(EDGE, 'press-')
 const ws = new WebSocket(targets.find(t => t.type === 'page').webSocketDebuggerUrl)
 await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject })
@@ -111,18 +116,16 @@ try {
     let ok = false
     for (let i = 0; i < 120 && !ok; i++) { await sleep(250); ok = await ev(`(document.documentElement.dataset.app === '1') === ${view === 'app'} && ${ready}`) }
     if (!ok) throw new Error(`${name}: ${url} did not show in the ${view === 'app' ? 'app' : 'website'} view`)
-    // a route with no favourable start today: tomorrow's, from the row of seven day buttons
-    if (await ev(`document.body.innerText.includes('No favourable start today')`)) {
-      await ev(`[...document.querySelectorAll('[role=group]')].find(g => g.querySelectorAll('button').length === 7)?.querySelectorAll('button')[1]?.click()`)
-      await sleep(5000)
-    }
     // the search field stays empty, as on the store screenshots
     await ev(`(() => { const i = document.querySelector('.home-search input'); if (!i) return; Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(i, ''); i.dispatchEvent(new Event('input', { bubbles: true })); i.blur() })()`)
     await sleep(4000) // the entrance and the map tiles settle
     // the press sees the feature working, as the stores do: a summit on Today and a route with a start today,
-    // which in the Alps means a capture in the morning
-    const night = await ev(`document.body.innerText.includes('No favourable') || [...document.querySelectorAll('[role=tab][aria-selected=true]')].some(t => /Tomorrow|Week/.test(t.textContent))`)
-    if (night) throw new Error(`${name}: shows "No favourable" or a tab past Today; run this in the morning, Alps time`)
+    // which in the Alps means a capture in the morning; the route's day picker is the row of seven day buttons
+    const why = eveningReasons(await ev(`({ text: document.body.innerText,
+      tabs: [...document.querySelectorAll('[role=tab][aria-selected=true]')].map(t => t.textContent),
+      dayIndex: (() => { const g = [...document.querySelectorAll('[role=group]')].find(g => g.querySelectorAll('button').length === 7)
+        return g ? [...g.querySelectorAll('button')].findIndex(b => b.getAttribute('aria-pressed') === 'true') : -1 })() })`))
+    if (why.length) throw new Error(`${name}: ${why.join('; ')}; run this in the morning, Alps time`)
     const bad = (await ev(ON_SCREEN)).filter(t => DASH.test(t) || /safe|sicher/i.test(t))
     if (bad.length) throw new Error(`${name}: shows ${bad.map(t => `"${t}"`).join(', ')}`)
     const { result } = await send('Page.captureScreenshot', { format: 'png' })
