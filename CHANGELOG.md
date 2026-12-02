@@ -3,6 +3,16 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
+## 2026-12-02
+
+### Update: the app shows the short film too
+- Open "What is consensus forecasting?" on the app's start page to see the 28-second film that explains it. It was on the website only until now. German readers see the German film, everyone else the English one.
+- It plays muted and starts only when you open that section. With Reduce Motion it waits for you to press play, and you can pause it at any time.
+
+### Changed: the film in the app, square at every width
+- `app/components/PromoVideo.jsx` is no longer `web-only`. `lib/promo-film.js` picks the file: the 16:9 film only on the website from 64rem, the square film everywhere else and in the app at every width (a tablet in landscape keeps the square box, which the app's CSS already holds square). The app is read after hydration, so the first render stays the server's (`lib/promo-film.test.js`, rendered with react-dom/server).
+- A square film is about 1.2 MB. It loads only once the folded section is open and the film is in view, as on the website. Open-Meteo: no change.
+
 ## 2026-12-01
 
 ### Changed: the iPhone app's privacy manifest names Analytics as a second purpose of the approximate location

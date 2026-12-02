@@ -1200,7 +1200,7 @@ ${url}`)
         {/* id: linked from the README as metablend.app/#how-it-works */}
         <div id="how-it-works" className="mt-16 max-w-2xl">
           <Fold icon={Info} title={t(lang, 'howTitle')} keep>
-            {/* the 28-second film, website only (app/components/PromoVideo.jsx) */}
+            {/* the 28-second film, on the website and in the app (app/components/PromoVideo.jsx) */}
             <PromoVideo lang={lang} />
             <div className="how-text space-y-3 text-sm text-zinc-400 leading-relaxed">
               <p>{t(lang, 'howP1')}</p>
