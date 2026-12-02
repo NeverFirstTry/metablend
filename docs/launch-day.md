@@ -15,9 +15,9 @@ production, 23 November to 1 December 2026; the own Open-Meteo server answers fi
 
 ## The evening before
 
-- **Rollback target:** `npx vercel ls metablend --prod --scope never-s-projects1`, the newest Ready
-  production deployment. On 1 December it is `https://metablend-i68g1088f-never-s-projects1.vercel.app`
-  (main 00220797); every deploy until the 14th replaces it. Write the one of the 14th here: ____________
+- **Rollback target:** `npx vercel ls metablend --prod --scope <team>`, the newest Ready production
+  deployment. Every deploy until the 14th replaces it; write the one of the 14th into the handoff note, not
+  into this public file.
 - `npx vercel whoami` answers: the rollback runs through this login.
 - App Store Connect: the version is "Pending Developer Release" ("Manually release this version" was set
   before submitting).
@@ -60,11 +60,11 @@ production, 23 November to 1 December 2026; the own Open-Meteo server answers fi
 
 - **When:** after the badge redeploy, `/api/health` not 200 or the Wien search failing: at once, before any
   diagnosis. Then tell the owner.
-- **How:** `npx vercel rollback <rollback target> --scope never-s-projects1 --yes`, then `/api/health` 200.
+- **How:** `npx vercel rollback <rollback target> --scope <team> --yes`, then `/api/health` 200.
 - **Target:** before the badge redeploy, the deployment written down the evening before; after it, the
   deployment just before it. Rolling back hides the badges again (they are built into the pages).
 - After a rollback, pushes to main no longer go live by themselves until a deployment is promoted again
-  (`npx vercel promote <url> --scope never-s-projects1`), on the owner's go.
+  (`npx vercel promote <url> --scope <team>`), on the owner's go.
 - A rollback does not undo database rows, Vercel variables or the Discord post. The apps load their pages from metablend.app,
   so a rollback reaches them at once; the store releases themselves cannot be rolled back.
 

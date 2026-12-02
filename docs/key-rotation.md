@@ -28,23 +28,23 @@ env files. Rotate at once after a leak; otherwise once a year and when someone w
 |---|---|---|---|
 | Supabase service key (production) | every server route through `lib/supabase.js`; admin scripts | Vercel Production and Preview `SUPABASE_SERVICE_ROLE_KEY`; `.env.production-admin` | yes, as a new secret key |
 | Supabase public key (production) | `lib/supabase.js`, only when the service key is missing | Vercel Production and Preview `NEXT_PUBLIC_SUPABASE_ANON_KEY`; `.env.production-admin` | yes |
-| Database password (production) | nothing in this repository | your password manager | no, but nothing here breaks |
+| Database password (production) | nothing in this repository | kept outside the repository | no, but nothing here breaks |
 | WeatherAPI | `lib/weather.js` (current conditions in the blend, the hourly station calibration) | Vercel Production `WEATHERAPI_KEY`; `.env.local` | breaks at once |
 | OpenWeatherMap | `lib/weather.js` | Vercel Production `OPENWEATHERMAP_API_KEY`; `.env.local` | yes |
 | Visual Crossing | `lib/weather.js`, `app/api/calibrate` (daily 06:00 UTC), `app/api/cleanup` (daily 05:00 UTC) | Vercel Production `VISUAL_CROSSING_KEY`; `.env.local` | breaks at once |
 | APNs key (iPhone push) | `lib/push/send.js` | Vercel Production `APNS_KEY`, `APNS_KEY_ID` (`APNS_TEAM_ID` is not secret and stays); the `.p8` file where you keep it | yes |
 | FCM service account (Android push) | `lib/push/send.js` | Vercel Production `FIREBASE_PRIVATE_KEY`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PROJECT_ID` | yes |
-| App Store Connect API key | `fastlane/Fastfile` (iOS lanes) | the Mac: `.p8` file outside the repository, `APP_STORE_CONNECT_API_KEY_KEY_FILEPATH`, `_KEY_ID`, `_ISSUER_ID` | yes |
+| App Store Connect API key | `fastlane/Fastfile` (iOS lanes) | the machine that runs fastlane: `.p8` file outside the repository, `APP_STORE_CONNECT_API_KEY_KEY_FILEPATH`, `_KEY_ID`, `_ISSUER_ID` | yes |
 | Play service account | `fastlane/Fastfile` (Android lane) | the machine that uploads: JSON file outside the repository, path in `SUPPLY_JSON_KEY` | yes |
-| Cloudflare tunnel token | the `cloudflared` container on the home server | home server `~/open-meteo/tunnel.env` (`TUNNEL_TOKEN`) | the running tunnel keeps its connections until restarted |
-| Cloudflare service token `metablend-vercel` | `lib/open-meteo.js`, sent only to our own Open-Meteo server | Vercel Production `OPEN_METEO_SELF_ID`, `OPEN_METEO_SELF_SECRET`; main folder `.env.local`; your password manager | yes, with a grace period |
-| Discord bot token | `bot.py` of the MetaBlend bot (not in this repository) | NAS, the bot's folder, `.env` (`DISCORD_TOKEN`, mode 600) | breaks at once |
-| Vercel tokens | the Vercel CLI (deploys, rollback, `env ls`, metrics); the Vercel connector of the Claude sessions | CLI login in your user profile on each machine; the connector's sign-in in Claude's settings | yes |
+| Cloudflare tunnel token | the `cloudflared` container on the home server | the home server, the tunnel's env file (`TUNNEL_TOKEN`) | the running tunnel keeps its connections until restarted |
+| Cloudflare service token (the one the tunnel's lock accepts) | `lib/open-meteo.js`, sent only to our own Open-Meteo server | Vercel Production `OPEN_METEO_SELF_ID`, `OPEN_METEO_SELF_SECRET`; main folder `.env.local` | yes, with a grace period |
+| Discord bot token | `bot.py` of the MetaBlend bot (not in this repository) | the bot's host, its `.env` (`DISCORD_TOKEN`) | breaks at once |
+| Vercel tokens | the Vercel CLI (deploys, rollback, `env ls`, metrics); tools connected to the Vercel account | the CLI login on each machine that deploys; each connected tool's sign-in | yes |
 
 ## Supabase service key (production)
 
-Production's service key is still a legacy JWT key; the public key is already a new `sb_publishable_` key.
-A legacy service key cannot be renewed alone: renewing the JWT secret replaces every legacy key at once.
+Supabase > Project Settings > API Keys shows which kind of key each one is. A legacy (JWT) service key
+cannot be renewed alone: renewing the JWT secret replaces every legacy key at once.
 The way that touches only this key is to move to a new `sb_secret_` key.
 
 1. **Dev first.** `lib/supabase.js` sends the key in both the `apikey` and the `Authorization` header. Make a
@@ -132,7 +132,7 @@ tied to the account, not the key.
 
 1. App Store Connect > Users and Access > Integrations > App Store Connect API > new key, role App Manager.
    Download the `.p8` once, to a place outside the repository (the lane refuses a key inside it).
-2. On the Mac: point `APP_STORE_CONNECT_API_KEY_KEY_FILEPATH` at the new file and set the new
+2. On the machine that runs fastlane: point `APP_STORE_CONNECT_API_KEY_KEY_FILEPATH` at the new file and set the new
    `APP_STORE_CONNECT_API_KEY_KEY_ID`; the issuer ID stays.
 3. After the check: revoke the old key on the same page, delete its file.
 
@@ -150,7 +150,7 @@ stops with an authentication error).
 
 ## Cloudflare tunnel token
 
-1. Cloudflare dashboard > Networking > Tunnels > `home` > Rotate token (an older Cloudflare page calls it
+1. Cloudflare dashboard > Networking > Tunnels > the tunnel > Rotate token (an older Cloudflare page calls it
    Refresh token, on the tunnel's Overview tab). From then on the old token opens no new connections; the
    running tunnel keeps its connections until it restarts.
 2. On the server, the blind prompt of `docs/home-server.md` step 9c writes the new `tunnel.env`.
@@ -161,15 +161,14 @@ stops with an authentication error).
 healthy, step 9d answers 401 without and 200 with the service token, `/api/health/meteo` 200. Nothing on
 Vercel changes.
 
-## Cloudflare service token `metablend-vercel`
+## Cloudflare service token (the tunnel's)
 
-It ends one year after it was made (late November 2027); `docs/home-server.md` step 9 says to keep the
+It ends one year after it was made; `docs/home-server.md` step 9 says to keep the
 date in your calendar.
 
-1. Zero Trust > Access controls > Service credentials > Service Tokens > `metablend-vercel` > Rotate secret.
+1. Zero Trust > Access controls > Service credentials > Service Tokens > the token > Rotate secret.
    The old secret keeps working for the grace period you choose; the Client ID stays.
-2. Vercel Production `OPEN_METEO_SELF_SECRET` (Sensitive), the main folder's `.env.local`, your password
-   manager. Redeploy within the grace period.
+2. Vercel Production `OPEN_METEO_SELF_SECRET` (Sensitive), the main folder's `.env.local`. Redeploy within the grace period.
 
 **Check:** step 9d with the new secret answers 200; `/api/health/meteo` 200; after the redeploy the
 `self:` rows in `open_meteo_calls` grow again.
@@ -177,11 +176,11 @@ date in your calendar.
 ## Discord bot token (breaks at once)
 
 1. Discord developer portal > the bot's application > Bot > Reset Token.
-2. On the NAS, in the bot's folder: the blind prompt from the bot's README (section 3) writes the new
+2. On the bot's host: the blind prompt from the bot's README (section 3) writes the new
    `.env`, mode 600.
-3. Container Manager > Project > Action > Build.
+3. Rebuild the bot's container (the bot's README, "Day to day").
 
-The bot's README says the token also shows in the container's settings for DSM admins; don't screenshot
+The bot's README says the token also shows in the container's settings for the host's admins; don't screenshot
 them. **Check:** `bot-logs` shows the start; `/status` answers. Between steps 1 and 3 the bot and its status
 watcher are off.
 
@@ -192,9 +191,9 @@ GitHub or in the repository; Vercel's own OIDC tokens renew themselves.
 
 1. On each machine: `npx vercel logout`, then `npx vercel login` (a new token).
 2. Delete the old token in the list. A token you don't recognise: delete it and say so.
-3. The Claude sessions' Vercel connector: disconnect and sign in again in Claude's connector settings.
+3. Any tool connected to the Vercel account: disconnect it and sign in again.
 
-**Check:** `npx vercel whoami` and `npx vercel ls --scope never-s-projects1`. Do this not on a day that may
+**Check:** `npx vercel whoami` and `npx vercel ls --scope <team>`. Do this not on a day that may
 need a rollback: the rollback runs through this login.
 
 ## All at once, in one sitting
@@ -203,7 +202,7 @@ need a rollback: the rollback runs through this login.
    token, Vercel logins.
 2. Supabase dev test (step 1 of the service key).
 3. New values beside the old ones: Supabase secret key, OpenWeatherMap key (wait until it answers), APNs
-   key, Firebase key, `metablend-vercel` secret (grace period).
+   key, Firebase key, the tunnel's service token secret (grace period).
 4. All of them into Vercel Production (and Preview where noted). Then WeatherAPI and Visual Crossing:
    renew, paste.
 5. One redeploy, post-deploy checks.
