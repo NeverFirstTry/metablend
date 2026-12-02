@@ -5,6 +5,14 @@ All notable changes to MetaBlend. Format loosely follows
 
 ## 2026-12-01
 
+### Update: the app shows the short film too
+- Open "What is consensus forecasting?" on the app's start page to see the 28-second film that explains it. It was on the website only until now. German readers see the German film, everyone else the English one.
+- It plays muted and starts only when you open that section. With Reduce Motion it waits for you to press play, and you can pause it at any time.
+
+### Changed: the film in the app, square at every width
+- `app/components/PromoVideo.jsx` is no longer `web-only`. `lib/promo-film.js` picks the file: the 16:9 film only on the website from 64rem, the square film everywhere else and in the app at every width (a tablet in landscape keeps the square box, which the app's CSS already holds square). The app is read after hydration, so the first render stays the server's (`lib/promo-film.test.js`, rendered with react-dom/server).
+- A square film is about 1.2 MB. It loads only once the folded section is open and the film is in view, as on the website. Open-Meteo: no change.
+
 ### Changed: the iPhone app's privacy manifest names Analytics as a second purpose of the approximate location
 - The app's privacy manifest (`PrivacyInfo.xcprivacy`) now matches the App Store form as filled in on 30 November: Coarse Location for App Functionality and Analytics (Plausible keeps country, region and city per visit, Vercel's analytics the country). It reaches phones with the next iPhone build.
 - `store/compliance.md` records the forms as filled in: Play's approximate location not ephemeral, for App functionality and Analytics; App interactions and Diagnostics required; the delete data URL https://metablend.app/privacy. A test now holds every data type's purposes in the manifest to the App Store answers.
