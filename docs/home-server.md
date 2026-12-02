@@ -12,7 +12,7 @@ This repository is public. The first part of the server's address and the two to
 
 - Three containers: `open-meteo` (the API, reachable only on the server itself), `open-meteo-sync` (fetches the model data), `cloudflared` (the tunnel).
 - One address, `https://NAME.neverfirsttry.dev`, that answers only a request carrying our service token.
-- No port opened on the router. The tunnel only connects outwards (port 7844, TCP and UDP).
+- The server is reached only through the tunnel, which connects outwards.
 
 ## 0. Is the hardware enough?
 
@@ -31,7 +31,7 @@ sudo apt update && sudo apt full-upgrade -y
 sudo apt install -y unattended-upgrades ufw smartmontools curl
 sudo dpkg-reconfigure -plow unattended-upgrades      # answer Yes: security updates install themselves
 sudo ufw default deny incoming && sudo ufw default allow outgoing
-sudo ufw allow from 192.168.0.0/16 to any port 22 proto tcp   # SSH from the home network only; change the range if yours differs
+sudo ufw allow from <home network range> to any port <SSH port> proto tcp   # SSH from the home network only
 sudo ufw enable
 grep -c avx2 /proc/cpuinfo
 timedatectl | grep synchronized
@@ -216,17 +216,18 @@ docker stats --no-stream --format "{{.Name}} {{.MemUsage}} {{.CPUPerc}}"
 
 In this order, so that the address is never open: first the token, then the lock, then the tunnel.
 
-**9a. The service token.** Zero Trust > Access controls > Service credentials > Service Tokens > Create Service Token. Name it `metablend-vercel`, duration one year, Generate token. Copy the **Client ID** and the **Client Secret** into your password manager now: the secret is shown this one time. They never go into a chat, a commit or this repository.
+**9a. The service token.** Zero Trust > Access controls > Service credentials > Service Tokens > Create Service Token. Give it a name, duration one year, Generate token. Copy the **Client ID** and the **Client Secret** to a safe place outside the repository now: the secret is shown this one time. They never go into a chat, a commit or this repository.
 
-**9b. The lock.** Zero Trust > Access controls > Applications > Create new application > Self-hosted and private > Add public hostname: subdomain `NAME`, domain `neverfirsttry.dev`. Add one policy: action **Service Auth** (not Allow: with Allow, Cloudflare asks for a login), selector **Service Token**, value `metablend-vercel`. On the Additional settings tab switch on **401 Response for Service Auth policies**. Create.
+**9b. The lock.** Zero Trust > Access controls > Applications > Create new application > Self-hosted and private > Add public hostname: subdomain `NAME`, domain `neverfirsttry.dev`. Add one policy: action **Service Auth** (not Allow: with Allow, Cloudflare asks for a login), selector **Service Token**, value: the token from 9a. On the Additional settings tab switch on **401 Response for Service Auth policies**. Create.
 
-**9c. The tunnel.** Cloudflare dashboard > Networking > Tunnels > Create a tunnel, name it `home`. The page shows an install command that contains the tunnel's token, a long string. Copy only that string, then on the server:
+**9c. The tunnel.** Cloudflare dashboard > Networking > Tunnels > Create a tunnel and give it a name. The page shows an install command that contains the tunnel's token, a long string. Copy only that string, then on the server:
 
 ```bash
-mkdir -p -m 700 ~/open-meteo
-( umask 077; read -rsp "Tunnel token: " T; echo "TUNNEL_TOKEN=$T" > ~/open-meteo/tunnel.env )
+D="<a folder of your choice for the tunnel's file>"
+mkdir -p -m 700 "$D"
+( umask 077; read -rsp "Tunnel token: " T; echo "TUNNEL_TOKEN=$T" > "$D/tunnel.env" )
 docker run -d --name cloudflared --restart unless-stopped --network om-api \
-  --env-file ~/open-meteo/tunnel.env cloudflare/cloudflared:latest tunnel --no-autoupdate run
+  --env-file "$D/tunnel.env" cloudflare/cloudflared:latest tunnel --no-autoupdate run
 docker logs --tail 8 cloudflared
 ```
 
