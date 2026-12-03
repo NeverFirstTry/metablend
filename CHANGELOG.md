@@ -20,6 +20,20 @@ All notable changes to MetaBlend. Format loosely follows
 ### Changed: the home server guide names less
 - `docs/home-server.md`: the firewall rule's address range and port, the tunnel's outbound port, the token's and the tunnel's names and a folder path are placeholders now. The steps are the same.
 
+### Changed: the stalled-sync check looks only at the folders of the models the site asks our server for
+- Nothing changes for visitors. With the row's `"status": true`, `/api/health/meteo` now judges only the data folders of the models in the switch's row, not every folder our server keeps: a folder of a model that is not in the row (air quality, the ensembles nobody asks for) never raises an alarm.
+- DWD's regular ICON grids and their native twins count as one part, as fresh as the fresher of the two, so DWD stopping the regular grids (30 November) raises no alarm while the native ones arrive.
+- A row model with no folder in the status file is an alarm and named; a row model the check has no folders for is named and raises none. A status file older than 30 minutes stays an alarm.
+- The check also watches the two air-quality folders (CAMS Europe and global): our server answers air quality whatever the row's models.
+- A run counts as old after twice its model's interval, but never before 3 hours: the hourly models (KNMI, ICON-D2's rapid update, AROME's quarter-hour data, MET Nordic) would otherwise raise the alarm whenever the sync runs an hour late.
+- The folder table was checked against Open-Meteo's source at our server's version (1.8.0) on 3 December. `best_match` now names every folder it reads itself: ICON-EU and the ICON ensembles had been left to `icon_seamless`, which left the row on 1 December, so no model of the row watched them. ICON-D2's rapid update counts as two parts, hourly and 15-minute, so one that stalls is no longer hidden by the other.
+
+### Changed: our own Open-Meteo server gets more time for the 7-day outlook, and the public service is no longer asked for models that have nothing at the place
+- An outlook request waits for our server as long as its caller waits anyway (8 seconds for all models, 7 for the three-model fallback) before the public service is asked; everything else keeps 4 seconds. In the first fifteen hours 18 outlooks waited the full 4 seconds and then went to the public service whole.
+- When our server leaves a model empty because the place lies outside that model's area, the public service is not asked for it either: it has nothing there and answered such requests with an error (127 in the morning of 30 November, from the two-hour rain's AROME France, MET Nordic and US models and the station check's MET Nordic). ICON-D2, AROME France HD and RRFS now have their areas.
+- Each pause of our server after three failures in a row is counted once (`self-pause:<kind>`), so a report can count them instead of estimating.
+- The weather along a route is answered by our server: a request for several places gets a list, one answer per place, and that list was taken as empty, so every route also went to the public service whole. A list is now our answer when every place in it is answered; when one place lacks a model, the public service answers the whole list, as before.
+
 ## 2026-12-02
 
 ### Update: the app shows the short film too
