@@ -16,7 +16,7 @@ Facts behind every answer:
 - Push notifications (opt-in): push token, a hash of a random app key, home city,
   alert choices, briefing hour, planned peaks/dates/routes, language, unit, 14-day send log.
 - Weather feedback (opt-in): city, temperature, condition, date, the city's map coordinates.
-- Analytics: Plausible and Vercel Web Analytics (cookieless, aggregate page counts) and Vercel Speed Insights (anonymous load times). Plausible keeps the visitor's country, region and city with each visit, derived from the IP address, which it never stores (plausible.io/data-policy, read 2026-11-30); Vercel's analytics keep the country. That is the approximate location used for analytics in both forms.
+- Analytics: Plausible and Vercel Web Analytics (cookieless, aggregate page counts) and Vercel Speed Insights (anonymous load times). Plausible keeps the visitor's country, region and city with each visit, derived from the IP address, which it never stores (plausible.io/data-policy, read 2026-11-30). Vercel Web Analytics may store country, region and city with a page view ("Geolocation", vercel.com/docs/analytics/privacy-policy), Vercel Speed Insights the country (vercel.com/docs/speed-insights/privacy-policy; both read 2026-12-03). That is the approximate location used for analytics in both forms.
 - Android tester sign-up (opt-in form on /testers, reachable inside the app until both stores are live): e-mail address, optionally phone model and country; deleted when the closed test ends.
 - Everything travels over HTTPS.
 

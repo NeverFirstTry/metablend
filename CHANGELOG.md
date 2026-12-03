@@ -3,6 +3,23 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
+## 2026-12-03
+
+### Update: the privacy notice names the approximate location in our visit statistics
+- The privacy notice now says which approximate location our visit statistics keep with a page view: country, region and city (Plausible, which derives it from the IP address and does not store the address, and Vercel Web Analytics) and the country (Vercel Speed Insights). What is collected has not changed; the notice now says it, in all 13 languages.
+
+### Changed: the analytics passage of /privacy and the store forms' facts line
+- `app/privacy/content.jsx`: the analytics passage gains two sentences in each language. The German is the owner's approved wording of 2026-12-03, the other 12 are translated from it. `lib/legal-pages.test.js` holds all 13 word for word, and the German at the end of its passage.
+- `store/compliance.md`: the facts line said Vercel's analytics keep the country. Vercel's own pages (read 2026-12-03) say Web Analytics may store country, region and city with a data point and Speed Insights the country. No form answer changes: both forms already name country, region and city for analytics.
+- No route, no SQL, nothing new collected. Open-Meteo: no change.
+
+### Added: guides for key rotation and for launch day
+- `docs/key-rotation.md`: for every secret, where it is used, where it is stored, the order to replace it and how to check the new one. Names and places only.
+- `docs/launch-day.md`: one page for 15 December: the release order, what to watch with last week's figures as the normal, the rollback, and the day's one planned redeploy.
+
+### Changed: the home server guide names less
+- `docs/home-server.md`: the firewall rule's address range and port, the tunnel's outbound port, the token's and the tunnel's names and a folder path are placeholders now. The steps are the same.
+
 ## 2026-12-02
 
 ### Update: the app shows the short film too
