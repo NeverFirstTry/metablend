@@ -13,7 +13,9 @@ production, 23 November to 1 December 2026; the own Open-Meteo server answers fi
 - **The release entry's heading** is the one the bot reads that day. The format the owner set on 2026-12-04:
   `### Release 1.x` under its `## <date>` line, no date in the heading, with `#### New`, `#### Improved` and
   `#### Fixed` below it. Until the bot has switched to that format it posts `### Release: …`. Ask the bot
-  session on the 16th which one it reads, and write the entry that way.
+  session on the 16th which one it reads, and write the entry that way. A heading the bot does not read
+  that day is recorded as seen and never posted, not even after a later switch: the bot's switch has to be
+  live before the entry reaches main.
 - No SQL on production except the switch-off line under "Own Open-Meteo server", and only if that server
   fails.
 - Tell Design and the other sessions the day before that main is closed on the 17th.
