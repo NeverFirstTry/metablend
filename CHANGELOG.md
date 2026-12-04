@@ -11,9 +11,11 @@ All notable changes to MetaBlend. Format loosely follows
 - The answer names the model behind `hoursAhead` (`aheadModel`).
 - A part whose newer run reached the source less than 90 minutes ago is `catchingUp` and raises no alarm: our sync is on its way.
 
-### Changed: a page waits 1.5 seconds for our own server, and one request that runs into its time limit leaves it out for ten minutes
+### Changed: a page waits 1.5 seconds for our own server, and two requests in a row that run into their time limit leave it out for ten minutes
 - The forecast's and a summit's questions wait 1.5 s for our server before the public service is asked (4 s before; a healthy answer takes 0.1 to 0.3 s). The outlook keeps its longer wait, everything else 4 s.
-- A request that runs into its time limit leaves our server out for ten minutes at once, counted as `self-pause:<kind>`. Other failures still need three in a row, for one minute. On 2 December the tunnel dropped requests for about ten minutes after each full hour, each waited 4 s, and no pause ever started.
+- Two requests in a row that run into their time limit leave our server out for ten minutes, counted as `self-pause:<kind>`; an answer in between starts the row again. One alone counts as one of the three failures in a row that leave it out for one minute. On 2 December the tunnel dropped requests for about ten minutes after each full hour, each waited 4 s, and no pause ever started.
+- Why two and not one (owner, 2026-12-04): on 3 December, of 1,210 forecast requests to our server, 90 % were answered within 0.8 s and 95 % within 2.1 s (Vercel's timing of the site's requests), so 5 to 10 % took longer than 1.5 s, spread over 11 of the day's 24 hours. One slow answer is not a stall; two back to back are.
+- Open-Meteo: a page request slower than 1.5 s now goes to the public service. Estimated from that one day's timing, not counted: 60 to 120 forecast requests a day, about 120 to 240 weighted calls (about 2 weighted calls for a page request, 26 to 28 November), on top of 1,609 to 1,843 requests and 3,559 to 3,885 weighted calls a day on 1 to 3 December. The count per 24 hours follows after the deploy.
 
 ### Fixed: /api/health no longer calls the warnings job late in an hour without a changed feed
 - The job is judged by when the database last checked a warnings feed (late after 60 minutes) and by a changed feed that has waited over 30 minutes, read from `warning_feeds` (times only, never the feeds). Its rows in `job_runs` exist only when a feed changed, which made the check answer 503 on 2 December while the job ran on time.
