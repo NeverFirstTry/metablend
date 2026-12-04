@@ -3,6 +3,13 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
+## 2026-12-04
+
+### Changed: the press kit says which part of a shot never turned ready, waits longer for the map, and keeps its good shots
+- `scripts/brand/press-kit.mjs`: a shot that never turns ready names the part still missing (the app or website view, the map tile, the start line), and the route adds what its map and start line show, with the tile servers asked. Before, two runs on the Mac stopped with "did not show in the app view" and nothing more (3 and 4 December).
+- The route waits 60 s instead of 30 for its map; its tiles come from OpenTopoMap, not from us.
+- Each good shot is saved at once in `.press-shots/` (not in git). `KEEP=1-forecast,2-summit` keeps those from there (it prints when they were taken), else from the last kit's zip as before, so a run that stops at the route no longer loses the shots before it.
+
 ## 2026-12-02
 
 ### Changed: the press kit refuses an evening shot by what is on screen

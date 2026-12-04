@@ -26,3 +26,10 @@ export function eveningReasons({ text = '', dayIndex = -1, tabs = [] }, now = ne
   }
   return out
 }
+
+// The wait's report when a shot never turned ready: which named parts of its ready check were still false, and
+// what the page said about them (owner, 2026-12-04, after two Mac runs stopped with "did not show" and no more).
+export function notReady({ name, url, view, seconds, parts, detail }) {
+  const missing = Object.entries(parts).filter(([, ok]) => !ok).map(([k]) => k)
+  return `${name}: ${url} did not show in the ${view} view within ${seconds} s; still missing: ${missing.join(', ')}${detail ? ` (${detail})` : ''}`
+}

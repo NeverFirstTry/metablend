@@ -3,7 +3,16 @@
 // picker stood on Tomorrow. These cases are those screens, word for word, plus the morning they should have been.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { eveningReasons } from './press-kit-guard.mjs'
+import { eveningReasons, notReady } from './press-kit-guard.mjs'
+
+// the Mac runs of 3 and 4 December stopped with "3-route: ... did not show in the app view" and nothing more
+test('a shot that never turned ready names the parts still missing, with what the page said about them', () => {
+  const msg = notReady({ name: '3-route', url: '/hike?peak=schafberg&route=osm-275437', view: 'app', seconds: 60,
+    parts: { 'the app view': true, 'a loaded map tile': false, 'the start line': true }, detail: 'map tiles: 6 asked, 0 loaded (a.tile.opentopomap.org)' })
+  assert.equal(msg, '3-route: /hike?peak=schafberg&route=osm-275437 did not show in the app view within 60 s; still missing: a loaded map tile (map tiles: 6 asked, 0 loaded (a.tile.opentopomap.org))')
+  assert.match(notReady({ name: '2-summit', url: '/mountains/schafberg', view: 'website', seconds: 30, parts: { 'the website view': false, 'the Live button': false } }),
+    /within 30 s; still missing: the website view, the Live button$/)
+})
 
 const EVENING = new Date('2026-12-01T19:00:00Z') // 20:00 in Vienna
 const MORNING = new Date('2026-12-03T07:17:00Z') // 08:17 in Vienna
