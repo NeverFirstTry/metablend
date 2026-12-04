@@ -19,6 +19,9 @@ All notable changes to MetaBlend. Format loosely follows
 - The job is judged by when the database last checked a warnings feed (late after 60 minutes) and by a changed feed that has waited over 30 minutes, read from `warning_feeds` (times only, never the feeds). Its rows in `job_runs` exist only when a feed changed, which made the check answer 503 on 2 December while the job ran on time.
 - No SQL. Open-Meteo: shorter waits; during a ten-minute pause that server's requests go to the public service.
 
+### Changed: one global model without a value no longer makes a forecast a thin blend
+- `/api/forecast`: when one of the four global models (GEM, JMA, CMA, AIFS) has no value while the shared request answered, the model is left out and the blend counts as full: kept 15 minutes, `partial` false, no log line. Two or more missing are a thin blend as before (2 minutes, logged). On 4 December CMA GRAPES had run out at its source, and 17 forecasts in 12 places were logged as thin for it alone, lines that `/api/health` counts as failed requests to outside services.
+
 ### Changed: the launch day's page and the checklist say Thursday 17 December
 - `docs/launch-day.md` and `docs/launch-checklist.md`: release on both stores at about 12:00 Vienna, then both store pages on a phone and the website's store badges, the launch post at 18:30, the press release that evening or the next morning (it was 15 December).
 

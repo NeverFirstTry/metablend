@@ -6,9 +6,14 @@ production, 23 November to 1 December 2026; the own Open-Meteo server answers fi
 
 ## Rules for the day
 
-- **No merges and no code deploys.** The one planned exception (owner, 2026-12-01): set the two store-badge
-  variables in Vercel, then push one changelog-only commit to main with the `### Release:` entry. Its build
-  is the day's one redeploy and carries both the badges (`lib/hike/stores.js`) and the Discord release post.
+- **No merges and no code deploys.** The one planned exception (owner, 2026-12-01 and 2026-12-04): at midday,
+  set the two store-badge variables in Vercel, then push one changelog-only commit to main with the release
+  entry. Its build is the day's one redeploy and carries both the badges (`lib/hike/stores.js`) and the
+  Discord release post. There is no second deploy at 18:30: the launch post is a post.
+- **The release entry's heading** is the one the bot reads that day. The format the owner set on 2026-12-04:
+  `### Release 1.x` under its `## <date>` line, no date in the heading, with `#### New`, `#### Improved` and
+  `#### Fixed` below it. Until the bot has switched to that format it posts `### Release: …`. Ask the bot
+  session on the 16th which one it reads, and write the entry that way.
 - No SQL on production except the switch-off line under "Own Open-Meteo server", and only if that server
   fails.
 - Tell Design and the other sessions the day before that main is closed on the 17th.
@@ -35,7 +40,7 @@ production, 23 November to 1 December 2026; the own Open-Meteo server answers fi
    and install from each.
 5. **When both listings open: store badges.** Vercel > Settings > Environment Variables,
    Production: `NEXT_PUBLIC_STORE_BADGES=on` and `NEXT_PUBLIC_APP_STORE_URL=` the App Store listing's
-   address. Then push the changelog-only commit with the `### Release:` entry to main (prepared and
+   address. Then push the changelog-only commit with the release entry to main (prepared and
    reviewed before the day; once posted, its heading is never edited). Its build is the one redeploy. A
    badge must never lead to a missing page, so this waits for both listings.
    After Ready: `/api/health` 200, `/api/forecast?city=Wien` 200, the search for "Wie" offers Wien first,
@@ -91,7 +96,7 @@ where started_at >= current_date and status_code <> 200 order by started_at desc
 
 ## Why the release post rides on the redeploy
 
-The bot reads `CHANGELOG.md` from main every 10 minutes and posts each new `### Release:` entry to the
+The bot reads `CHANGELOG.md` from main every 10 minutes and posts each new release entry to the
 updates channel with a ping. Getting that entry onto main is a push, and every push to main deploys
 (`vercel.json` has no step that skips a changelog-only commit). Decided (owner, 2026-12-01): the badge
 variables plus the changelog-only commit make the day's one redeploy. Not chosen: a post by hand (the bot
