@@ -10,12 +10,12 @@ production, 23 November to 1 December 2026; the own Open-Meteo server answers fi
   set the two store-badge variables in Vercel, then push one changelog-only commit to main with the release
   entry. Its build is the day's one redeploy and carries both the badges (`lib/hike/stores.js`) and the
   Discord release post. There is no second deploy at 18:30: the launch post is a post.
-- **The release entry's heading** is the one the bot reads that day. The format the owner set on 2026-12-04:
-  `### Release 1.x` under its `## <date>` line, no date in the heading, with `#### New`, `#### Improved` and
-  `#### Fixed` below it. Until the bot has switched to that format it posts `### Release: …`. Ask the bot
-  session on the 16th which one it reads, and write the entry that way. A heading the bot does not read
-  that day is recorded as seen and never posted, not even after a later switch: the bot's switch has to be
-  live before the entry reaches main.
+- **The release entry** goes into `CHANGELOG.md` in the format the bot posts today (owner, 2026-12-04: no
+  format switch before launch): `## 2026-12-17`, then `### Release: MetaBlend 1.0 …`, with the colon. Its
+  text is shown to the owner before the day. The new format (`### Release 1.x`, `### Fix: …`, sections as
+  `####`) comes with the changelog's split between 18 December and 6 January, after the bot's version 1.6.1
+  is live; the old file then moves to `docs/CHANGELOG-pre-release.md`. Until then no heading in the new
+  format reaches main: the bot records a heading it does not read as seen and never posts it later.
 - No SQL on production except the switch-off line under "Own Open-Meteo server", and only if that server
   fails.
 - Tell Design and the other sessions the day before that main is closed on the 17th.
