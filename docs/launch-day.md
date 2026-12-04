@@ -1,6 +1,6 @@
-# Launch day, 15 December 2026
+# Launch day, Thursday 17 December 2026
 
-One page for the day both apps go live. Times are Vienna time (UTC+1). The normal figures are from
+One page for the day both apps go live (date and times: owner, 2026-12-04). Times are Vienna time (UTC+1). The normal figures are from
 production, 23 November to 1 December 2026; the own Open-Meteo server answers first since the evening of
 29 November.
 
@@ -11,12 +11,12 @@ production, 23 November to 1 December 2026; the own Open-Meteo server answers fi
   is the day's one redeploy and carries both the badges (`lib/hike/stores.js`) and the Discord release post.
 - No SQL on production except the switch-off line under "Own Open-Meteo server", and only if that server
   fails.
-- Tell Design and the other sessions the day before that main is closed on the 15th.
+- Tell Design and the other sessions the day before that main is closed on the 17th.
 
 ## The evening before
 
 - **Rollback target:** `npx vercel ls metablend --prod --scope <team>`, the newest Ready production
-  deployment. Every deploy until the 14th replaces it; write the one of the 14th into the handoff note, not
+  deployment. Every deploy until the 16th replaces it; write the one of the 16th into the handoff note, not
   into this public file.
 - `npx vercel whoami` answers: the rollback runs through this login.
 - App Store Connect: the version is "Pending Developer Release" ("Manually release this version" was set
@@ -27,11 +27,13 @@ production, 23 November to 1 December 2026; the own Open-Meteo server answers fi
 
 ## Release order
 
-1. **About 08:00: readings.** The three health addresses 200; the queries below noted as the day's start.
-2. **About 09:00: App Store.** App Store Connect > the app > the version > Release This Version. Apple
+1. **In the morning: readings.** The three health addresses 200; the queries below noted as the day's start.
+2. **About 12:00: App Store.** App Store Connect > the app > the version > Release This Version. Apple
    first, because it can take some hours before the app shows in every country.
 3. **Right after: Google Play.** Publishing overview > Publish changes.
-4. **When both listings open on a phone: store badges.** Vercel > Settings > Environment Variables,
+4. **Then: both store pages on a phone.** Open the App Store listing and the Google Play listing on a phone
+   and install from each.
+5. **When both listings open: store badges.** Vercel > Settings > Environment Variables,
    Production: `NEXT_PUBLIC_STORE_BADGES=on` and `NEXT_PUBLIC_APP_STORE_URL=` the App Store listing's
    address. Then push the changelog-only commit with the `### Release:` entry to main (prepared and
    reviewed before the day; once posted, its heading is never edited). Its build is the one redeploy. A
@@ -39,8 +41,10 @@ production, 23 November to 1 December 2026; the own Open-Meteo server answers fi
    After Ready: `/api/health` 200, `/api/forecast?city=Wien` 200, the search for "Wie" offers Wien first,
    twice three minutes apart. A failed check means the rollback below, at once. The redeploy renders the
    summit pages again: about 1,000 Open-Meteo calls. Within 10 minutes the bot posts the entry to the
-   updates channel with a ping.
-5. **Then the other announcements:** the social posts, the newspaper.
+   updates channel with a ping. Then look at the badges on the website, on a phone and on a desktop: each
+   opens its store page.
+6. **18:30: the launch post.**
+7. **The press release:** that evening, or on the morning of Friday 18 December.
 
 ## What to watch
 
@@ -91,5 +95,5 @@ The bot reads `CHANGELOG.md` from main every 10 minutes and posts each new `### 
 updates channel with a ping. Getting that entry onto main is a push, and every push to main deploys
 (`vercel.json` has no step that skips a changelog-only commit). Decided (owner, 2026-12-01): the badge
 variables plus the changelog-only commit make the day's one redeploy. Not chosen: a post by hand (the bot
-would post the entry again later), or the entry in the last deploy before the 15th (posted before the apps
+would post the entry again later), or the entry in the last deploy before the 17th (posted before the apps
 are live).

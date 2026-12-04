@@ -1,4 +1,4 @@
-# Launch checklist: both stores live by 2026-12-15
+# Launch checklist: both stores live on 2026-12-17
 
 **Before any monetisation:** Open-Meteo's and RainViewer's free tiers are non-commercial. Subscriptions or ads count as commercial use for Open-Meteo, and RainViewer's free API is for small-scale community use. Move to their paid plans first.
 
@@ -21,7 +21,7 @@ State as of 2026-11-05. **Done** = finished and in the repo. **Open** = Claude c
 | 2026-11-15 | New iPhone build uploaded to TestFlight |
 | 2026-11-22 | Device and accessibility checks finished on both platforms |
 | 2026-12-01 | App Store submission sent, leaving two weeks for a rejection and a resubmission |
-| 2026-12-15 | Both live; press Release on iOS |
+| 2026-12-17 (Thursday) | Launch day (owner, 2026-12-04; it was 15 December before). About 12:00 Vienna: press Release on iOS and Publish on Google Play, then check both store pages on a phone and the store badges on the website. 18:30: the launch post. The press release that evening or on the morning of 18 December. The day's page: `docs/launch-day.md` |
 
 Google's production review has no fixed length and can come back with questions, so the Android date has the least control. Apply on the first possible day.
 

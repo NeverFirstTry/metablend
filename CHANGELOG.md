@@ -19,6 +19,9 @@ All notable changes to MetaBlend. Format loosely follows
 - The job is judged by when the database last checked a warnings feed (late after 60 minutes) and by a changed feed that has waited over 30 minutes, read from `warning_feeds` (times only, never the feeds). Its rows in `job_runs` exist only when a feed changed, which made the check answer 503 on 2 December while the job ran on time.
 - No SQL. Open-Meteo: shorter waits; during a ten-minute pause that server's requests go to the public service.
 
+### Changed: the launch day's page and the checklist say Thursday 17 December
+- `docs/launch-day.md` and `docs/launch-checklist.md`: release on both stores at about 12:00 Vienna, then both store pages on a phone and the website's store badges, the launch post at 18:30, the press release that evening or the next morning (it was 15 December).
+
 ## 2026-12-03
 
 ### Update: the privacy notice names the approximate location in our visit statistics
