@@ -3,6 +3,11 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
+## 2026-12-04
+
+### Fixed: the press page names the launch date as 17 December
+- /press, English and German: the key facts and "Get the app" say 17 December 2026 instead of the 15th (owner, 2026-12-04: the launch moves to Thursday 17 December). The press kit's README takes the same lines at its next build.
+
 ## 2026-12-03
 
 ### Update: the privacy notice names the approximate location in our visit statistics
