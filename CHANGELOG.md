@@ -3,6 +3,22 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
+## 2026-12-05
+
+### Changed: the health check of our own Open-Meteo server tells a model that is short at its source from a gap of ours
+- `/api/health/meteo`: a model whose data ends within 6 hours, or that has no value for the current hour, raises the alarm only when the gap is ours: one of its folders is old on our server, or Open-Meteo's own run file reaches further than our data. Otherwise the model is named under `shortAtSource` with its hours and its run, and the address stays 200. Two or more such models at once are the alarm ("models short at the source"): that points to the public service, not to one model.
+- On 4 December CMA GRAPES' runs had become short at Open-Meteo itself (24 hours of data). The address answered 503 "data running out" for 7 h 37 min while our server was well and held exactly what the public service held.
+- The answer names the model behind `hoursAhead` (`aheadModel`).
+- A part whose newer run reached the source less than 90 minutes ago is `catchingUp` and raises no alarm: our sync is on its way.
+
+### Changed: a page waits 1.5 seconds for our own server, and one request that runs into its time limit leaves it out for ten minutes
+- The forecast's and a summit's questions wait 1.5 s for our server before the public service is asked (4 s before; a healthy answer takes 0.1 to 0.3 s). The outlook keeps its longer wait, everything else 4 s.
+- A request that runs into its time limit leaves our server out for ten minutes at once, counted as `self-pause:<kind>`. Other failures still need three in a row, for one minute. On 2 December the tunnel dropped requests for about ten minutes after each full hour, each waited 4 s, and no pause ever started.
+
+### Fixed: /api/health no longer calls the warnings job late in an hour without a changed feed
+- The job is judged by when the database last checked a warnings feed (late after 60 minutes) and by a changed feed that has waited over 30 minutes, read from `warning_feeds` (times only, never the feeds). Its rows in `job_runs` exist only when a feed changed, which made the check answer 503 on 2 December while the job ran on time.
+- No SQL. Open-Meteo: shorter waits; during a ten-minute pause that server's requests go to the public service.
+
 ## 2026-12-03
 
 ### Update: the privacy notice names the approximate location in our visit statistics
