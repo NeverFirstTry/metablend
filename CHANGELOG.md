@@ -3,15 +3,13 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
-## 2026-12-06
+## 2026-12-05
 
 ### Fixed: the hourly station comparison no longer asks for the free air at the summits
 - The shadow value of 5 December asked our own Open-Meteo server for the pressure levels around each of the five summits, once an hour. None of those levels is on that server's disk: it reads them from S3 inside the request, files of 150 to 200 MB whenever a new run has landed. At 19:17 UTC of 5 December two of the five requests ran into the 4 s limit in a row, and the gate left our server out for ten minutes for every visitor; it would have repeated with every new run.
 - The job asks no free-air request and a summit row holds the models only, as before 5 December. The summit rows written in between keep their two extra entries (`variant:free-air`, `variant:half-icon-free-air`); `docs/shadow-run.md` says which rows those are.
 - `lib/shadow.js` keeps the functions for the free air with their tests. They come back into the job when the levels are synced to that server's disk and a background request can no longer start a pause. Nothing a visitor sees changes either way.
 - No SQL. Open-Meteo: 120 requests and 216 weighted calls a day fewer than with the shadow, about 72 of them on the public service (estimates, the shadow ran for too short a time to count a day).
-
-## 2026-12-05
 
 ### Changed: the German press page shows the German film first
 - /press in German leads with the German film, described in full, and the English one follows as "derselbe Film mit englischen Texten"; the English page is unchanged (owner, 2026-12-05). The press kit's README lists them in the same order.
