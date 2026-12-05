@@ -24,9 +24,11 @@ Two things the interim report of 2026-11-21 could not say, kept from the deploy 
 
 ## Two entries on a summit row that are no sources
 
-From the deploy of `feat/summit-free-air-shadow` on (owner, 2026-12-05: shadow only, nothing visible; the changelog has the day), a summit row's `errors` holds two more entries beside the models. A report must not count them as sources:
+Only the summit rows written between the deploy of `feat/summit-free-air-shadow` (2026-12-05 18:48 UTC; owner: shadow only, nothing visible) and the deploy of `fix/summit-shadow-waits-for-levels` hold two more entries in `errors` beside the models: the run of 19:17 UTC of 5 December and each hourly run after it until that fix went live (the changelog has the day). A report must not count them as sources:
 
 - **`variant:free-air`**: the air's temperature at the summit's height that hour, between two pressure levels, the mean of ECMWF, GFS and ICON (`lib/shadow.js`, `freeAirAt`), minus the station's reading.
 - **`variant:half-icon-free-air`**: half ICON's value as the app asks it today, half that free air, minus the reading. Missing when ICON has no value for the hour.
 
-Why: Open-Meteo brings each model's 2 m value from the model's own ground up to the summit with a fixed 6.5 °C per km, and that ground lies 100 to 1,700 m below the tops. From 7 November to 5 December the peak view was 3.4 °C too cold on average at these five summits and 7.8 °C on 1 to 5 December. The two entries are there so the same comparison runs on live rows before anything shown changes.
+Why: Open-Meteo brings each model's 2 m value from the model's own ground up to the summit with a fixed 6.5 °C per km, and that ground lies 100 to 1,700 m below the tops. From 7 November to 5 December the peak view was 3.4 °C too cold on average at these five summits and 7.8 °C on 1 to 5 December. The two entries were meant to run the same comparison on live rows before anything shown changes.
+
+Why they stopped: no pressure level is on our own Open-Meteo server's disk. It reads them from S3 inside the request, files of 150 to 200 MB whenever a new run has landed. At 19:17 UTC of 5 December two of the five requests ran into the 4 s limit in a row, and the gate left our server out for ten minutes for every visitor. The hourly job asks no free-air request since the fix. The functions stay in `lib/shadow.js` (`airLevels`, `freeAirUrl`, `freeAirAt`, `summitVariants`). They come back into the job when the levels are synced to that server's disk and a background request can no longer start a pause.
