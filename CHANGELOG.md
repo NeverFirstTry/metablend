@@ -3,6 +3,30 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
+## 2026-12-05
+
+### Changed: the health check of our own Open-Meteo server tells a model that is short at its source from a gap of ours
+- `/api/health/meteo`: a model whose data ends within 6 hours, or that has no value for the current hour, raises the alarm only when the gap is ours: one of its folders is old on our server, or Open-Meteo's own run file reaches further than our data. Otherwise the model is named under `shortAtSource` with its hours and its run, and the address stays 200. Two or more such models at once are the alarm ("models short at the source"): that points to the public service, not to one model.
+- On 4 December CMA GRAPES' runs had become short at Open-Meteo itself (24 hours of data). The address answered 503 "data running out" for 7 h 37 min while our server was well and held exactly what the public service held.
+- The answer names the model behind `hoursAhead` (`aheadModel`).
+- A part whose newer run reached the source less than 90 minutes ago is `catchingUp` and raises no alarm: our sync is on its way.
+
+### Changed: a page waits 1.5 seconds for our own server, and two requests in a row that run into their time limit leave it out for ten minutes
+- The forecast's and a summit's questions wait 1.5 s for our server before the public service is asked (4 s before; a healthy answer takes 0.1 to 0.3 s). The outlook keeps its longer wait, everything else 4 s.
+- Two requests in a row that run into their time limit leave our server out for ten minutes, counted as `self-pause:<kind>`; an answer in between starts the row again. One alone counts as one of the three failures in a row that leave it out for one minute. On 2 December the tunnel dropped requests for about ten minutes after each full hour, each waited 4 s, and no pause ever started.
+- Why two and not one (owner, 2026-12-04): on 3 December, of 1,210 forecast requests to our server, 90 % were answered within 0.8 s and 95 % within 2.1 s (Vercel's timing of the site's requests), so 5 to 10 % took longer than 1.5 s, spread over 11 of the day's 24 hours. One slow answer is not a stall; two back to back are.
+- Open-Meteo: a page request slower than 1.5 s now goes to the public service. Estimated from that one day's timing, not counted: 60 to 120 forecast requests a day, about 120 to 240 weighted calls (about 2 weighted calls for a page request, 26 to 28 November), on top of 1,609 to 1,843 requests and 3,559 to 3,885 weighted calls a day on 1 to 3 December. The count per 24 hours follows after the deploy.
+
+### Fixed: /api/health no longer calls the warnings job late in an hour without a changed feed
+- The job is judged by when the database last checked a warnings feed (late after 60 minutes) and by a changed feed that has waited over 30 minutes, read from `warning_feeds` (times only, never the feeds). Its rows in `job_runs` exist only when a feed changed, which made the check answer 503 on 2 December while the job ran on time.
+- No SQL. Open-Meteo: shorter waits; during a ten-minute pause that server's requests go to the public service.
+
+### Changed: one global model without a value no longer makes a forecast a thin blend
+- `/api/forecast`: when one of the four global models (GEM, JMA, CMA, AIFS) has no value while the shared request answered, the model is left out and the blend counts as full: kept 15 minutes, `partial` false, no log line. Two or more missing are a thin blend as before (2 minutes, logged). On 4 December CMA GRAPES had run out at its source, and 17 forecasts in 12 places were logged as thin for it alone, lines that `/api/health` counts as failed requests to outside services.
+
+### Changed: the launch day's page and the checklist say Thursday 17 December
+- `docs/launch-day.md` and `docs/launch-checklist.md`: release on both stores at about 12:00 Vienna, then both store pages on a phone and the website's store badges, the launch post at 18:30, the press release that evening or the next morning (it was 15 December).
+
 ## 2026-12-03
 
 ### Update: the privacy notice names the approximate location in our visit statistics
