@@ -11,7 +11,7 @@ import { haversineKm } from '@/lib/geo'
 import { localHourIso } from '@/lib/localtime'
 import { parseSummitMulti } from '@/lib/hike/parse'
 import { OM_MODELS } from '@/lib/outlook/models'
-import { SUMMITS, nearestStation, chooseTruth, summitErrors, stationTemps, summitShown, freeAirUrl, freeAirAt, summitVariants } from '@/lib/shadow'
+import { SUMMITS, nearestStation, chooseTruth, summitErrors, stationTemps, summitShown } from '@/lib/shadow'
 import { loadOutlookWeights } from '@/lib/outlook/weights'
 import { purgeShortLived } from '@/lib/retention'
 
@@ -117,18 +117,18 @@ async function saveShadow(cities, forecasts, observations, since, { near, temps 
   await Promise.all(SUMMITS.filter(s => temps.has(s.station)).map(async s => {
     // temperature only, one day: the app's summit request is far bigger than this needs
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${s.lat}&longitude=${s.lon}&elevation=${s.elev}&hourly=temperature_2m&models=${OM_MODELS.map(m => m.model).join(',')}&forecast_days=1&timezone=auto`
-    // beside it the free air at the summit's height, for two values that are recorded and shown nowhere (lib/shadow.js)
-    const [answer, airAnswer] = await Promise.all([url, freeAirUrl(s)].map(u => openMeteoFetch(u, { timeoutMs: 8000, kind: 'shadow' }).catch(() => null)))
+    // The free air at the summit's height (lib/shadow.js, freeAirUrl) is NOT asked here: no pressure level is on
+    // our own server's disk, it reads them from S3 inside the request, and on 2026-12-05 two such requests in a
+    // row ran into their time limit and left our server out for ten minutes for every visitor. It comes back
+    // when the levels are on that disk and a background request can no longer start a pause.
+    const answer = await openMeteoFetch(url, { timeoutMs: 8000, kind: 'shadow' }).catch(() => null)
     const parsed = answer?.ok ? parseSummitMulti(await answer.json().catch(() => null)) : null // one bad body costs one summit, not the hour
     if (!parsed) return
     const actual = temps.get(s.station)
     const hour = localHourIso(parsed.utcOffsetSec).slice(0, 13)
     const errors = summitErrors(parsed, hour, actual)
-    const air = airAnswer?.ok ? await airAnswer.json().catch(() => null) : null // without it the row is written as before
-    const icon = parsed.series.find(m => m.id === 'icon')?.hourly.find(h => h.t.startsWith(hour))?.temp
-    const variants = summitVariants({ icon, freeAir: freeAirAt(air?.hourly, hour, s.elev), actual })
     // shown: what the app's peak view displays for this hour (since 2026-11-21; null in older rows)
-    if (Object.keys(errors).length) rows.push({ city: s.name, region: 'europe', truth: 'summit', truth_km: 0, actual, shown: summitShown(parsed, hour, summitWeights), errors: { ...errors, ...variants } })
+    if (Object.keys(errors).length) rows.push({ city: s.name, region: 'europe', truth: 'summit', truth_km: 0, actual, shown: summitShown(parsed, hour, summitWeights), errors })
   }))
   if (!rows.length) return
   const { error } = await supabase.from('station_errors').insert(rows)
