@@ -82,3 +82,6 @@ GoogleService-Info.plist
 
 # the Mac store run's log and summary (scripts/store-run.sh)
 /store/run/
+
+# the press kit saves each good app shot here, so a rerun can keep it (scripts/brand/press-kit.mjs)
+/.press-shots/

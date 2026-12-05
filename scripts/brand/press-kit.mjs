@@ -7,11 +7,14 @@
 //   Store's size: the forecast in the app view, a summit page (with its "Live with all models" button and
 //   "As of" line) in the website view, and one of its routes in the app view (routes live only in the app;
 //   owner 2026-11-12); read-only page loads with
-//   the analytics blocked, like the other captures. A route with no favourable start today shows tomorrow's.
-//   Run it in the morning, Alps time: it refuses a summit past Today or "No favourable" (from the evening on).
+//   the analytics blocked, like the other captures.
+//   Run it in the morning, Alps time: it refuses a shot by what is on screen (press-kit-guard.mjs): data as of
+//   another day, "No daylight left", "No favourable", a Tomorrow or Week tab, a route on a day after today.
 //   It also refuses a shot that shows a dash or a safety word anywhere on screen.
-//   KEEP=2-summit,3-route keeps those shots from the last kit in public/press/ instead of taking them again
-//   (while a page they show is about to change).
+//   Each good shot is saved at once in .press-shots/ (not in git). KEEP=1-forecast,2-summit keeps those shots
+//   instead of taking them again: from .press-shots/ (it prints when they were taken), else from the last kit's zip.
+//   A run that stops at the route keeps the shots before it this way. A shot that never turns ready names the part
+//   still missing (the route also says what its map and start line show); the route waits 60 s, the others 30 s.
 // Needs: npm i --no-save opentype.js @fontsource/hanken-grotesk sharp
 import fs from 'node:fs'
 import path from 'node:path'
@@ -26,6 +29,7 @@ import { launchBrowser } from '../lib/browser.mjs'
 import { blockAnalytics, analyticsLeak } from '../lib/analytics-block.mjs'
 import { PRESS } from '../../lib/press.js'
 import { TERMS_CAPTURE_SCRIPT } from '../../lib/terms.js'
+import { eveningReasons, notReady } from './press-kit-guard.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const P = (...p) => path.join(ROOT, ...p)
@@ -66,21 +70,33 @@ add('feature-graphic/metablend-feature-graphic.png', fs.readFileSync(P('fastlane
 for (const [file] of PRESS.en.videos) add(`video/${path.basename(file)}`, fs.readFileSync(P('public', file)))
 
 // ---- three app screenshots without captions, from the live app view
-// [name, address, ready, view]: Schafberg and its Purtschellersteig, the peak the store shots show
+// [name, address, ready parts by name, view, seconds to wait, what the page says when a part stays false]:
+// Schafberg and its Purtschellersteig, the peak the store shots show. The route waits 60 s: its map tiles come
+// from OpenTopoMap, not from us (two Mac runs stopped there after 30 s, 3 and 4 December).
+const TILES = `(() => { const t = [...document.querySelectorAll('img.leaflet-tile')], c = document.querySelector('.leaflet-container')?.getBoundingClientRect()
+  return 'map ' + (c ? Math.round(c.width) + ' x ' + Math.round(c.height) : 'missing') + ', tiles: ' + t.length + ' asked, ' + t.filter(i => i.classList.contains('leaflet-tile-loaded')).length + ' loaded'
+    + (t.length ? ' (' + [...new Set(t.map(i => { try { return new URL(i.src).host } catch { return '?' } }))].join(', ') + ')' : '')
+    + '; start line: ' + ((document.body.innerText.match(/(Start between[^\\n]*|Start at[^\\n]*|No favourable[^\\n]*|Checking the weather[^\\n]*|Weather along the route[^\\n]*)/) || ['none'])[0]) })()`
 const SHOTS = [
-  ['1-forecast', '/?city=Vienna', `!!document.querySelector('.text-7xl')`, 'app'],
-  ['2-summit', '/mountains/schafberg', `[...document.querySelectorAll('button')].some(b => b.textContent.includes('Live with all models'))`, 'web'],
-  ['3-route', '/hike?peak=schafberg&route=osm-275437', `!!document.querySelector('.leaflet-tile-loaded') && /Start|No favourable/.test(document.body.innerText)`, 'app'],
+  ['1-forecast', '/?city=Vienna', { 'the big temperature': `!!document.querySelector('.text-7xl')` }, 'app', 30],
+  ['2-summit', '/mountains/schafberg', { 'the Live button': `[...document.querySelectorAll('button')].some(b => b.textContent.includes('Live with all models'))` }, 'web', 30],
+  ['3-route', '/hike?peak=schafberg&route=osm-275437', { 'a loaded map tile': `!!document.querySelector('.leaflet-tile-loaded')`, 'the start line': `/Start|No favourable/.test(document.body.innerText)` }, 'app', 60, TILES],
 ]
 const KEEP = (process.env.KEEP ?? '').split(',').filter(Boolean)
 for (const name of KEEP) if (!SHOTS.some(s => s[0] === name)) throw new Error(`KEEP: no shot called ${name}`)
-const last = KEEP.length ? Object.fromEntries(unzip(fs.readFileSync(path.join(OUT, 'metablend-press-kit.zip'))).map(f => [f.name, f.data])) : {}
+// every good shot is saved here at once (not in git), so a run that stops at the route keeps the shots before it
+const SAVED = P('.press-shots')
+let lastKit
+const last = () => (lastKit ??= Object.fromEntries(unzip(fs.readFileSync(path.join(OUT, 'metablend-press-kit.zip'))).map(f => [f.name, f.data])))
 // every text node on screen, for the check that no shot shows a dash or a safety word
 const ON_SCREEN = `(() => { const out = [], r = document.createRange(), w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
   for (let n; (n = w.nextNode());) { if (!n.textContent.trim()) continue; r.selectNodeContents(n); const b = r.getBoundingClientRect()
     if (b.width && b.height && b.bottom > 0 && b.top < innerHeight && b.right > 0 && b.left < innerWidth && n.parentElement.checkVisibility({ opacityProperty: true, visibilityProperty: true })) out.push(n.textContent.trim()) }
   return out })()`
 const sleep = ms => new Promise(r => setTimeout(r, ms))
+// the summit page is stored for six hours: one request first starts the renewal of a copy from the evening before,
+// so the shot shows today's "As of" instead of being refused for it
+if (!KEEP.includes('2-summit')) { await fetch(BASE + '/mountains/schafberg').catch(() => {}); await sleep(15000) }
 const { targets, close } = await launchBrowser(EDGE, 'press-')
 const ws = new WebSocket(targets.find(t => t.type === 'page').webSocketDebuggerUrl)
 await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject })
@@ -97,37 +113,45 @@ await send('Page.addScriptToEvaluateOnNewDocument', { source: TERMS_CAPTURE_SCRI
 await send('Emulation.setDeviceMetricsOverride', { width: 430, height: 932, deviceScaleFactor: 3, mobile: true })
 for (const [k, v] of [['metablend_lang', 'en'], ['metablend_theme', 'dark']]) await send('Network.setCookie', { name: k, value: v, url: BASE + '/' })
 try {
-  for (const [name, url, ready, view] of SHOTS) {
+  for (const [name, url, ready, view, seconds, detail] of SHOTS) {
     if (KEEP.includes(name)) {
-      const kept = last[`${KIT}/screenshots/app/${name}.png`]
-      if (!kept) throw new Error(`${name}: not in the last kit, so it cannot be kept`)
+      const file = path.join(SAVED, `${name}.png`)
+      const kept = fs.existsSync(file) ? fs.readFileSync(file) : last()[`${KIT}/screenshots/app/${name}.png`]
+      if (!kept) throw new Error(`${name}: neither saved in .press-shots/ nor in the last kit, so it cannot be kept`)
       add(`screenshots/app/${name}.png`, kept)
-      console.log(`${name} kept from the last kit`)
+      console.log(`${name} kept from ${fs.existsSync(file) ? `.press-shots/, taken ${fs.statSync(file).mtime.toLocaleString('en-GB', { timeZone: 'Europe/Vienna' })} Vienna` : 'the last kit'}`)
       continue
     }
     await send('Network.setUserAgentOverride', { userAgent: `${userAgent}${view === 'app' ? ' MetaBlendApp' : ''} MetaBlendLayoutCheck/1` })
     if (view !== 'app') await send('Network.deleteCookies', { name: 'metablend_app', url: BASE + '/' }) // the app view's marker, if an app shot left one
     await send('Page.navigate', { url: BASE + url })
-    let ok = false
-    for (let i = 0; i < 120 && !ok; i++) { await sleep(250); ok = await ev(`(document.documentElement.dataset.app === '1') === ${view === 'app'} && ${ready}`) }
-    if (!ok) throw new Error(`${name}: ${url} did not show in the ${view === 'app' ? 'app' : 'website'} view`)
-    // a route with no favourable start today: tomorrow's, from the row of seven day buttons
-    if (await ev(`document.body.innerText.includes('No favourable start today')`)) {
-      await ev(`[...document.querySelectorAll('[role=group]')].find(g => g.querySelectorAll('button').length === 7)?.querySelectorAll('button')[1]?.click()`)
-      await sleep(5000)
+    // each part by name, so a shot that never turns ready says which part stayed false
+    const viewName = view === 'app' ? 'app' : 'website'
+    const parts = { [`the ${viewName} view`]: `(document.documentElement.dataset.app === '1') === ${view === 'app'}`, ...ready }
+    const check = `({ ${Object.entries(parts).map(([k, x]) => `${JSON.stringify(k)}: !!(${x})`).join(', ')} })`
+    let state = {}
+    for (let i = 0; i < seconds * 4; i++) { await sleep(250); state = (await ev(check)) ?? {}; if (Object.keys(parts).every(k => state[k])) break }
+    if (!Object.keys(parts).every(k => state[k])) {
+      throw new Error(notReady({ name, url, view: viewName, seconds, parts: Object.fromEntries(Object.keys(parts).map(k => [k, !!state[k]])), detail: detail && await ev(detail) }))
     }
     // the search field stays empty, as on the store screenshots
     await ev(`(() => { const i = document.querySelector('.home-search input'); if (!i) return; Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(i, ''); i.dispatchEvent(new Event('input', { bubbles: true })); i.blur() })()`)
     await sleep(4000) // the entrance and the map tiles settle
     // the press sees the feature working, as the stores do: a summit on Today and a route with a start today,
-    // which in the Alps means a capture in the morning
-    const night = await ev(`document.body.innerText.includes('No favourable') || [...document.querySelectorAll('[role=tab][aria-selected=true]')].some(t => /Tomorrow|Week/.test(t.textContent))`)
-    if (night) throw new Error(`${name}: shows "No favourable" or a tab past Today; run this in the morning, Alps time`)
+    // which in the Alps means a capture in the morning; the route's day picker is the row of seven day buttons
+    const why = eveningReasons(await ev(`({ text: document.body.innerText,
+      tabs: [...document.querySelectorAll('[role=tab][aria-selected=true]')].map(t => t.textContent),
+      dayIndex: (() => { const g = [...document.querySelectorAll('[role=group]')].find(g => g.querySelectorAll('button').length === 7)
+        return g ? [...g.querySelectorAll('button')].findIndex(b => b.getAttribute('aria-pressed') === 'true') : -1 })() })`))
+    if (why.length) throw new Error(`${name}: ${why.join('; ')}; run this in the morning, Alps time`)
     const bad = (await ev(ON_SCREEN)).filter(t => DASH.test(t) || /safe|sicher/i.test(t))
     if (bad.length) throw new Error(`${name}: shows ${bad.map(t => `"${t}"`).join(', ')}`)
     const { result } = await send('Page.captureScreenshot', { format: 'png' })
-    add(`screenshots/app/${name}.png`, Buffer.from(result.data, 'base64'))
-    console.log(`${name} ✓`)
+    const shot = Buffer.from(result.data, 'base64')
+    add(`screenshots/app/${name}.png`, shot)
+    fs.mkdirSync(SAVED, { recursive: true })
+    fs.writeFileSync(path.join(SAVED, `${name}.png`), shot)
+    console.log(`${name} ✓ (saved in .press-shots/; KEEP=${name} keeps it in a rerun)`)
   }
 } finally { ws.close(); await close() }
 const leak = analyticsLeak(analytics)
