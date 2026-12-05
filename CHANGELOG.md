@@ -5,6 +5,15 @@ All notable changes to MetaBlend. Format loosely follows
 
 ## 2026-12-05
 
+### Changed: the German press page shows the German film first
+- /press in German leads with the German film, described in full, and the English one follows as "derselbe Film mit englischen Texten"; the English page is unchanged (owner, 2026-12-05). The press kit's README lists them in the same order.
+
+### Changed: the hourly station comparison keeps the free air at the five summits, shown nowhere
+- The peak view is too cold: 3.4 °C on average at the five summit stations from 7 November to 5 December, 7.8 °C on 1 to 5 December; six German mountain stations show the same (2.2 °C and 5.5 °C). The cause: Open-Meteo brings each model's value from the model's own ground up to the summit with a fixed 6.5 °C per km, and that ground lies 100 to 1,700 m below the tops, while the air cooled by 2 to 4 °C per km in those weeks.
+- Shadow only (owner, 2026-12-05: "as shadow only, tests first, nothing visible"): each summit row of `station_errors` keeps two more entries in `errors`, each as its error against the station: `variant:free-air`, the air's temperature at the summit's height between two pressure levels of ECMWF, GFS and ICON, and `variant:half-icon-free-air`, "half ICON as today, half free air". In the replay the second was 1.1 °C off on average in Austria and 0.9 °C in Germany. Nothing the app shows changes; switching is the owner's decision on 15 December.
+- `lib/shadow.js` (`airLevels`, `freeAirUrl`, `freeAirAt`, `summitVariants`) and `app/api/station-calibrate/route.js`; tests in `lib/shadow.test.js` and `lib/station-calibrate-summit.test.js`; `docs/shadow-run.md` names the two entries. No SQL: they are two more keys in a jsonb column no code reads.
+- Open-Meteo: one request more per summit and hour, 120 requests a day; six variables for three models are 1.8 weighted calls each, 216 a day, counted as `shadow`. Our own server holds the levels for ECMWF and GFS; ICON's (`icon_seamless`) are filled from the public service, about 72 weighted calls a day there: an estimate, not counted.
+
 ### Fixed: the press page names the launch date as 17 December
 - /press, English and German: the key facts and "Get the app" say 17 December 2026 instead of the 15th (owner, 2026-12-04: the launch moves to Thursday 17 December). The press kit's README takes the same lines at its next build.
 
