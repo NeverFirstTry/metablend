@@ -5,6 +5,9 @@ All notable changes to MetaBlend. Format loosely follows
 
 ## 2026-12-05
 
+### Fixed: the press page names the launch date as 17 December
+- /press, English and German: the key facts and "Get the app" say 17 December 2026 instead of the 15th (owner, 2026-12-04: the launch moves to Thursday 17 December). The press kit's README takes the same lines at its next build.
+
 ### Changed: the health check of our own Open-Meteo server tells a model that is short at its source from a gap of ours
 - `/api/health/meteo`: a model whose data ends within 6 hours, or that has no value for the current hour, raises the alarm only when the gap is ours: one of its folders is old on our server, or Open-Meteo's own run file reaches further than our data. Otherwise the model is named under `shortAtSource` with its hours and its run, and the address stays 200. Two or more such models at once are the alarm ("models short at the source"): that points to the public service, not to one model.
 - On 4 December CMA GRAPES' runs had become short at Open-Meteo itself (24 hours of data). The address answered 503 "data running out" for 7 h 37 min while our server was well and held exactly what the public service held.
@@ -26,6 +29,17 @@ All notable changes to MetaBlend. Format loosely follows
 
 ### Changed: the launch day's page and the checklist say Thursday 17 December
 - `docs/launch-day.md` and `docs/launch-checklist.md`: release on both stores at about 12:00 Vienna, then both store pages on a phone and the website's store badges, the launch post at 18:30, the press release that evening or the next morning (it was 15 December).
+
+### Changed: the press kit says which part of a shot never turned ready, waits longer for the map, and keeps its good shots
+- `scripts/brand/press-kit.mjs`: a shot that never turns ready names the part still missing (the app or website view, the map tile, the start line), and the route adds what its map and start line show, with the tile servers asked. Before, two runs on the Mac stopped with "did not show in the app view" and nothing more (3 and 4 December).
+- The route waits 60 s instead of 30 for its map; its tiles come from OpenTopoMap, not from us.
+- Each good shot is saved at once in `.press-shots/` (not in git). `KEEP=1-forecast,2-summit` keeps those from there (it prints when they were taken), else from the last kit's zip as before, so a run that stops at the route no longer loses the shots before it.
+
+### Changed: the press kit refuses an evening shot by what is on screen
+- `scripts/brand/press-kit.mjs` refuses a shot whose data is as of another day, that says "No daylight left" or "No favourable", that has the Tomorrow or Week tab selected, or whose route stands on a day after today (`scripts/brand/press-kit-guard.mjs`, with a test from the evening screens of 1 December). Before, it knew only "No favourable" and the tabs, so the kit of 1 December, taken at about 20:00, passed. A route without a favourable start today is now refused instead of shown for tomorrow. One request before the shots renews the stored summit page, so a morning run shows today's "As of".
+
+### Changed: the Mac store run no longer tells anyone to copy the env file
+- `scripts/store-run.sh` used to say "copy it over from the PC" when `.env.local` was missing. It now says never to copy it from the PC or another checkout, and to ask the owner how the Mac gets its env values (owner's rule of 1 December). Only the message changes; the check stays.
 
 ## 2026-12-03
 
@@ -69,9 +83,6 @@ All notable changes to MetaBlend. Format loosely follows
 - A square film is about 1.2 MB. It loads only once the folded section is open and the film is in view, as on the website. Open-Meteo: no change.
 
 ## 2026-12-01
-
-### Changed: the Mac store run no longer tells anyone to copy the env file
-- `scripts/store-run.sh` used to say "copy it over from the PC" when `.env.local` was missing. It now says never to copy it from the PC or another checkout, and to ask the owner how the Mac gets its env values (owner's rule of 1 December). Only the message changes; the check stays.
 
 ### Changed: the iPhone app's privacy manifest names Analytics as a second purpose of the approximate location
 - The app's privacy manifest (`PrivacyInfo.xcprivacy`) now matches the App Store form as filled in on 30 November: Coarse Location for App Functionality and Analytics (Plausible keeps country, region and city per visit, Vercel's analytics the country). It reaches phones with the next iPhone build.
