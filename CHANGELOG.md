@@ -33,6 +33,7 @@ All notable changes to MetaBlend. Format loosely follows
 ### Changed: the press kit says which part of a shot never turned ready, waits longer for the map, and keeps its good shots
 - `scripts/brand/press-kit.mjs`: a shot that never turns ready names the part still missing (the app or website view, the map tile, the start line), and the route adds what its map and start line show, with the tile servers asked. Before, two runs on the Mac stopped with "did not show in the app view" and nothing more (3 and 4 December).
 - The route waits 60 s instead of 30 for its map; its tiles come from OpenTopoMap, not from us.
+- The route shot is the Gaisberg's AV Weg 13 instead of the Schafberg's Purtschellersteig, whose map showed a straight 612 m line to the summit: the route list joins the summit on where a marked route ends short of it (owner, 2026-12-05).
 - Each good shot is saved at once in `.press-shots/` (not in git). `KEEP=1-forecast,2-summit` keeps those from there (it prints when they were taken), else from the last kit's zip as before, so a run that stops at the route no longer loses the shots before it.
 
 ### Changed: the press kit refuses an evening shot by what is on screen
