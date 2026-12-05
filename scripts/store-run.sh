@@ -42,7 +42,7 @@ fail() { log "STOPPED: $*"; printf 'MetaBlend store run, %s\nSTOPPED before capt
 
 # ── checks before waiting, so a missing piece shows tonight, not at 08:17 ──
 node -e 'process.exit(typeof WebSocket === "function" ? 0 : 1)' || fail "Node 22 or newer is needed (node -v: $(node -v))"
-[ -f .env.local ] || fail ".env.local is missing in $(pwd) (copy it over from the PC, never commit it)"
+[ -f .env.local ] || fail ".env.local is missing in $(pwd): never copy it from the PC or another checkout; ask the owner how this Mac gets its env values (and never commit them)"
 [ -d node_modules/next ] || fail "node_modules is missing: run npm ci first"
 if [ -z "${EDGE:-}" ]; then
   # Playwright's Chromium (npx playwright install chromium), else an installed Chrome or Edge
