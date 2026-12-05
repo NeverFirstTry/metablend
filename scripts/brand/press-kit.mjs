@@ -5,7 +5,7 @@
 //   The store screenshots in English (fastlane/, Slate frame) and the Play feature graphic
 //   Three screenshots without captions, taken now from <base> (default https://metablend.app) at the App
 //   Store's size: the forecast in the app view, a summit page (with its "Live with all models" button and
-//   "As of" line) in the website view, and one of its routes in the app view (routes live only in the app;
+//   "As of" line) in the website view, and a route in the app view (routes live only in the app;
 //   owner 2026-11-12); read-only page loads with
 //   the analytics blocked, like the other captures.
 //   Run it in the morning, Alps time: it refuses a shot by what is on screen (press-kit-guard.mjs): data as of
@@ -71,8 +71,10 @@ for (const [file] of PRESS.en.videos) add(`video/${path.basename(file)}`, fs.rea
 
 // ---- three app screenshots without captions, from the live app view
 // [name, address, ready parts by name, view, seconds to wait, what the page says when a part stays false]:
-// Schafberg and its Purtschellersteig, the peak the store shots show. The route waits 60 s: its map tiles come
-// from OpenTopoMap, not from us (two Mac runs stopped there after 30 s, 3 and 4 December).
+// Schafberg, the peak the store shots show. The route is the Gaisberg's AV Weg 13 (owner, 2026-12-05): every
+// Schafberg route either ends short of the summit, where the route list joins the summit on with a straight line
+// (the Purtschellersteig's is 612 m), or is too long for a December start after 08:17; AV Weg 13 reaches the top on
+// its own switchbacks. The route waits 60 s: its map tiles come from OpenTopoMap, not from us.
 const TILES = `(() => { const t = [...document.querySelectorAll('img.leaflet-tile')], c = document.querySelector('.leaflet-container')?.getBoundingClientRect()
   return 'map ' + (c ? Math.round(c.width) + ' x ' + Math.round(c.height) : 'missing') + ', tiles: ' + t.length + ' asked, ' + t.filter(i => i.classList.contains('leaflet-tile-loaded')).length + ' loaded'
     + (t.length ? ' (' + [...new Set(t.map(i => { try { return new URL(i.src).host } catch { return '?' } }))].join(', ') + ')' : '')
@@ -80,7 +82,7 @@ const TILES = `(() => { const t = [...document.querySelectorAll('img.leaflet-til
 const SHOTS = [
   ['1-forecast', '/?city=Vienna', { 'the big temperature': `!!document.querySelector('.text-7xl')` }, 'app', 30],
   ['2-summit', '/mountains/schafberg', { 'the Live button': `[...document.querySelectorAll('button')].some(b => b.textContent.includes('Live with all models'))` }, 'web', 30],
-  ['3-route', '/hike?peak=schafberg&route=osm-275437', { 'a loaded map tile': `!!document.querySelector('.leaflet-tile-loaded')`, 'the start line': `/Start|No favourable/.test(document.body.innerText)` }, 'app', 60, TILES],
+  ['3-route', '/hike?peak=gaisberg&route=osm-15726807', { 'a loaded map tile': `!!document.querySelector('.leaflet-tile-loaded')`, 'the start line': `/Start|No favourable/.test(document.body.innerText)` }, 'app', 60, TILES],
 ]
 const KEEP = (process.env.KEEP ?? '').split(',').filter(Boolean)
 for (const name of KEEP) if (!SHOTS.some(s => s[0] === name)) throw new Error(`KEEP: no shot called ${name}`)
