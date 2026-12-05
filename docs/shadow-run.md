@@ -21,3 +21,12 @@ Two things the interim report of 2026-11-21 could not say, kept from the deploy 
 
 - **What the app shows on a summit.** A summit row's `shown` holds the temperature the app's peak view displays for that hour: the same blend (`lib/hike/blend.js`) with the outlook's weights (`lib/shadow.js`, `summitShown`). Rows before that deploy have none, so the final report scores summits' shown value only from then on.
 - **The live weights, once a day.** The nightly job writes one row per region into `weights_daily` (`supabase/weights-daily.sql`): the day and `{ source: weight }` as the forecasts use them. With them the final report can describe today's formula (how many sources tie, how far the weights move from day to day). Drop the table with `station_errors` once the formula is decided.
+
+## Two entries on a summit row that are no sources
+
+From the deploy of `feat/summit-free-air-shadow` on (owner, 2026-12-05: shadow only, nothing visible; the changelog has the day), a summit row's `errors` holds two more entries beside the models. A report must not count them as sources:
+
+- **`variant:free-air`**: the air's temperature at the summit's height that hour, between two pressure levels, the mean of ECMWF, GFS and ICON (`lib/shadow.js`, `freeAirAt`), minus the station's reading.
+- **`variant:half-icon-free-air`**: half ICON's value as the app asks it today, half that free air, minus the reading. Missing when ICON has no value for the hour.
+
+Why: Open-Meteo brings each model's 2 m value from the model's own ground up to the summit with a fixed 6.5 °C per km, and that ground lies 100 to 1,700 m below the tops. From 7 November to 5 December the peak view was 3.4 °C too cold on average at these five summits and 7.8 °C on 1 to 5 December. The two entries are there so the same comparison runs on live rows before anything shown changes.
