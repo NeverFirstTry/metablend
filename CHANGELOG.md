@@ -13,6 +13,9 @@ All notable changes to MetaBlend. Format loosely follows
 
 ## 2026-12-05
 
+### Changed: the German press page shows the German film first
+- /press in German leads with the German film, described in full, and the English one follows as "derselbe Film mit englischen Texten"; the English page is unchanged (owner, 2026-12-05). The press kit's README lists them in the same order.
+
 ### Fixed: the press page names the launch date as 17 December
 - /press, English and German: the key facts and "Get the app" say 17 December 2026 instead of the 15th (owner, 2026-12-04: the launch moves to Thursday 17 December). The press kit's README takes the same lines at its next build.
 
