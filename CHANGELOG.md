@@ -9,6 +9,9 @@ All notable changes to MetaBlend. Format loosely follows
 - More → Language now switches the app in place, as the language menu on the website already did. The full reload made the tab bar vanish for a moment and the notification and app icon settings jump into place one after another.
 - Notifications and widgets take the new language at once, as they did after a restart.
 
+### Update: page text no longer scrolls under the clock in the app
+- The app draws up to the top edge of the screen. Scrolled text used to pass behind the clock and the status icons; a strip of the page's own sky now stays under them, so the screen looks the same at rest and text slides beneath it.
+
 ## 2026-12-05
 
 ### Fixed: the hourly station comparison no longer asks for the free air at the summits
