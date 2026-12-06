@@ -10,9 +10,10 @@ Montagnes
 • Le créneau favorable pour être au sommet
 • 195 sommets sélectionnés avec cotation CAS, des plus célèbres à ceux du coin
 • Itinéraires balisés et import GPX avec une heure de départ conseillée
+• Planification de randonnées, avec ou sans alertes
 
 Alertes et widgets
-• Alertes pluie, orages, intempéries et chaleur, bulletin du matin et alertes de randonnée
+• Alertes pluie ou neige, orages, intempéries et chaleur, bulletin du matin et alertes de randonnée
 • Widgets pour votre ville et votre prochaine randonnée
 
 Sans compte, sans publicité, gratuit. En 13 langues.

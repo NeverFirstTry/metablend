@@ -10,9 +10,10 @@ Montañas
 • La ventana favorable para estar en la cima
 • 195 cumbres destacadas con grado SAC, de las más famosas a las de al lado
 • Rutas de senderismo señalizadas e importación de GPX con una hora de salida sugerida
+• Planificación de excursiones, con o sin avisos
 
 Avisos y widgets
-• Avisos de lluvia, tormentas, tiempo severo y calor, resumen matinal y avisos de excursión
+• Avisos de lluvia o nieve, tormentas, tiempo severo y calor, resumen matinal y avisos de excursión
 • Widgets para tu ciudad y tu próxima excursión
 
 Sin cuenta, sin anuncios, gratis. En 13 idiomas.

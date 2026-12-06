@@ -176,6 +176,9 @@ const until = async (expr, ms = 30000) => { for (let s = 0; s < ms; s += 250) { 
 const png = async () => Buffer.from((await send('Page.captureScreenshot', { format: 'png' })).result.data, 'base64')
 const sizeOf = buf => [buf.readUInt32BE(16), buf.readUInt32BE(20)]
 await send('Page.enable'); await send('Runtime.enable'); await send('Network.enable')
+// the site's Content Security Policy (enforced since 2026-11-16) refuses Google Fonts; the Android shots load
+// Roboto and Noto from there for the capture only, so this browser alone ignores the policy
+await send('Page.setBypassCSP', { enabled: true })
 const analytics = await blockAnalytics(ws, send)
 // the app's terms notice counts as passed, so the pages show; a URL with terms=show gets the notice (lib/terms.js)
 await send('Page.addScriptToEvaluateOnNewDocument', { source: TERMS_CAPTURE_SCRIPT })
