@@ -3,6 +3,11 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
+## 2026-12-07
+
+### Update: the route map shows a map sooner when the topographic one is slow
+- When the topographic map has not loaded within 5 seconds, the route map switches to the standard OpenStreetMap map, as it already did when the topographic map failed.
+
 ## 2026-12-05
 
 ### Fixed: the hourly station comparison no longer asks for the free air at the summits
