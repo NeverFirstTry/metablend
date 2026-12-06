@@ -3,6 +3,11 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
+## 2026-12-06
+
+### Update: a search button beside your place in the app
+- In the app, a magnifier next to refresh and share opens the place search; tapping the place's name still works too.
+
 ## 2026-12-05
 
 ### Fixed: the hourly station comparison no longer asks for the free air at the summits
