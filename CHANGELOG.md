@@ -3,6 +3,12 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
+## 2026-12-07
+
+### Update: the week's best day shows only its own model spread
+- The "Best day of the week" card now says how far the models disagree only for that day itself. It no longer shows another day's disagreement, which could read as if it were about the best day.
+- The notes under the days where the models disagree are now in the plain text colour instead of yellow, so gold marks only the week's answer, the best day.
+
 ## 2026-12-05
 
 ### Fixed: the hourly station comparison no longer asks for the free air at the summits

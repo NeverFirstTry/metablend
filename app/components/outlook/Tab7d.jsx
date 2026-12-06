@@ -69,8 +69,9 @@ export default function Tab7d({ outlook, unit, lang, fmt, prompt = null }) {
                 {/* a day with hours opens: the chevron says so, and turns while it is open */}
                 {dayHours.length ? <ChevronDown size={14} className={`shrink-0 text-zinc-500 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden /> : <span className="w-3.5 shrink-0" />}
               </button>
+              {/* muted, not the warning yellow: gold marks one thing per screen, here the best day (X3) */}
               {d.spread > 4 && (
-                <div className="px-2 pb-2 -mt-1 text-xs" style={{ color: 'var(--warn)' }}>
+                <div className="px-2 pb-2 -mt-1 text-xs" style={{ color: 'var(--muted)' }}>
                   <AlertTriangle size={13} className="app-only inline -mt-0.5 mr-1" aria-hidden />{fill(t(lang, 'hlSplit'), { spread: fmt.fmtSpan(d.spread), when: dayPhrase(lang, d.date, todayLocal) })}
                 </div>
               )}
