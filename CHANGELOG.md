@@ -3,6 +3,12 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
+## 2026-12-07
+
+### Update: changing the language in the app no longer reloads it
+- More → Language now switches the app in place, as the language menu on the website already did. The full reload made the tab bar vanish for a moment and the notification and app icon settings jump into place one after another.
+- Notifications and widgets take the new language at once, as they did after a restart.
+
 ## 2026-12-05
 
 ### Fixed: the hourly station comparison no longer asks for the free air at the summits
