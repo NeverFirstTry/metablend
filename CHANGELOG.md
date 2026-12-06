@@ -6,7 +6,7 @@ All notable changes to MetaBlend. Format loosely follows
 ## 2026-12-06
 
 ### Changed: the press kit carries the final store screenshots and this morning's app shots
-- `public/press/metablend-press-kit.zip` (9.9 MB, was 10.4 MB) taken again on 6 December at 08:13 Vienna from production (owner, 2026-12-05: "Go: store/final-run 43e8ca36 with the press kit branch. Run on the PC on the first morning with a fair forecast."): the ten English store screenshots and the feature graphic are the ones uploaded on 1 December (`fastlane/` from store/final-run); the three app shots show Vienna, the Schafberg page and the Gaisberg's AV Weg 13 in today's look; the README says 17 December and lists the German film first in German. Logos, app icon and films are unchanged.
+- `public/press/metablend-press-kit.zip` (9.9 MB, was 10.5 MB) taken again on 6 December at 08:13 Vienna from production (owner, 2026-12-05: "Go: store/final-run 43e8ca36 with the press kit branch. Run on the PC on the first morning with a fair forecast."): the ten English store screenshots and the feature graphic are the ones uploaded on 1 December (`fastlane/` from store/final-run); the three app shots show Vienna, the Schafberg page and the Gaisberg's AV Weg 13 in today's look; the README says 17 December and lists the German film first in German. Logos, app icon and films are unchanged.
 - The route shot scrolls just far enough that its start line clears the app's tab bar, with the route's name still on screen (`routeScroll` in `scripts/brand/press-kit-guard.mjs`, tested): since the Save route button came, the start line ended under the tab bar on the 932 px screen.
 
 ## 2026-12-05
