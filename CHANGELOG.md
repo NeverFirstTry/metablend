@@ -3,6 +3,14 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
+## 2026-12-07
+
+### Added: a load test for launch day and the guard its preview runs
+- `load/launch.js` (k6): 2,000 visits in five minutes, each with its own city from `load/cities.json` (the 2,500 largest towns inside our own server's area), asking what a visitor's browser asks. How to run it: `load/README.md`. For a preview only.
+- `LOAD_TEST_GUARD=on` (`lib/outside-guard.js`, installed by `instrumentation.js`): the server sends requests only to its own database, to our own Open-Meteo server and to itself, and refuses every other one before it leaves. One forecast outside the cache asks up to a dozen outside services; the test must reach none of them. Never active on the production deployment. With it on, the limits per visitor address stand aside.
+- `/api/health/meteo` shows `loadTest` (guard on, public Open-Meteo service off, refused requests by host) while the guard is on, and is unchanged otherwise. The script reads it first and stops unless both are on; it refuses the public site by name.
+- Nothing changes for visitors: without the setting, no code path differs except that the server runs `instrumentation.js` at start, which then does nothing.
+
 ## 2026-12-05
 
 ### Fixed: the hourly station comparison no longer asks for the free air at the summits

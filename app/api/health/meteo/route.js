@@ -1,4 +1,5 @@
-import { selfHealth } from '@/lib/open-meteo'
+import { selfHealth, publicOff } from '@/lib/open-meteo'
+import { outsideGuardState } from '@/lib/outside-guard'
 
 // Is our own Open-Meteo server there, and does it hold what it should? Its own address, apart from
 // /api/health (owner, 2026-11-20: an alarm never fails the main check, which the deploy guard reads), for an
@@ -13,8 +14,13 @@ import { selfHealth } from '@/lib/open-meteo'
 // about where the server is, and no error text from the network, is in the answer.
 // GET /api/health/meteo
 
+// A load test's preview (LOAD_TEST_GUARD=on, lib/outside-guard.js) says so here: the test reads it before it
+// starts and refuses to run against anything else (load/launch.js), and afterwards it shows which outside hosts
+// were refused, and how often. Read fresh with every answer; never there in production or without the guard.
+const loadTest = () => { const g = outsideGuardState(); return g.on ? { loadTest: { guard: true, publicOff: publicOff(), refused: g.refused } } : {} }
+
 let last = null, asking = null
-const answer = ({ status, body }) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
+const answer = ({ status, body }) => Response.json({ ...body, ...loadTest() }, { status, headers: { 'Cache-Control': 'no-store' } })
 
 export async function GET() {
   const now = Date.now()
