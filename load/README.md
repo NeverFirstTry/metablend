@@ -20,7 +20,7 @@ One forecast that is not in the cache asks up to a dozen outside services: MET N
 - **The public Open-Meteo service is off.** `OPEN_METEO_PUBLIC=off` sends every Open-Meteo request to our own server and nowhere else.
 - **The script checks first.** It reads `/api/health/meteo` on the target and stops unless both are on and our server answers. It refuses the public site by name.
 
-With the guard on, the limits per visitor address are off too, because all 2,000 visitors come from one address.
+With the guard installed, the limits per visitor address of the five routes the test visits stand aside (search, forecast, outlook, nowcast, summit), because all 2,000 visitors come from one address. Every other limit stays, those in front of writes included.
 
 ## Before the run (Vercel, once)
 

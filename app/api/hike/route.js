@@ -20,7 +20,7 @@ import { keepAnswer, lastAnswer, keptResponse, placeKey, asker } from '@/lib/las
 const TTL = 3600, STALE = 1800
 // stored=only reads the database, not Open-Meteo; the kept copy changes when a summit page is built again
 const KEPT_ONLY_TTL = 600
-const limiter = createRateLimiter({ max: 40, windowMs: 60 * 1000 })
+const limiter = createRateLimiter({ max: 40, windowMs: 60 * 1000, loadTest: true })
 
 export const GET = withErrorLog('hike', async (request) => {
   const sp = new URL(request.url).searchParams

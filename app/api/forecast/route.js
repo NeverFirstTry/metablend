@@ -53,7 +53,7 @@ const cdnHeaders = ttlSec => ({ 'Cache-Control': `public, s-maxage=${ttlSec}, st
 // metered upstream weather APIs by spamming distinct cities. In-memory and
 // best-effort (per warm instance, resets on cold start) — enough to stop casual
 // abuse without a datastore. Cache hits below are free and never counted.
-const limiter = createRateLimiter({ max: 40, windowMs: 60 * 1000 }) // cache-miss forecasts per minute, per IP
+const limiter = createRateLimiter({ max: 40, windowMs: 60 * 1000, loadTest: true }) // cache-miss forecasts per minute, per IP
 
 export const GET = withErrorLog('forecast', async (request) => {
   const { searchParams } = new URL(request.url)

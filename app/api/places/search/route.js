@@ -35,7 +35,7 @@ import { looksLike } from '@/lib/places/alike'
 // Towns do not move: the CDN keeps an answer a day per text and language.
 // GET /api/places/search?q=&lang=[&summits=1]
 
-const limiter = createRateLimiter({ max: 120, windowMs: 60 * 1000 }) // a box asks at most four times a second while typing
+const limiter = createRateLimiter({ max: 120, windowMs: 60 * 1000, loadTest: true }) // a box asks at most four times a second while typing
 const SHOWN = 5
 const EXACT = 1.5 // on the logarithm of the population: a factor of about thirty
 const SUMMITS_ALONE = 3, SUMMITS_BELOW = 2

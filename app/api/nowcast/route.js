@@ -12,7 +12,7 @@ import { keepAnswer, lastAnswer, keptResponse, asker } from '@/lib/last-answer'
 // per 10 minutes; the quota card of 2026-11-09).
 const TTL = 600
 const CACHE = new Map()
-const limiter = createRateLimiter({ max: 60, windowMs: 60 * 1000 }) // cache misses per minute, per IP
+const limiter = createRateLimiter({ max: 60, windowMs: 60 * 1000, loadTest: true }) // cache misses per minute, per IP
 const cdn = ttl => ({ 'Cache-Control': `public, s-maxage=${ttl}, stale-while-revalidate=${TTL}` })
 
 export const GET = withErrorLog('nowcast', async (request) => {

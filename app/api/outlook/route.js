@@ -24,7 +24,7 @@ import { keepAnswer, lastAnswer, keptResponse, placeKey, asker } from '@/lib/las
 // never older than two and a half hours.
 
 const TTL = 7200, STALE = 1800
-const limiter = createRateLimiter({ max: 40, windowMs: 60 * 1000 })
+const limiter = createRateLimiter({ max: 40, windowMs: 60 * 1000, loadTest: true })
 
 export const GET = withErrorLog('outlook', async (request) => {
   const sp = new URL(request.url).searchParams
