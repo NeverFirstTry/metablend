@@ -10,9 +10,10 @@ Góry
 • Korzystne okno na pobyt na szczycie
 • 195 wybranych szczytów ze skalą SAC, od sławnych po te za rogiem
 • Oznakowane trasy i import GPX z proponowaną godziną wyjścia
+• Planowanie wędrówek, z powiadomieniami lub bez
 
 Ostrzeżenia i widżety
-• Ostrzeżenia o deszczu, burzach, groźnej pogodzie i upale, poranny przegląd i powiadomienia o wędrówkach
+• Ostrzeżenia o deszczu lub śniegu, burzach, groźnej pogodzie i upale, poranny przegląd i powiadomienia o wędrówkach
 • Widżety dla twojego miasta i następnej wędrówki
 
 Bez konta, bez reklam, za darmo. W 13 językach.

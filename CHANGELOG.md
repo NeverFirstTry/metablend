@@ -3,6 +3,12 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
+## 2026-12-06
+
+### Changed: the press kit carries the final store screenshots and this morning's app shots
+- `public/press/metablend-press-kit.zip` (9.9 MB, was 10.5 MB) taken again on 6 December at 08:13 Vienna from production (owner, 2026-12-05: "Go: store/final-run 43e8ca36 with the press kit branch. Run on the PC on the first morning with a fair forecast."): the ten English store screenshots and the feature graphic are the ones uploaded on 1 December (`fastlane/` from store/final-run); the three app shots show Vienna, the Schafberg page and the Gaisberg's AV Weg 13 in today's look; the README says 17 December and lists the German film first in German. Logos, app icon and films are unchanged.
+- The route shot scrolls just far enough that its start line clears the app's tab bar, with the route's name still on screen (`routeScroll` in `scripts/brand/press-kit-guard.mjs`, tested): since the Save route button came, the start line ended under the tab bar on the 932 px screen.
+
 ## 2026-12-05
 
 ### Fixed: the hourly station comparison no longer asks for the free air at the summits
@@ -115,6 +121,9 @@ All notable changes to MetaBlend. Format loosely follows
 - The same address can watch for a sync that has stopped, within hours. The server writes a small status file by cron (`/sync-status.json`: when the file was written and, per data folder, when its newest run began and arrived and how often the model comes) and serves it through the same tunnel and token; the row's `"status": true` makes the check read it. 503 when no newer run has arrived for twice the model's own interval while the public service has one (a model late at its source is named, no alarm), and when the file is missing, lists nothing or is itself more than 30 minutes old. Until the server has that file the row leaves it off.
 - Two places read a blank as a number, whichever server sent it: a model with a temperature and no wind was counted with 0 km/h in the "right now" blend, and a current-conditions answer without a temperature would have made the blend's result NaN. Both now count as a missing source.
 - Needs `supabase/settings.sql` on dev and on production before the merge. Open-Meteo: no change while the switch is off. With it on, a request our server answers costs the public service nothing, and a model filled from there costs its own small request.
+
+### Changed: the store texts say rain or snow, and that a hike can be planned without alerts
+- The App Store and Google Play descriptions, in all 13 languages: the alerts line names rain or snow, in the words of the app's switch, and the Mountains section gains "Plan a hike, with or without alerts". Every field stays within the stores' limits.
 
 ### Changed: a headline keeps its hour range on one line and fades when the present changes it
 - A headline's hour range ("Regen wahrscheinlich heute 17:00-19:00", "Gipfelfenster heute 11:00-14:00") no longer breaks after its hyphen on a narrow screen: "17:00-" above "19:00" read as two times. The range now moves to the next line whole.
