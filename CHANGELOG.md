@@ -3,26 +3,14 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
-## 2026-12-06
-
-### Changed: the press kit carries the final store screenshots and this morning's app shots
-- `public/press/metablend-press-kit.zip` (9.9 MB, was 10.5 MB) taken again on 6 December at 08:13 Vienna from production (owner, 2026-12-05: "Go: store/final-run 43e8ca36 with the press kit branch. Run on the PC on the first morning with a fair forecast."): the ten English store screenshots and the feature graphic are the ones uploaded on 1 December (`fastlane/` from store/final-run); the three app shots show Vienna, the Schafberg page and the Gaisberg's AV Weg 13 in today's look; the README says 17 December and lists the German film first in German. Logos, app icon and films are unchanged.
-- The route shot scrolls just far enough that its start line clears the app's tab bar, with the route's name still on screen (`routeScroll` in `scripts/brand/press-kit-guard.mjs`, tested): since the Save route button came, the start line ended under the tab bar on the 932 px screen.
-## 2026-12-07
+## 2026-12-09
 
 ### Update: the week's best day shows only its own model spread
 - The "Best day of the week" card now says how far the models disagree only for that day itself. It no longer shows another day's disagreement, which could read as if it were about the best day.
 - The notes under the days where the models disagree are now in the plain text colour instead of yellow, so gold marks only the week's answer, the best day.
+
 ### Update: a search button beside your place in the app
 - In the app, a magnifier next to refresh and share opens the place search; tapping the place's name still works too.
-### Changed: the email logo shows the current app icon
-- `/email/logo.png` (added 7 November for email signatures) still showed the dusk icon with clouds; it is now the Slate icon with rounded corners, 192 px, drawn by `scripts/brand/generate.mjs` with the other icons so it follows the next icon change.
-### Fixed: a background job can no longer leave our own Open-Meteo server out for visitors
-- The gate judged every request to our server alike: two time limits in a row from any of them left it out for ten minutes, three failures for one. On 5 December the hourly station comparison's own requests did that at 19:17 UTC, and every visitor went to the public service for ten minutes.
-- A request of a background job (the kind `shadow`, the station comparison's summit requests) is not judged any more: its time limits and failures start no pause, and its answers do not start a visitor's row again. Only a request a visitor waits for decides. During a pause the job is sent to the public service like everything else, as before.
-- The job has its own time limit for our server, 4 s as before, and the visitors' setting (`OPEN_METEO_SELF_TIMEOUT_MS`) no longer moves it: a shorter wait set for visitors does not send the job to the public service early.
-- `lib/open-meteo.js` (`BACKGROUND_KINDS`, `BACKGROUND_SELF_MS`); three tests in `lib/open-meteo-self.test.js`, one in `lib/open-meteo-first.test.js`. No SQL. Open-Meteo: no request more or fewer; fewer pauses mean fewer page requests on the public service, not counted.
-## 2026-12-07
 
 ### Update: changing the language in the app no longer reloads it
 - More → Language now switches the app in place, as the language menu on the website already did. The full reload made the tab bar vanish for a moment and the notification and app icon settings jump into place one after another.
@@ -30,15 +18,25 @@ All notable changes to MetaBlend. Format loosely follows
 
 ### Update: page text no longer scrolls under the clock in the app
 - The app draws up to the top edge of the screen. Scrolled text used to pass behind the clock and the status icons; a strip of the page's own sky now stays under them, so the screen looks the same at rest and text slides beneath it.
-## 2026-12-07
 
 ### Update: the three peaks for your first hike show fresher summit windows
 - A first visit to the Hiking tab shows the Großglockner, the Zugspitze and the Drei Zinnen with their summit windows. Those windows came from the last time someone opened each peak's summit page, which for the Drei Zinnen could be half a day earlier, and after a day the peak dropped off the list. Their forecasts are now renewed every morning and afternoon.
-## 2026-12-07
 
 ### Update: the route map shows a map sooner when the topographic one is slow
 - When the topographic map has not loaded within 5 seconds, the route map switches to the standard OpenStreetMap map, as it already did when the topographic map failed.
-## 2026-12-07
+
+### Changed: the press kit carries the final store screenshots and this morning's app shots
+- `public/press/metablend-press-kit.zip` (9.9 MB, was 10.5 MB) taken again on 6 December at 08:13 Vienna from production (owner, 2026-12-05: "Go: store/final-run 43e8ca36 with the press kit branch. Run on the PC on the first morning with a fair forecast."): the ten English store screenshots and the feature graphic are the ones uploaded on 1 December (`fastlane/` from store/final-run); the three app shots show Vienna, the Schafberg page and the Gaisberg's AV Weg 13 in today's look; the README says 17 December and lists the German film first in German. Logos, app icon and films are unchanged.
+- The route shot scrolls just far enough that its start line clears the app's tab bar, with the route's name still on screen (`routeScroll` in `scripts/brand/press-kit-guard.mjs`, tested): since the Save route button came, the start line ended under the tab bar on the 932 px screen.
+
+### Changed: the email logo shows the current app icon
+- `/email/logo.png` (added 7 November for email signatures) still showed the dusk icon with clouds; it is now the Slate icon with rounded corners, 192 px, drawn by `scripts/brand/generate.mjs` with the other icons so it follows the next icon change.
+
+### Fixed: a background job can no longer leave our own Open-Meteo server out for visitors
+- The gate judged every request to our server alike: two time limits in a row from any of them left it out for ten minutes, three failures for one. On 5 December the hourly station comparison's own requests did that at 19:17 UTC, and every visitor went to the public service for ten minutes.
+- A request of a background job (the kind `shadow`, the station comparison's summit requests) is not judged any more: its time limits and failures start no pause, and its answers do not start a visitor's row again. Only a request a visitor waits for decides. During a pause the job is sent to the public service like everything else, as before.
+- The job has its own time limit for our server, 4 s as before, and the visitors' setting (`OPEN_METEO_SELF_TIMEOUT_MS`) no longer moves it: a shorter wait set for visitors does not send the job to the public service early.
+- `lib/open-meteo.js` (`BACKGROUND_KINDS`, `BACKGROUND_SELF_MS`); three tests in `lib/open-meteo-self.test.js`, one in `lib/open-meteo-first.test.js`. No SQL. Open-Meteo: no request more or fewer; fewer pauses mean fewer page requests on the public service, not counted.
 
 ### Fixed: the test notification arrives under "Weather alerts" on Android
 - "Send a test notification" was sent in the channel "Hike alerts" since the first version. A phone with that channel muted got nothing, although the app said "Sent. It should arrive in a few seconds."
