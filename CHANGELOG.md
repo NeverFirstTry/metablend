@@ -38,6 +38,11 @@ All notable changes to MetaBlend. Format loosely follows
 
 ### Update: the route map shows a map sooner when the topographic one is slow
 - When the topographic map has not loaded within 5 seconds, the route map switches to the standard OpenStreetMap map, as it already did when the topographic map failed.
+## 2026-12-07
+
+### Fixed: the test notification arrives under "Weather alerts" on Android
+- "Send a test notification" was sent in the channel "Hike alerts" since the first version. A phone with that channel muted got nothing, although the app said "Sent. It should arrive in a few seconds."
+- It now goes where the weather alerts go. That channel exists in every app build, so no app update is needed. iPhones have no channels and are unchanged.
 
 ## 2026-12-05
 
