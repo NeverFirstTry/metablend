@@ -30,6 +30,10 @@ All notable changes to MetaBlend. Format loosely follows
 
 ### Update: page text no longer scrolls under the clock in the app
 - The app draws up to the top edge of the screen. Scrolled text used to pass behind the clock and the status icons; a strip of the page's own sky now stays under them, so the screen looks the same at rest and text slides beneath it.
+## 2026-12-07
+
+### Update: the three peaks for your first hike show fresher summit windows
+- A first visit to the Hiking tab shows the Großglockner, the Zugspitze and the Drei Zinnen with their summit windows. Those windows came from the last time someone opened each peak's summit page, which for the Drei Zinnen could be half a day earlier, and after a day the peak dropped off the list. Their forecasts are now renewed every morning and afternoon.
 
 ## 2026-12-05
 
