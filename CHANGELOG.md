@@ -13,6 +13,8 @@ All notable changes to MetaBlend. Format loosely follows
 ### Update: the week's best day shows only its own model spread
 - The "Best day of the week" card now says how far the models disagree only for that day itself. It no longer shows another day's disagreement, which could read as if it were about the best day.
 - The notes under the days where the models disagree are now in the plain text colour instead of yellow, so gold marks only the week's answer, the best day.
+### Update: a search button beside your place in the app
+- In the app, a magnifier next to refresh and share opens the place search; tapping the place's name still works too.
 
 ## 2026-12-05
 
