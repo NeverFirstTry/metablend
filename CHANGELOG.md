@@ -34,6 +34,10 @@ All notable changes to MetaBlend. Format loosely follows
 
 ### Update: the three peaks for your first hike show fresher summit windows
 - A first visit to the Hiking tab shows the Großglockner, the Zugspitze and the Drei Zinnen with their summit windows. Those windows came from the last time someone opened each peak's summit page, which for the Drei Zinnen could be half a day earlier, and after a day the peak dropped off the list. Their forecasts are now renewed every morning and afternoon.
+## 2026-12-07
+
+### Update: the route map shows a map sooner when the topographic one is slow
+- When the topographic map has not loaded within 5 seconds, the route map switches to the standard OpenStreetMap map, as it already did when the topographic map failed.
 
 ## 2026-12-05
 
