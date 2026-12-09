@@ -17,6 +17,11 @@ All notable changes to MetaBlend. Format loosely follows
 - In the app, a magnifier next to refresh and share opens the place search; tapping the place's name still works too.
 ### Changed: the email logo shows the current app icon
 - `/email/logo.png` (added 7 November for email signatures) still showed the dusk icon with clouds; it is now the Slate icon with rounded corners, 192 px, drawn by `scripts/brand/generate.mjs` with the other icons so it follows the next icon change.
+### Fixed: a background job can no longer leave our own Open-Meteo server out for visitors
+- The gate judged every request to our server alike: two time limits in a row from any of them left it out for ten minutes, three failures for one. On 5 December the hourly station comparison's own requests did that at 19:17 UTC, and every visitor went to the public service for ten minutes.
+- A request of a background job (the kind `shadow`, the station comparison's summit requests) is not judged any more: its time limits and failures start no pause, and its answers do not start a visitor's row again. Only a request a visitor waits for decides. During a pause the job is sent to the public service like everything else, as before.
+- The job has its own time limit for our server, 4 s as before, and the visitors' setting (`OPEN_METEO_SELF_TIMEOUT_MS`) no longer moves it: a shorter wait set for visitors does not send the job to the public service early.
+- `lib/open-meteo.js` (`BACKGROUND_KINDS`, `BACKGROUND_SELF_MS`); three tests in `lib/open-meteo-self.test.js`, one in `lib/open-meteo-first.test.js`. No SQL. Open-Meteo: no request more or fewer; fewer pauses mean fewer page requests on the public service, not counted.
 
 ## 2026-12-05
 
