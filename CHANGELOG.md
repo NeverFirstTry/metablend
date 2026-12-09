@@ -42,6 +42,8 @@ All notable changes to MetaBlend. Format loosely follows
 ### Fixed: the test notification arrives under "Weather alerts" on Android
 - "Send a test notification" was sent in the channel "Hike alerts" since the first version. A phone with that channel muted got nothing, although the app said "Sent. It should arrive in a few seconds."
 - It now goes where the weather alerts go. That channel exists in every app build, so no app update is needed. iPhones have no channels and are unchanged.
+### Update: calmer agreement dots in the week list
+- The dots that show how well the sources agree on a day are now one quiet grey: filled for agreement, hollow where they disagree. No more green or yellow there.
 
 ## 2026-12-05
 

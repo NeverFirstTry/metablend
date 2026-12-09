@@ -15,11 +15,10 @@ import { Valued, ValueKey } from '../ValueKey'
 
 function Agree({ level, lang }) {
   if (level == null) return <span className="w-7 shrink-0" />
-  const color = level >= 2 ? 'var(--ok)' : 'var(--warn)'
+  // one grey, the count of filled dots says it (owner, 2026-12-09): yellow read as a second gold beside the best day
   return (
-    <span role="img" className="w-7 shrink-0 text-xs tracking-tighter" title={t(lang, `agree${level}`)} aria-label={t(lang, `agree${level}`)}>
-      <span style={{ color }}>{'●'.repeat(level)}</span>
-      <span className="text-zinc-600">{'○'.repeat(3 - level)}</span>
+    <span role="img" className="w-7 shrink-0 text-xs tracking-tighter" style={{ color: 'var(--muted)' }} title={t(lang, `agree${level}`)} aria-label={t(lang, `agree${level}`)}>
+      {'●'.repeat(level)}{'○'.repeat(3 - level)}
     </span>
   )
 }
