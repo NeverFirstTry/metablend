@@ -29,6 +29,9 @@ for (const s of [192, 512]) {
   await render(iconArt(WEB, 'icon', s, 0.1), P(`public/icon-maskable-${s}.png`), s)
 }
 await render(iconArt(WEB, 'icon', 180), P('public/apple-touch-icon.png'), 180)
+// the email logo (/email/logo.png): the same icon with its corners cut in, for mail apps that ignore border-radius;
+// drawn here so it follows the icon (the dusk one of 7 November stayed until 6 December)
+await render(clipped(iconArt(WEB, 'icon', 192), 192), P('public/email/logo.png'), 192)
 // the Play listing's icon is the website's 512 px one (scripts/store-shots.mjs copies it with the feature graphic)
 fs.copyFileSync(P('public/icon-512.png'), P('fastlane/metadata/android/en-US/images/icon.png'))
 // The browser-tab icon: like GitHub's, one plain mark on a transparent

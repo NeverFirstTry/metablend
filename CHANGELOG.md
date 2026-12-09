@@ -15,6 +15,8 @@ All notable changes to MetaBlend. Format loosely follows
 - The notes under the days where the models disagree are now in the plain text colour instead of yellow, so gold marks only the week's answer, the best day.
 ### Update: a search button beside your place in the app
 - In the app, a magnifier next to refresh and share opens the place search; tapping the place's name still works too.
+### Changed: the email logo shows the current app icon
+- `/email/logo.png` (added 7 November for email signatures) still showed the dusk icon with clouds; it is now the Slate icon with rounded corners, 192 px, drawn by `scripts/brand/generate.mjs` with the other icons so it follows the next icon change.
 
 ## 2026-12-05
 
