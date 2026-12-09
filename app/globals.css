@@ -410,14 +410,19 @@ body { font-feature-settings: "ss01", "cv11"; letter-spacing: -0.005em; }
   --chart-band: rgb(226 234 247); --chart-band-opacity: 0.1;
 }
 :root body { background: var(--sky-a); }
-/* the sky itself: a fixed layer, so it doesn't stretch with long pages */
-:root body::before {
+/* the sky itself: a fixed layer, so it doesn't stretch with long pages; in the app also the band over the status bar */
+:root body::before,
+html[data-app] body::after {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
     var(--glow),
     radial-gradient(120% 70% at 80% -5%, color-mix(in oklab, var(--sky-c) 30%, transparent), transparent 62%),
     linear-gradient(180deg, var(--sky-a) 0%, var(--sky-b) 52%, var(--sky-c) 100%);
 }
+/* the app draws edge to edge under a transparent status bar (MainActivity, viewport-fit=cover), and the page scrolled
+   beneath the clock (Build's A52 check, 2026-12-03). The same sky over the page, cut to the status bar's height: at
+   rest nothing changes, scrolled text passes under it. Above Leaflet's panes and controls (up to 1000) */
+html[data-app] body::after { z-index: 1001; clip-path: inset(0 0 calc(100% - var(--sa-top)) 0); }
 :root:not([data-theme="light"]) {
   & .bg-\[\#0e0e12\] { background-color: transparent; }
   /* glass: a tint, no backdrop blur — behind the panels there is only the

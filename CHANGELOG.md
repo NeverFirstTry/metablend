@@ -22,6 +22,14 @@ All notable changes to MetaBlend. Format loosely follows
 - A request of a background job (the kind `shadow`, the station comparison's summit requests) is not judged any more: its time limits and failures start no pause, and its answers do not start a visitor's row again. Only a request a visitor waits for decides. During a pause the job is sent to the public service like everything else, as before.
 - The job has its own time limit for our server, 4 s as before, and the visitors' setting (`OPEN_METEO_SELF_TIMEOUT_MS`) no longer moves it: a shorter wait set for visitors does not send the job to the public service early.
 - `lib/open-meteo.js` (`BACKGROUND_KINDS`, `BACKGROUND_SELF_MS`); three tests in `lib/open-meteo-self.test.js`, one in `lib/open-meteo-first.test.js`. No SQL. Open-Meteo: no request more or fewer; fewer pauses mean fewer page requests on the public service, not counted.
+## 2026-12-07
+
+### Update: changing the language in the app no longer reloads it
+- More → Language now switches the app in place, as the language menu on the website already did. The full reload made the tab bar vanish for a moment and the notification and app icon settings jump into place one after another.
+- Notifications and widgets take the new language at once, as they did after a restart.
+
+### Update: page text no longer scrolls under the clock in the app
+- The app draws up to the top edge of the screen. Scrolled text used to pass behind the clock and the status icons; a strip of the page's own sky now stays under them, so the screen looks the same at rest and text slides beneath it.
 
 ## 2026-12-05
 
