@@ -3,6 +3,11 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
+## 2026-12-09
+
+### Update: calmer agreement dots in the week list
+- The dots that show how well the sources agree on a day are now one quiet grey: filled for agreement, hollow where they disagree. No more green or yellow there.
+
 ## 2026-12-05
 
 ### Fixed: the hourly station comparison no longer asks for the free air at the summits
