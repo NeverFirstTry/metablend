@@ -8,6 +8,11 @@ All notable changes to MetaBlend. Format loosely follows
 ### Changed: the press kit carries the final store screenshots and this morning's app shots
 - `public/press/metablend-press-kit.zip` (9.9 MB, was 10.5 MB) taken again on 6 December at 08:13 Vienna from production (owner, 2026-12-05: "Go: store/final-run 43e8ca36 with the press kit branch. Run on the PC on the first morning with a fair forecast."): the ten English store screenshots and the feature graphic are the ones uploaded on 1 December (`fastlane/` from store/final-run); the three app shots show Vienna, the Schafberg page and the Gaisberg's AV Weg 13 in today's look; the README says 17 December and lists the German film first in German. Logos, app icon and films are unchanged.
 - The route shot scrolls just far enough that its start line clears the app's tab bar, with the route's name still on screen (`routeScroll` in `scripts/brand/press-kit-guard.mjs`, tested): since the Save route button came, the start line ended under the tab bar on the 932 px screen.
+## 2026-12-07
+
+### Update: the week's best day shows only its own model spread
+- The "Best day of the week" card now says how far the models disagree only for that day itself. It no longer shows another day's disagreement, which could read as if it were about the best day.
+- The notes under the days where the models disagree are now in the plain text colour instead of yellow, so gold marks only the week's answer, the best day.
 
 ## 2026-12-05
 
