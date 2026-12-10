@@ -13,7 +13,7 @@
       "design/**": false,
       "social/**": false,
       "chore/**": false,
-      "test/**": false,
+      "test/**": true,
       "ci/**": false,
       "perf/**": false,
       "ios/**": false,
