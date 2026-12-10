@@ -1100,6 +1100,17 @@ ${url}`)
                 )}
               </h2>
               <div className={`home-actions flex items-center gap-2 ${stackActions ? 'mt-2' : 'h-11'}`}>
+                {/* where the search folds (app, returning user), a magnifier opens it too: new users did not find it behind
+                    the name (owner, 2026-12-06). Only there, like the name's button: a returning user's place loads after
+                    mount, so the row already has it when it first shows */}
+                {folds && (
+                  <button type="button" onClick={toggleSearch} aria-expanded={searchShown} aria-controls="home-search-block"
+                    title={t(lang, 'changePlace')} aria-label={t(lang, 'changePlace')}
+                    className="press size-11 inline-flex items-center justify-center bg-zinc-800 border border-zinc-700 rounded-lg text-zinc-300 hover:border-emerald-400 hover:text-emerald-400"
+                  >
+                    <Search size={18} aria-hidden />
+                  </button>
+                )}
                 <button
                   onClick={manualRefresh}
                   disabled={refreshing || loading}

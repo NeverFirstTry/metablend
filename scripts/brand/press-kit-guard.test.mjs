@@ -3,7 +3,15 @@
 // picker stood on Tomorrow. These cases are those screens, word for word, plus the morning they should have been.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { eveningReasons, notReady } from './press-kit-guard.mjs'
+import { eveningReasons, notReady, routeScroll } from './press-kit-guard.mjs'
+
+// the kit of 6 December, 08:13: on the 932 px screen AV Weg 13's start line ended under the tab bar (Save route
+// button and map above it); numbers in CSS pixels as measured on that screen
+test('the route shot scrolls just far enough that its start line clears the tab bar, never past the route name', () => {
+  assert.equal(routeScroll({ answerBottom: 918, barTop: 873, titleTop: 80 }), 61)
+  assert.equal(routeScroll({ answerBottom: 700, barTop: 873, titleTop: 80 }), 0)
+  assert.equal(routeScroll({ answerBottom: 1100, barTop: 873, titleTop: 80 }), 64)
+})
 
 // the Mac runs of 3 and 4 December stopped with "3-route: ... did not show in the app view" and nothing more
 test('a shot that never turned ready names the parts still missing, with what the page said about them', () => {

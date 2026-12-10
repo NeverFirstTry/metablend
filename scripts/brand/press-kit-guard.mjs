@@ -27,6 +27,12 @@ export function eveningReasons({ text = '', dayIndex = -1, tabs = [] }, now = ne
   return out
 }
 
+// How far to scroll the route shot down (CSS px) so its answer, the start line, ends 16 px above the app's tab
+// bar; never so far that the route's name (its title's top) comes closer than 16 px to the top of the screen.
+export function routeScroll({ answerBottom, barTop, titleTop }) {
+  return Math.max(0, Math.min(answerBottom + 16 - barTop, titleTop - 16))
+}
+
 // The wait's report when a shot never turned ready: which named parts of its ready check were still false, and
 // what the page said about them (owner, 2026-12-04, after two Mac runs stopped with "did not show" and no more).
 export function notReady({ name, url, view, seconds, parts, detail }) {

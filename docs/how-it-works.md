@@ -323,7 +323,7 @@ runtime errors for visibility.
 
 **Job endpoints.** `/api/self-calibrate` and `/api/station-calibrate` require the
 `CALIBRATE_SECRET` (sent as the `x-calibrate-key` header). The cron jobs
-(`/api/calibrate`, `/api/cleanup`, `/api/webhook`) are gated by `CRON_SECRET`:
+(`/api/calibrate`, `/api/cleanup`, `/api/summit-renew`, `/api/webhook`) are gated by `CRON_SECRET`:
 set it in the environment and Vercel attaches it to cron invocations
 automatically, while public callers get a `401`. Without `CRON_SECRET` they fail
 closed: every caller is refused, the Vercel crons included (an admin can still

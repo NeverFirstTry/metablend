@@ -10,9 +10,10 @@ Montagne
 • La finestra favorevole per stare in vetta
 • 195 vette in evidenza con grado CAS, dalle più famose a quelle dietro casa
 • Percorsi segnalati e importazione GPX con un orario di partenza consigliato
+• Pianificazione delle escursioni, con o senza avvisi
 
 Avvisi e widget
-• Avvisi di pioggia, temporali, maltempo e caldo, riepilogo mattutino e avvisi escursione
+• Avvisi di pioggia o neve, temporali, maltempo e caldo, riepilogo mattutino e avvisi escursione
 • Widget per la tua città e la tua prossima escursione
 
 Nessun account, nessuna pubblicità, gratis. In 13 lingue.

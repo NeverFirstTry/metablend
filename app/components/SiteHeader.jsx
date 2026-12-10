@@ -5,8 +5,9 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { usePagePath } from '@/lib/page-path'
 import { Sun, Moon, Download, Menu, X } from 'lucide-react'
-import { t, LANGUAGES, LANG_SYSTEM, langChoice, detectLang, loadLanguage } from '@/lib/i18n'
-import { getCookie, setCookie, clearCookie } from '@/lib/prefs'
+import { t, LANGUAGES, LANG_SYSTEM, langChoice } from '@/lib/i18n'
+import { switchLang } from '@/lib/lang-switch'
+import { getCookie, setCookie } from '@/lib/prefs'
 import { publishPrefs } from '@/lib/ui-prefs'
 import { THEME_COOKIE, applyTheme } from '@/lib/theme'
 import { useShownTheme } from '@/lib/useTheme'
@@ -111,14 +112,7 @@ export function PageHeader() {
 
   const changeLang = code => {
     setLangPick(code)
-    if (code === LANG_SYSTEM) clearCookie('metablend_lang')
-    else setCookie('metablend_lang', code)
-    const next = code === LANG_SYSTEM ? detectLang(navigator.language) : code
-    loadLanguage(next).then(ok => {
-      const shown = ok ? next : 'en'
-      publishPrefs({ lang: shown })
-      document.documentElement.lang = shown
-    })
+    switchLang(code)
     router.refresh() // pages the server renders in the old language
   }
   const changeUnit = u => {
