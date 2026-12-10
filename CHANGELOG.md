@@ -7,6 +7,7 @@ All notable changes to MetaBlend. Format loosely follows
 
 ### Update: the weather widget's hour labels no longer run into each other
 - The hours in the Weather widget now read "16" instead of "16:00". In the medium widget the longer label was as wide as its column, so the hours touched or were cut off with dots. iPhone and Android, no app update needed.
+- The wind beside the rain chance reads "3km/h", without the space, so a light wind is no longer cut off in the medium widget. A two-digit wind beside a two-digit chance can still lose its unit there; that needs an app update.
 
 ## 2026-12-10
 
