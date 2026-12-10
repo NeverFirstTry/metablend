@@ -3,6 +3,12 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
+## 2026-12-11
+
+### Update: the Next hike widget shows the wind and rain of the summit window
+- Beside a summit window the widget showed the day's highest rain chance and wind. Those can be from the night before the window: 97% at 04:00 and 34 km/h at 07:00 stood beside a window from 09:00 to 13:20 whose own hours had 12 to 27%. The widget now shows the highest values inside the window.
+- On a day without a window it shows the day's values, as before. iPhone and Android, no app update needed.
+
 ## 2026-12-10
 
 ### Update: search in the app, a calmer week view, fresher summit windows
