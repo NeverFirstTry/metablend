@@ -3,6 +3,11 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
+## 2026-12-11
+
+### Update: the weather widget's hour labels no longer run into each other
+- The hours in the Weather widget now read "16" instead of "16:00". In the medium widget the longer label was as wide as its column, so the hours touched or were cut off with dots. iPhone and Android, no app update needed.
+
 ## 2026-12-10
 
 ### Update: search in the app, a calmer week view, fresher summit windows

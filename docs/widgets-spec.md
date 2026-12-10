@@ -223,7 +223,7 @@ Partly cloudy                              13 muted, 1 line
 
 - **Left column:** width 116. Content as small, but the glyph is 28, plus one more row at the bottom: `[drop 13] 4 9%  [wind 13] 4 3 km/h` (13 muted).
 - **Right column:** 12 to the right of the left column. Five equal cells across the remaining width, each filling the full content height with its four items spread evenly, top to bottom:
-  1. Time (13 muted).
+  1. Time (13 muted): the hour alone, as the server sends it ("16"). "16:00" is as wide as one cell of the medium widget, so the labels ran into each other or were cut (2026-12-10).
   2. Glyph 20.
   3. Temperature (15 medium).
   4. Rain % (13 rain).
