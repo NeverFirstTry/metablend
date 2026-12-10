@@ -294,11 +294,11 @@ const CONTENT = {
   },
 
   de: {
-    updated: 'Zuletzt aktualisiert November 2026',
+    updated: 'Zuletzt aktualisiert Dezember 2026',
     accept: 'Mit der Nutzung der Website akzeptieren Sie diese Nutzungsbedingungen. In der App akzeptieren Sie sie einmal beim ersten Start mit „Weiter“.',
     t1: 'Nutzung ', t2: '& Urheberrecht',
     sections: [
-      { title: 'Beta: keine Gewährleistung', body: <>MetaBlend wird <strong>„wie besehen“</strong> bereitgestellt und befindet sich in aktiver Entwicklung. Wir übernehmen keine Gewähr für Verfügbarkeit oder Eignung für irgendeinen Zweck.</> },
+      { title: 'Kostenloser Dienst in Entwicklung', body: <>MetaBlend ist kostenlos und befindet sich in aktiver Entwicklung. Der Dienst fasst Wettervorhersagen verschiedener Quellen zusammen. Vorhersagen können falsch sein, und Funktionen können sich ändern oder zeitweise ausfallen. Eine bestimmte Genauigkeit, eine ununterbrochene Verfügbarkeit oder die Eignung für einen bestimmten Zweck sagen wir nicht zu. Die gesetzliche Gewährleistung und die Haftung nach dem Abschnitt „Haftungsausschluss“ schließen diese Bedingungen nicht aus.</> },
       { title: 'Nicht für sicherheitskritische Zwecke', body: <>Verlassen Sie sich nicht auf MetaBlend, wenn Wettergenauigkeit sicherheitsrelevant ist: Luftfahrt, Seefahrt, Wandern, Bergsteigen, Skitouren, Unwetter, Medizin oder Ähnliches. Ziehen Sie immer einen offiziellen Wetterdienst zurate. Prüfen Sie für Bergtouren und zur Lawinengefahr immer den offiziellen Bergwetterbericht und den offiziellen Lawinenlagebericht der Region (Lawinenwarndienst). Die Aviation-Seiten (<Link href="/aviation" className="text-emerald-400 hover:underline">/aviation</Link>) sind reine Zusatzinformation: niemals für Flugplanung oder Navigation verwenden; holen Sie immer ein offizielles Preflight-Briefing ein.</> },
       { title: 'Zulässige Nutzung', body: <>Bitte missbrauchen Sie den Dienst nicht: kein automatisiertes Scraping, keine Versuche, die APIs zu überlasten, und kein absichtlich falsches Feedback, um die Genauigkeits-Ranglisten zu verzerren.</> },
       { id: 'copyright', title: 'Urheberrecht', body: <>© 2026 Rene Kostmann. Der Quellcode ist auf <A href={REPO}>GitHub</A> veröffentlicht und steht unter der Functional Source License 1.1 mit Apache 2.0 als späterer Lizenz (FSL-1.1-ALv2): Er darf für jeden Zweck genutzt, verändert und weitergegeben werden, außer für ein kommerzielles Angebot, das mit MetaBlend konkurriert. Zwei Jahre nach ihrer Veröffentlichung steht jede Version zusätzlich unter der Apache-Lizenz 2.0. Name und Logo von MetaBlend sind von der Lizenz nicht erfasst und bleiben Eigentum ihres Urhebers.</> },
@@ -307,7 +307,8 @@ const CONTENT = {
         <AttributionList lang="de" />
         <p className="mt-2 text-zinc-400">Wetterdaten bleiben Eigentum der jeweiligen Anbieter und werden unter deren Lizenzen genutzt.</p>
       </> },
-      { title: 'Änderungen', body: <>Diese Bedingungen können sich mit der Weiterentwicklung der App ändern. Das Datum „zuletzt aktualisiert“ oben zeigt die aktuelle Fassung. Fragen? Öffnen Sie ein Issue auf <A href={ISSUES}>GitHub</A>.</> },
+      { title: 'Änderung und Einstellung des Dienstes', body: <>Weil MetaBlend kostenlos ist, besteht kein Anspruch darauf, dass der Dienst oder einzelne Funktionen auf Dauer angeboten werden. Wir können Funktionen und Datenquellen ändern, einschränken oder entfernen und den Dienst ganz einstellen, zum Beispiel wenn eine Datenquelle wegfällt oder ihre Bedingungen ändert, aus technischen oder rechtlichen Gründen oder wenn der Betrieb nicht mehr zu leisten ist. Eine geplante Einstellung kündigen wir nach Möglichkeit vorab auf der Website an. Was auf Ihrem Gerät gespeichert ist, bleibt dort; für die bei uns gespeicherten Daten gilt die Datenschutzerklärung.</> },
+      { title: 'Änderungen', body: <>Diese Bedingungen können sich mit der Weiterentwicklung der App ändern. Ändern sie sich inhaltlich, erscheint der Hinweis auf die Nutzungsbedingungen erneut, und in der App bestätigen Sie die neue Fassung mit „Weiter“. Das Datum „zuletzt aktualisiert“ oben zeigt die aktuelle Fassung. Fragen? Öffnen Sie ein Issue auf <A href={ISSUES}>GitHub</A>.</> },
     ],
   },
 

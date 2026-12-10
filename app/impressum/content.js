@@ -13,6 +13,9 @@ export const IMPRESSUM = {
   de: {
     title: 'Impressum', basis: 'Informationen gemäß § 5 ECG und Offenlegung gemäß § 25 Mediengesetz',
     operator: 'Medieninhaber und Betreiber', country: 'Österreich', contact: 'Kontakt', email: 'E-Mail',
+    // § 25 Abs. 2 Mediengesetz: the ownership behind the media owner (owner, 2026-12-10). The other languages
+    // get the line with their translation; until then the page shows it in German only
+    ownership: 'Medieninhaber: Rene Kostmann, Alleininhaber',
     business: 'Unternehmensgegenstand', businessText: 'Entwicklung und Bereitstellung von Software und Wetterprognosediensten.',
     line: 'Grundlegende Richtung (Blattlinie)', lineText: 'Bereitstellung von Wetterinformationen und aggregierten Prognosedaten.',
   },

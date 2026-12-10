@@ -8,11 +8,11 @@ export const DISCLAIMER = {
   de: {
     title: 'Haftungsausschluss',
     paragraphs: [
-      'MetaBlend fasst Wettervorhersagen verschiedener Quellen automatisiert zusammen. Vorhersagen sind Wahrscheinlichkeitsaussagen aus Wettermodellen und Messstationen und können danebenliegen. Die angezeigten Daten, Gipfelprognosen, Zeitfenster, Startzeiten und Warnungen sind unverbindliche Informationen ohne Gewähr für Richtigkeit, Vollständigkeit oder Aktualität. Datenquellen können ausfallen, verzögert oder fehlerhaft sein.',
+      'MetaBlend fasst Wettervorhersagen verschiedener Quellen automatisiert zusammen. Vorhersagen sind Wahrscheinlichkeitsaussagen aus Wettermodellen und Messstationen und können danebenliegen. Die angezeigten Daten, Gipfelprognosen, Zeitfenster, Startzeiten und Warnungen sind Vorhersagen und automatische Auswertungen, keine Zusagen: Dass sie richtig, vollständig oder aktuell sind, sagen wir nicht zu. Datenquellen können ausfallen, verzögert oder fehlerhaft sein.',
       'MetaBlend ist eine Planungshilfe. Es ersetzt keine amtlichen Warnungen (GeoSphere Austria und die nationalen Wetterdienste), keinen Lawinenlagebericht und keine eigene Beurteilung der Verhältnisse vor Ort. Planung und Durchführung von Touren und sonstigen Aktivitäten erfolgen in eigener Verantwortung. Brechen Sie eine Tour ab, wenn die Bedingungen vor Ort von der Vorhersage abweichen. Im Notfall: Bergrettung 140, Euronotruf 112.',
       'Die Aviation-Seiten dienen nicht der Flugvorbereitung. Holen Sie vor jedem Flug das amtliche Flugwetter-Briefing ein, in Österreich bei Austro Control. Prüfen Sie im Winter vor jeder Gipfel- oder Routenplanung den Lawinenlagebericht Ihrer Region, für Tirol zum Beispiel lawinen.report.',
       'Die Nutzung von MetaBlend ist kostenlos. Für Schäden aus der Nutzung oder Nichtverfügbarkeit der Informationen haftet der Betreiber nicht, soweit sie leicht fahrlässig verursacht wurden. Nicht ausgeschlossen ist die Haftung für Vorsatz und grobe Fahrlässigkeit sowie für schuldhaft verursachte Schäden an Leben, Körper oder Gesundheit (§ 6 Abs. 1 Z 9 KSchG). Eine ununterbrochene Verfügbarkeit des Dienstes wird nicht zugesagt.',
-      'Für Inhalte externer Links und Datenquellen sind ausschließlich deren Betreiber verantwortlich.',
+      'Verlinkte Seiten stammen von deren Betreibern; wir machen sie uns nicht zu eigen. Die Daten der Quellen übernehmen wir automatisch und prüfen sie nicht einzeln. Für unsere Haftung gilt auch hier der vorige Absatz.',
     ],
   },
   en: {
