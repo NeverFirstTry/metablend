@@ -3,27 +3,34 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
-## 2026-12-09
+## 2026-12-10
 
-### Update: the week's best day shows only its own model spread
-- The "Best day of the week" card now says how far the models disagree only for that day itself. It no longer shows another day's disagreement, which could read as if it were about the best day.
-- The notes under the days where the models disagree are now in the plain text colour instead of yellow, so gold marks only the week's answer, the best day.
+### Update: search in the app, a calmer week view, fresher summit windows
+- The week's best day shows only its own model spread.
+- A search button beside your place in the app.
+- Changing the language in the app no longer reloads it.
+- Page text no longer scrolls under the clock in the app.
+- The three peaks for your first hike show fresher summit windows.
+- The route map shows a map sooner when the topographic one is slow.
+- Calmer agreement dots in the week list.
 
-### Update: a search button beside your place in the app
-- In the app, a magnifier next to refresh and share opens the place search; tapping the place's name still works too.
-
-### Update: changing the language in the app no longer reloads it
-- More → Language now switches the app in place, as the language menu on the website already did. The full reload made the tab bar vanish for a moment and the notification and app icon settings jump into place one after another.
-- Notifications and widgets take the new language at once, as they did after a restart.
-
-### Update: page text no longer scrolls under the clock in the app
-- The app draws up to the top edge of the screen. Scrolled text used to pass behind the clock and the status icons; a strip of the page's own sky now stays under them, so the screen looks the same at rest and text slides beneath it.
-
-### Update: the three peaks for your first hike show fresher summit windows
-- A first visit to the Hiking tab shows the Großglockner, the Zugspitze and the Drei Zinnen with their summit windows. Those windows came from the last time someone opened each peak's summit page, which for the Drei Zinnen could be half a day earlier, and after a day the peak dropped off the list. Their forecasts are now renewed every morning and afternoon.
-
-### Update: the route map shows a map sooner when the topographic one is slow
-- When the topographic map has not loaded within 5 seconds, the route map switches to the standard OpenStreetMap map, as it already did when the topographic map failed.
+### Changed: the updates above in detail
+- **The week's best day shows only its own model spread.**
+  - The "Best day of the week" card now says how far the models disagree only for that day itself. It no longer shows another day's disagreement, which could read as if it were about the best day.
+  - The notes under the days where the models disagree are now in the plain text colour instead of yellow, so gold marks only the week's answer, the best day.
+- **A search button beside your place in the app.**
+  - In the app, a magnifier next to refresh and share opens the place search; tapping the place's name still works too.
+- **Changing the language in the app no longer reloads it.**
+  - More → Language now switches the app in place, as the language menu on the website already did. The full reload made the tab bar vanish for a moment and the notification and app icon settings jump into place one after another.
+  - Notifications and widgets take the new language at once, as they did after a restart.
+- **Page text no longer scrolls under the clock in the app.**
+  - The app draws up to the top edge of the screen. Scrolled text used to pass behind the clock and the status icons; a strip of the page's own sky now stays under them, so the screen looks the same at rest and text slides beneath it.
+- **The three peaks for your first hike show fresher summit windows.**
+  - A first visit to the Hiking tab shows the Großglockner, the Zugspitze and the Drei Zinnen with their summit windows. Those windows came from the last time someone opened each peak's summit page, which for the Drei Zinnen could be half a day earlier, and after a day the peak dropped off the list. Their forecasts are now renewed every morning and afternoon.
+- **The route map shows a map sooner when the topographic one is slow.**
+  - When the topographic map has not loaded within 5 seconds, the route map switches to the standard OpenStreetMap map, as it already did when the topographic map failed.
+- **Calmer agreement dots in the week list.**
+  - The dots that show how well the sources agree on a day are now one quiet grey: filled for agreement, hollow where they disagree. No more green or yellow there.
 
 ### Changed: the press kit carries the final store screenshots and this morning's app shots
 - `public/press/metablend-press-kit.zip` (9.9 MB, was 10.5 MB) taken again on 6 December at 08:13 Vienna from production (owner, 2026-12-05: "Go: store/final-run 43e8ca36 with the press kit branch. Run on the PC on the first morning with a fair forecast."): the ten English store screenshots and the feature graphic are the ones uploaded on 1 December (`fastlane/` from store/final-run); the three app shots show Vienna, the Schafberg page and the Gaisberg's AV Weg 13 in today's look; the README says 17 December and lists the German film first in German. Logos, app icon and films are unchanged.
@@ -42,8 +49,6 @@ All notable changes to MetaBlend. Format loosely follows
 ### Fixed: the test notification arrives under "Weather alerts" on Android
 - "Send a test notification" was sent in the channel "Hike alerts" since the first version. A phone with that channel muted got nothing, although the app said "Sent. It should arrive in a few seconds."
 - It now goes where the weather alerts go. That channel exists in every app build, so no app update is needed. iPhones have no channels and are unchanged.
-### Update: calmer agreement dots in the week list
-- The dots that show how well the sources agree on a day are now one quiet grey: filled for agreement, hollow where they disagree. No more green or yellow there.
 
 ## 2026-12-05
 
