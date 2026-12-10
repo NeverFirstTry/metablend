@@ -3,6 +3,59 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
+## 2026-12-10
+
+### Update: the widgets show the summit window's own weather, and clearer labels
+- The Next hike widget shows the highest wind and rain chance inside the summit window. Until now it showed the day's highest, which can be from the night before: 97% at 04:00 and 34 km/h at 07:00 stood beside a window from 09:00 to 13:20 whose own hours had 12 to 27%. On a day without a window it shows the day's values, as before.
+- The hours in the Weather widget read "16" instead of "16:00". In the medium widget the longer label was as wide as its column, so the hours touched or were cut off.
+- The wind there reads "3km/h", without the space, so a light wind is no longer cut off. A two-digit wind beside a two-digit rain chance can still lose its unit; that needs an app update.
+- iPhone and Android, no app update needed.
+
+### Update: search in the app, a calmer week view, fresher summit windows
+- The week's best day shows only its own model spread.
+- A search button beside your place in the app.
+- Changing the language in the app no longer reloads it.
+- Page text no longer scrolls under the clock in the app.
+- The three peaks for your first hike show fresher summit windows.
+- The route map shows a map sooner when the topographic one is slow.
+- Calmer agreement dots in the week list.
+
+### Changed: the updates above in detail
+- **The week's best day shows only its own model spread.**
+  - The "Best day of the week" card now says how far the models disagree only for that day itself. It no longer shows another day's disagreement, which could read as if it were about the best day.
+  - The notes under the days where the models disagree are now in the plain text colour instead of yellow, so gold marks only the week's answer, the best day.
+- **A search button beside your place in the app.**
+  - In the app, a magnifier next to refresh and share opens the place search; tapping the place's name still works too.
+- **Changing the language in the app no longer reloads it.**
+  - More → Language now switches the app in place, as the language menu on the website already did. The full reload made the tab bar vanish for a moment and the notification and app icon settings jump into place one after another.
+  - Notifications and widgets take the new language at once, as they did after a restart.
+- **Page text no longer scrolls under the clock in the app.**
+  - The app draws up to the top edge of the screen. Scrolled text used to pass behind the clock and the status icons; a strip of the page's own sky now stays under them, so the screen looks the same at rest and text slides beneath it.
+- **The three peaks for your first hike show fresher summit windows.**
+  - A first visit to the Hiking tab shows the Großglockner, the Zugspitze and the Drei Zinnen with their summit windows. Those windows came from the last time someone opened each peak's summit page, which for the Drei Zinnen could be half a day earlier, and after a day the peak dropped off the list. Their forecasts are now renewed every morning and afternoon.
+- **The route map shows a map sooner when the topographic one is slow.**
+  - When the topographic map has not loaded within 5 seconds, the route map switches to the standard OpenStreetMap map, as it already did when the topographic map failed.
+- **Calmer agreement dots in the week list.**
+  - The dots that show how well the sources agree on a day are now one quiet grey: filled for agreement, hollow where they disagree. No more green or yellow there.
+
+### Changed: the press kit carries the final store screenshots and this morning's app shots
+- `public/press/metablend-press-kit.zip` (9.9 MB, was 10.5 MB) taken again on 6 December at 08:13 Vienna from production (owner, 2026-12-05: "Go: store/final-run 43e8ca36 with the press kit branch. Run on the PC on the first morning with a fair forecast."): the ten English store screenshots and the feature graphic are the ones uploaded on 1 December (`fastlane/` from store/final-run); the three app shots show Vienna, the Schafberg page and the Gaisberg's AV Weg 13 in today's look; the README says 17 December and lists the German film first in German. Logos, app icon and films are unchanged.
+- The route shot scrolls just far enough that its start line clears the app's tab bar, with the route's name still on screen (`routeScroll` in `scripts/brand/press-kit-guard.mjs`, tested): since the Save route button came, the start line ended under the tab bar on the 932 px screen.
+- Packed again on 9 December from this deploy's `fastlane/`: the Google Play screen 2 is the one taken again on 7 December, whose best-day card names only that day's own model spread (fix/week-best-day). The three app shots were kept from 6 December, and the App Store screenshots are unchanged because iOS 1.0 stays as submitted until launch. No page was loaded for the repack.
+
+### Changed: the email logo shows the current app icon
+- `/email/logo.png` (added 7 November for email signatures) still showed the dusk icon with clouds; it is now the Slate icon with rounded corners, 192 px, drawn by `scripts/brand/generate.mjs` with the other icons so it follows the next icon change.
+
+### Fixed: a background job can no longer leave our own Open-Meteo server out for visitors
+- The gate judged every request to our server alike: two time limits in a row from any of them left it out for ten minutes, three failures for one. On 5 December the hourly station comparison's own requests did that at 19:17 UTC, and every visitor went to the public service for ten minutes.
+- A request of a background job (the kind `shadow`, the station comparison's summit requests) is not judged any more: its time limits and failures start no pause, and its answers do not start a visitor's row again. Only a request a visitor waits for decides. During a pause the job is sent to the public service like everything else, as before.
+- The job has its own time limit for our server, 4 s as before, and the visitors' setting (`OPEN_METEO_SELF_TIMEOUT_MS`) no longer moves it: a shorter wait set for visitors does not send the job to the public service early.
+- `lib/open-meteo.js` (`BACKGROUND_KINDS`, `BACKGROUND_SELF_MS`); three tests in `lib/open-meteo-self.test.js`, one in `lib/open-meteo-first.test.js`. No SQL. Open-Meteo: no request more or fewer; fewer pauses mean fewer page requests on the public service, not counted.
+
+### Fixed: the test notification arrives under "Weather alerts" on Android
+- "Send a test notification" was sent in the channel "Hike alerts" since the first version. A phone with that channel muted got nothing, although the app said "Sent. It should arrive in a few seconds."
+- It now goes where the weather alerts go. That channel exists in every app build, so no app update is needed. iPhones have no channels and are unchanged.
+
 ## 2026-12-07
 
 ### Added: a load test for launch day and the guard its preview runs
@@ -123,6 +176,9 @@ All notable changes to MetaBlend. Format loosely follows
 - The same address can watch for a sync that has stopped, within hours. The server writes a small status file by cron (`/sync-status.json`: when the file was written and, per data folder, when its newest run began and arrived and how often the model comes) and serves it through the same tunnel and token; the row's `"status": true` makes the check read it. 503 when no newer run has arrived for twice the model's own interval while the public service has one (a model late at its source is named, no alarm), and when the file is missing, lists nothing or is itself more than 30 minutes old. Until the server has that file the row leaves it off.
 - Two places read a blank as a number, whichever server sent it: a model with a temperature and no wind was counted with 0 km/h in the "right now" blend, and a current-conditions answer without a temperature would have made the blend's result NaN. Both now count as a missing source.
 - Needs `supabase/settings.sql` on dev and on production before the merge. Open-Meteo: no change while the switch is off. With it on, a request our server answers costs the public service nothing, and a model filled from there costs its own small request.
+
+### Changed: the store texts say rain or snow, and that a hike can be planned without alerts
+- The App Store and Google Play descriptions, in all 13 languages: the alerts line names rain or snow, in the words of the app's switch, and the Mountains section gains "Plan a hike, with or without alerts". Every field stays within the stores' limits.
 
 ### Changed: a headline keeps its hour range on one line and fades when the present changes it
 - A headline's hour range ("Regen wahrscheinlich heute 17:00-19:00", "Gipfelfenster heute 11:00-14:00") no longer breaks after its hyphen on a narrow screen: "17:00-" above "19:00" read as two times. The range now moves to the next line whole.

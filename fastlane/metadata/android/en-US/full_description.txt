@@ -10,9 +10,10 @@ Mountains
 • The favourable window to be on the summit
 • 195 featured peaks with SAC grades, from famous to nearby
 • Marked routes and GPX import with a suggested start time
+• Plan a hike, with or without alerts
 
 Alerts and widgets
-• Alerts for rain, storms, severe weather and heat, a morning briefing and hike alerts
+• Alerts for rain or snow, storms, severe weather and heat, a morning briefing and hike alerts
 • Home-screen widgets for your city and your next hike
 
 No account, no ads, free. In 13 languages.

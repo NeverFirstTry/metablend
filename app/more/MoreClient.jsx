@@ -3,12 +3,14 @@
 import { useEffect, useState } from 'react'
 import { useDocTitle, readerTitle } from '@/lib/doc-title'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { Settings, Compass, LifeBuoy, Scale, ChevronRight } from 'lucide-react'
 import { t, LANGUAGES, langChoice, LANG_SYSTEM } from '@/lib/i18n'
+import { switchLang } from '@/lib/lang-switch'
 import { useLang } from '@/lib/useLang'
 import { useUnit } from '@/lib/useUnit'
 import { publishPrefs } from '@/lib/ui-prefs'
-import { getCookie, setCookie, clearCookie } from '@/lib/prefs'
+import { getCookie, setCookie } from '@/lib/prefs'
 import { THEME_COOKIE, readThemePref, applyTheme } from '@/lib/theme'
 import { SectionTitle } from '../components/ui'
 import Credits from '../components/Credits'
@@ -17,6 +19,8 @@ import NotificationSettings from '../components/push/NotificationSettings'
 import AppIconPicker from '../components/AppIconPicker'
 import FeedbackLink from '../components/FeedbackLink'
 import { isNative } from '@/lib/native'
+import { pushLangChanged } from '@/lib/push-client'
+import { syncWidgets } from '@/lib/app-widget-client'
 
 // three groups, each tool saying what it is (UX review E1: one list of eight rows, "Planner" and "Aviation" unexplained)
 const TOOLS = [['/leaderboard', 'leaderboard', 'toolLineRankings'], ['/heatmap', 'heatmap', 'toolLineHeatmap'], ['/planner', 'planner', 'toolLinePlanner'], ['/aviation', 'aviation', 'toolLineAviation']]
@@ -30,6 +34,7 @@ export const moreTitle = lang => `${t(lang, 'more')} · MetaBlend`
 // and the sections that have no tab of their own.
 export default function MoreClient() {
   const lang = useLang()
+  const router = useRouter()
   // kept while More is open, against Next putting its static "More" back (lib/doc-title.js); English keeps the server's
   useDocTitle(readerTitle(lang, moreTitle(lang)))
   const [langPick, setLangPick] = useState(LANG_SYSTEM)
@@ -57,6 +62,17 @@ export default function MoreClient() {
     setTheme(x)
     applyTheme(x)
   }
+  // in place, as the website header does (lib/lang-switch.js): a reload brought the tab bar, the notification settings
+  // and the icon grid back one after another (owner, 2026-12-02). A restart told push and the widgets; now this does
+  const changeLang = code => {
+    setLangPick(code)
+    switchLang(code).then(shown => {
+      if (!shown) return
+      pushLangChanged({ lang: shown, unit: u })
+      syncWidgets()
+    })
+    router.refresh() // the website's Hiking page is rendered in the cookie's language (app/hike/page.js)
+  }
   const box = 'bg-zinc-900 border border-zinc-800 rounded-xl p-4 space-y-2'
   const row = 'press-row flex items-center justify-between gap-3 px-4 py-3 text-sm hover:text-emerald-400'
   const list = 'bg-zinc-900 border border-zinc-800 rounded-xl divide-y divide-zinc-800'
@@ -69,7 +85,7 @@ export default function MoreClient() {
         <SectionTitle icon={Settings}>{t(lang, 'settingsTitle')}</SectionTitle>
         <label className={`${box} block`}>
           <span className={caption}>{t(lang, 'langLabel')}</span>
-          <select value={langPick} onChange={e => { if (e.target.value === LANG_SYSTEM) clearCookie('metablend_lang'); else setCookie('metablend_lang', e.target.value); location.reload() }}
+          <select value={langPick} onChange={e => changeLang(e.target.value)}
             className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-sm">
             <option value={LANG_SYSTEM}>{t(lang, 'themeSystemName')}</option>
             {LANGUAGES.map(l => <option key={l.code} value={l.code}>{l.label}</option>)}

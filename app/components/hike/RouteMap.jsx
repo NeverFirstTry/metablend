@@ -2,31 +2,29 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { loadLeaflet } from '@/lib/leaflet'
+import { watchTopo } from '@/lib/hike/tile-fallback'
 
 const TOPO = 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png'
 const OSM = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
 
 // The route on a topographic map: the line, start (green), the highest point
-// (white) and the end (red). OpenTopoMap first; its first tile error switches
-// to the standard OSM tiles. The credit stands in a line under the map (UX review O2: inside it, three lines
+// (white) and the end (red). OpenTopoMap first; its first tile error, or its tiles not in within 5 s,
+// switches to the standard OSM tiles. The credit stands in a line under the map (UX review O2: inside it, three lines
 // of links covered a fifth of the map and the route's start); it names the layer that is shown.
 const A = { target: '_blank', rel: 'noopener noreferrer', className: 'underline underline-offset-2 hover:text-emerald-400' }
 export default function RouteMap({ points, highIndex }) {
   const box = useRef(null), map = useRef(null)
-  const [osm, setOsm] = useState(false) // the OpenTopoMap tiles failed: the standard OSM tiles are shown
+  const [osm, setOsm] = useState(false) // the OpenTopoMap tiles failed or were slow: the standard OSM tiles are shown
 
   useEffect(() => {
-    let gone = false
+    let gone = false, stop
     loadLeaflet().then(L => {
       if (gone || !L || !box.current || !points?.length) return
       map.current ??= L.map(box.current, { zoomControl: false, scrollWheelZoom: false, attributionControl: false })
       const m = map.current
       m.eachLayer(l => m.removeLayer(l))
       const topo = L.tileLayer(TOPO, { maxZoom: 17, subdomains: 'abc' })
-      let fell = false
-      topo.on('tileerror', () => {
-        if (fell) return
-        fell = true
+      stop = watchTopo(topo, () => {
         m.removeLayer(topo)
         L.tileLayer(OSM, { maxZoom: 19, subdomains: 'abc' }).addTo(m)
         if (!gone) setOsm(true)
@@ -43,7 +41,7 @@ export default function RouteMap({ points, highIndex }) {
       if (highIndex != null && ll[highIndex]) dot(ll[highIndex], '#ffffff')
       m.fitBounds(line.getBounds(), { padding: [24, 24] })
     })
-    return () => { gone = true }
+    return () => { gone = true; stop?.() }
   }, [points, highIndex])
 
   useEffect(() => () => { map.current?.remove(); map.current = null }, [])

@@ -29,7 +29,7 @@ import { launchBrowser } from '../lib/browser.mjs'
 import { blockAnalytics, analyticsLeak } from '../lib/analytics-block.mjs'
 import { PRESS } from '../../lib/press.js'
 import { TERMS_CAPTURE_SCRIPT } from '../../lib/terms.js'
-import { eveningReasons, notReady } from './press-kit-guard.mjs'
+import { eveningReasons, notReady, routeScroll } from './press-kit-guard.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const P = (...p) => path.join(ROOT, ...p)
@@ -84,6 +84,13 @@ const SHOTS = [
   ['2-summit', '/mountains/schafberg', { 'the Live button': `[...document.querySelectorAll('button')].some(b => b.textContent.includes('Live with all models'))` }, 'web', 30],
   ['3-route', '/hike?peak=gaisberg&route=osm-15726807', { 'a loaded map tile': `!!document.querySelector('.leaflet-tile-loaded')`, 'the start line': `/Start|No favourable/.test(document.body.innerText)` }, 'app', 60, TILES],
 ]
+// the route's start line (its block), the top of the app's fixed tab bar and the route's name, in CSS px
+const ROUTE_PARTS = `(() => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n
+  while ((n = w.nextNode()) && !/^Start (between|at)/.test(n.textContent.trim()));
+  let line = n?.parentElement; while (line && getComputedStyle(line).display === 'inline') line = line.parentElement
+  let bar = document.elementFromPoint(innerWidth / 2, innerHeight - 4); while (bar && getComputedStyle(bar).position !== 'fixed') bar = bar.parentElement
+  const h1 = document.querySelector('h1')
+  return line && bar && h1 ? { answerBottom: Math.round(line.getBoundingClientRect().bottom), barTop: Math.round(bar.getBoundingClientRect().top), titleTop: Math.round(h1.getBoundingClientRect().top) } : null })()`
 const KEEP = (process.env.KEEP ?? '').split(',').filter(Boolean)
 for (const name of KEEP) if (!SHOTS.some(s => s[0] === name)) throw new Error(`KEEP: no shot called ${name}`)
 // every good shot is saved here at once (not in git), so a run that stops at the route keeps the shots before it
@@ -139,6 +146,19 @@ try {
     // the search field stays empty, as on the store screenshots
     await ev(`(() => { const i = document.querySelector('.home-search input'); if (!i) return; Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(i, ''); i.dispatchEvent(new Event('input', { bubbles: true })); i.blur() })()`)
     await sleep(4000) // the entrance and the map tiles settle
+    if (name === '3-route') {
+      // since the Save route button came, the start line ends under the tab bar on this 932 px screen (kit of
+      // 6 December): scroll just far enough to show it, the route's name stays on screen
+      const where = await ev(ROUTE_PARTS)
+      const by = where ? routeScroll(where) : 0
+      if (by) {
+        await ev(`window.scrollBy({ top: ${by}, behavior: 'instant' })`)
+        await sleep(800)
+        const after = await ev(ROUTE_PARTS)
+        if (!after || Math.abs(where.answerBottom - after.answerBottom - by) > 2) throw new Error(`${name}: scrolling ${by} px moved the start line from ${where.answerBottom} to ${after?.answerBottom}`)
+        console.log(`${name}: scrolled ${by} px (start line ended at ${where.answerBottom}, tab bar at ${where.barTop}, name at ${where.titleTop})`)
+      }
+    }
     // the press sees the feature working, as the stores do: a summit on Today and a route with a start today,
     // which in the Alps means a capture in the morning; the route's day picker is the row of seven day buttons
     const why = eveningReasons(await ev(`({ text: document.body.innerText,
