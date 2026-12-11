@@ -61,7 +61,7 @@
         "apiId": "visual-crossing",
         "displayName": "Visual Crossing",
         "responseMs": 0,
-        "temp": 3.8
+        "valuesHidden": true
       },
       {
         "apiId": "geosphere",
