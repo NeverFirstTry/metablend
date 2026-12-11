@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef, useMemo, useLayoutEffect } from 'react'
+import { flushSync } from 'react-dom'
 import Link from 'next/link'
 import { STORES } from '@/lib/hike/stores'
 import {
@@ -13,7 +14,7 @@ import {
 import { t, detectLang, preferredLang, langChoice, LANG_SYSTEM, translateCondition, loadLanguage } from '@/lib/i18n'
 import { getCookie, setCookie, clearCookie } from '@/lib/prefs'
 import { uniquePlaces, samePlace, placeChips, nextChip } from '@/lib/recent-places'
-import { searchFolds, searchBlockOpen, searchFloats, searchFocusDelay } from '@/lib/home-search'
+import { searchFolds, searchBlockOpen, searchFloats } from '@/lib/home-search'
 import { countSources } from '@/lib/sources'
 import { nativeShare, isNative, nativePosition } from '@/lib/native'
 import { askName, nearParam, placeAt, rememberName, withNear } from '@/lib/geo'
@@ -269,9 +270,8 @@ export default function Home({ pageLang = null, example = null, peaks = 0 }) {
   // server cannot know (Review, 2026-11-22: elsewhere a button said collapsed over a search always in view)
   const [folds, setFolds] = useState(false)
   const searchShown = searchBlockOpen({ tapped: searchOpen, error, compare: compareMode })
-  // there it lies over the page and slides (owner, 2026-12-11); the field's cursor waits for the slide
+  // there it lies over the page and slides (owner, 2026-12-11)
   const floats = searchFloats({ folds, error, compare: compareMode })
-  const focusTimer = useRef(null)
   const searchOpener = useRef(null)
   const [compareCity, setCompareCity] = useState('')
   const [compareData, setCompareData] = useState(null)
@@ -421,19 +421,17 @@ export default function Home({ pageLang = null, example = null, peaks = 0 }) {
     setUndoSaved(null)
   }
   // the place's name and the magnifier open or close the search; opening puts the cursor in the field (UX review S6)
-  // once the panel has slid down, so the keyboard does not rise under it while it moves, and without scrolling the
-  // page (owner, 2026-12-11)
+  // inside the tap itself, without scrolling the page: iOS raises the keyboard only for a focus made in the tap's own
+  // handler, so the keyboard rises while the panel slides (owner, 2026-12-11). flushSync opens the block before the
+  // focus, since a field in the hidden (closed) panel cannot take it
   function toggleSearch(e) {
     if (searchOpen) return closeSearch()
     searchOpener.current = e?.currentTarget ?? null
-    setSearchOpen(true)
-    clearTimeout(focusTimer.current)
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
-    focusTimer.current = setTimeout(() => document.querySelector('.home-search input')?.focus({ preventScroll: true }), searchFocusDelay(calm))
+    flushSync(() => setSearchOpen(true))
+    document.querySelector('.home-search input')?.focus({ preventScroll: true })
   }
   // closing hands the focus back to what opened it, so the keyboard goes down with the panel
   function closeSearch() {
-    clearTimeout(focusTimer.current)
     if (document.getElementById('home-search-block')?.contains(document.activeElement)) {
       if (searchOpener.current?.isConnected) searchOpener.current.focus({ preventScroll: true })
       else document.activeElement.blur()
@@ -895,8 +893,10 @@ ${url}`)
           <div className="relative flex-1 @max-[26rem]:basis-full @max-[26rem]:order-first">
             {/* the search button sits inside the field at its right edge, so a phone shows more of a long name
                 (tester in Buôn Ma Thuột, 2026-11-14); its own box keeps it on the field where the website lets
-                the suggestions use the whole row (globals.css) */}
-            <div className="relative">
+                the suggestions use the whole row (globals.css). Where the panel floats, Cancel stands beside the
+                field: a visible way out besides the dimmed page and Escape (owner, 2026-12-11) */}
+            <div className="flex items-center gap-2">
+            <div className="relative flex-1">
               <input
                 className="w-full bg-zinc-900 border border-zinc-800 rounded-lg pl-4 pr-12 py-3 text-sm outline-none focus:border-emerald-400 transition-colors"
                 placeholder={t(lang, 'placeholder')}
@@ -922,6 +922,12 @@ ${url}`)
                   ? <Loader2 size={18} className="animate-spin-slow" aria-hidden />
                   : <Search size={18} aria-hidden />}
               </button>
+            </div>
+            {floats && (
+              <button type="button" onClick={closeSearch} className="press shrink-0 min-h-11 min-w-11 px-2 rounded-lg text-sm text-zinc-300 hover:opacity-75">
+                {t(lang, 'searchCancel')}
+              </button>
+            )}
             </div>
             {suggestionList}
           </div>
