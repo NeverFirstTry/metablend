@@ -336,6 +336,35 @@ html[data-returning] .first-start { display: none; }
 /* the app, a returning user: the start page opens on the place and its forecast, and the place's name opens the
    search with its buttons and the places (UX review S6); the tagline stays for the first start */
 html[data-app][data-returning] .home-search-block:not(.open) { display: none; }
+/* from mount on (overlay: lib/home-search.js searchFloats) the block lies over the page at the top of the screen and
+   slides down and back up (transform; the scrim fades, opacity), so nothing behind it moves; the scrim dims the page and
+   closes it on a tap (owner, 2026-12-11). Closed it is hidden once the slide up has ended. Reduced motion: the rule
+   that cuts all motion makes both come and go at once */
+html[data-app][data-returning] .home-search-block.overlay {
+  display: block; position: fixed; top: 0; left: 0; right: 0; z-index: 45;
+  padding: calc(var(--sa-top) + 1rem) max(1rem, calc((100% - 48rem) / 2)) 0;
+  background: var(--sky-a); border-bottom: 1px solid var(--hairline);
+  transform: translateY(-100%); visibility: hidden;
+  transition: transform 180ms cubic-bezier(0.4, 0, 1, 1), visibility 0s linear 180ms;
+}
+/* an opaque sheet: faded while it slid, its text lay over the logo's for a few frames */
+html[data-app][data-returning] .home-search-block.overlay.open {
+  transform: none; visibility: visible;
+  transition: transform 220ms cubic-bezier(0, 0, 0.2, 1), visibility 0s;
+}
+@media (min-width: 40rem) {
+  html[data-app][data-returning] .home-search-block.overlay { padding-inline: max(2rem, calc((100% - 48rem) / 2)); }
+}
+.home-search-scrim {
+  position: fixed; inset: 0; z-index: 44; background: rgb(0 0 0 / 0.5); touch-action: none;
+  opacity: 0; visibility: hidden;
+  transition: opacity 180ms cubic-bezier(0.4, 0, 1, 1), visibility 0s linear 180ms;
+}
+.home-search-scrim.open {
+  opacity: 1; visibility: visible;
+  transition: opacity 220ms cubic-bezier(0, 0, 0.2, 1), visibility 0s;
+}
+:root[data-theme="light"] .home-search-scrim { background: rgb(15 21 27 / 0.3); }
 html[data-app][data-returning] .home-tagline { display: none; }
 /* the place then follows the logo: the room the tagline and the search gave */
 html[data-app][data-returning] .home-now { margin-top: 1.25rem; }

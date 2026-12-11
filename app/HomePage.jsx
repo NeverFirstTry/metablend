@@ -13,7 +13,7 @@ import {
 import { t, detectLang, preferredLang, langChoice, LANG_SYSTEM, translateCondition, loadLanguage } from '@/lib/i18n'
 import { getCookie, setCookie, clearCookie } from '@/lib/prefs'
 import { uniquePlaces, samePlace, placeChips, nextChip } from '@/lib/recent-places'
-import { searchFolds, searchBlockOpen } from '@/lib/home-search'
+import { searchFolds, searchBlockOpen, searchFloats, searchFocusDelay } from '@/lib/home-search'
 import { countSources } from '@/lib/sources'
 import { nativeShare, isNative, nativePosition } from '@/lib/native'
 import { askName, nearParam, placeAt, rememberName, withNear } from '@/lib/geo'
@@ -269,6 +269,10 @@ export default function Home({ pageLang = null, example = null, peaks = 0 }) {
   // server cannot know (Review, 2026-11-22: elsewhere a button said collapsed over a search always in view)
   const [folds, setFolds] = useState(false)
   const searchShown = searchBlockOpen({ tapped: searchOpen, error, compare: compareMode })
+  // there it lies over the page and slides (owner, 2026-12-11); the field's cursor waits for the slide
+  const floats = searchFloats({ folds, error, compare: compareMode })
+  const focusTimer = useRef(null)
+  const searchOpener = useRef(null)
   const [compareCity, setCompareCity] = useState('')
   const [compareData, setCompareData] = useState(null)
   const [compareLoading, setCompareLoading] = useState(false)
@@ -416,11 +420,25 @@ export default function Home({ pageLang = null, example = null, peaks = 0 }) {
     setFavorites(saveFavorites(undoSaved))
     setUndoSaved(null)
   }
-  // the place's name opens or closes the search; opening puts the cursor in the field (UX review S6)
-  function toggleSearch() {
-    const open = !searchOpen
-    setSearchOpen(open)
-    if (open) requestAnimationFrame(() => document.querySelector('.home-search input')?.focus())
+  // the place's name and the magnifier open or close the search; opening puts the cursor in the field (UX review S6)
+  // once the panel has slid down, so the keyboard does not rise under it while it moves, and without scrolling the
+  // page (owner, 2026-12-11)
+  function toggleSearch(e) {
+    if (searchOpen) return closeSearch()
+    searchOpener.current = e?.currentTarget ?? null
+    setSearchOpen(true)
+    clearTimeout(focusTimer.current)
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+    focusTimer.current = setTimeout(() => document.querySelector('.home-search input')?.focus({ preventScroll: true }), searchFocusDelay(calm))
+  }
+  // closing hands the focus back to what opened it, so the keyboard goes down with the panel
+  function closeSearch() {
+    clearTimeout(focusTimer.current)
+    if (document.getElementById('home-search-block')?.contains(document.activeElement)) {
+      if (searchOpener.current?.isConnected) searchOpener.current.focus({ preventScroll: true })
+      else document.activeElement.blur()
+    }
+    setSearchOpen(false)
   }
   function forgetAllRecent() {
     setRecent(clearRecent())
@@ -537,7 +555,7 @@ export default function Home({ pageLang = null, example = null, peaks = 0 }) {
       if (json.error) throw Object.assign(new Error(json.error), { status: json.status })
       const out = outRes.status === 'fulfilled' && !outRes.value?.error ? outRes.value : null
       setData(json)
-      if (!silent) setSearchOpen(false) // a place was picked: the start page shows its forecast again (S6)
+      if (!silent) closeSearch() // a place was picked: the start page shows its forecast again (S6)
       // the field takes the name the title shows (UX review R3: "Buôn Ma Thuột" typed, "Buon Ma Thuot" shown)
       const shownName = hans(json.cityShown ?? json.city)
       if (!silent && shownName && shownName !== q) {
@@ -858,7 +876,8 @@ ${url}`)
             and favourite sit under it, so a long place name fits (owner 2026-11-14, option 1 of the tester's report).
             There each of the three says what it does in a word (tester, 2026-11-19; UX review S1); beside the field on
             a wide screen compare keeps its word and the other two their icon */}
-        <div id="home-search-block" className={`home-search-block${searchShown ? ' open' : ''}`}>
+        <div id="home-search-block" className={`home-search-block${searchShown ? ' open' : ''}${floats ? ' overlay' : ''}`}
+          onKeyDown={e => { if (e.key === 'Escape' && floats) closeSearch() }}>
         <div className={`home-search @container relative flex flex-wrap gap-2 mb-8`}>
           <button
             onClick={handleLocation}
@@ -971,6 +990,8 @@ ${url}`)
           </div>
         )}
         </div>
+        {/* under the floating panel: dims the page, a tap on it closes the panel */}
+        {floats && <div className={`home-search-scrim${searchShown ? ' open' : ''}`} onClick={closeSearch} aria-hidden="true" />}
         {/* a saved place just removed: a short toast to bring it back; here in the page, so a keyboard reaches Undo next.
             After the search block's end, so it stays when the block folds away in the app */}
         {undoSaved && (
