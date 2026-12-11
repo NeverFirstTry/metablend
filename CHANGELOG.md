@@ -5,6 +5,11 @@ All notable changes to MetaBlend. Format loosely follows
 
 ## 2026-12-11
 
+### Fixed: the search slide on the iPhone
+- **The search slides in on the iPhone too.** On the owner's iPhone the sheet stood almost in place in the first frame after the tap and only the dimming faded; the close ran in about 80 ms. The keyboard that the tap's focus raises holds back the next frames, and the CSS transition, timed from the tap, had nearly ended by the first frame drawn. The slide now runs in script (Web Animations, `slideSheet` in `lib/home-search.js`): the sheet and the dimming wait at their starting place and move from the second frame after the tap, so the whole slide is drawn however late that frame comes; a slide under way turns back from where it stands. Timed like the iOS keyboard: down in 300 ms, up in 220 ms, both on `cubic-bezier(0.32, 0.72, 0, 1)`, the dimming on the same curve. The focus still goes into the field inside the tap. The style sheet keeps only the two resting states. Measured in WebKit at 390 px with the frame after the tap held back 150 ms (a model of the keyboard): before, the first frame that moved was drawn 182 ms into the 220 ms transition, 98 % down; after, 29 ms into the 300 ms slide, and the sheet then passes through 10 positions (WebKit here draws about 30 frames a second); held back 300 ms, the same. The place's name stays at 80 px and the page does not scroll.
+- **With Reduce Motion the cursor goes into the field again.** The rule that cuts all motion gives every property of every element a 0.001 ms transition, `visibility` too, so the sheet's field was still hidden when the tap focused it, and WebKit refused the focus: no cursor, no keyboard (measured on the live site in WebKit). Nothing in the sheet transitions under Reduce Motion now; the sheet comes and goes at once, as before.
+- The form bar above the iOS keyboard (arrows and a tick) stays: hiding it needs `@capacitor/keyboard`, which the app build does not carry (a native change, iOS 1.0 is frozen).
+
 ### Update: the search slides in
 - In the app, the place search now slides down from the top of the screen and back up, over the forecast instead of pushing it down. Close it with Cancel, a tap outside it, or Escape.
 
