@@ -110,3 +110,14 @@ select cron.schedule(
        or exists (select 1 from public.warning_feeds_behind);
   $job$
 );
+
+-- WeatherAPI's terms cap how long its current conditions may be kept at 60 minutes (lib/retention.js). Its
+-- forecast rows go once they are 50 minutes old, checked every 5 minutes: none is older than 55 minutes, and
+-- with one check missed none is older than an hour. Plain SQL, no request to the site. The hourly station
+-- calibration scores the rows it finds (the last 50 to 55 minutes of them) and purges as before; the daily
+-- cleanup stays as the third line.
+select cron.schedule(
+  'short-lived-forecasts-purge',
+  '*/5 * * * *',
+  $job$ delete from public.forecasts where api_id in ('weatherapi') and created_at < now() - interval '50 minutes' $job$
+);

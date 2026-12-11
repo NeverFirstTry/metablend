@@ -13,7 +13,7 @@ import { parseSummitMulti } from '@/lib/hike/parse'
 import { OM_MODELS } from '@/lib/outlook/models'
 import { SUMMITS, nearestStation, chooseTruth, summitErrors, stationTemps, summitShown } from '@/lib/shadow'
 import { loadOutlookWeights } from '@/lib/outlook/weights'
-import { purgeShortLived } from '@/lib/retention'
+import { purgeShortLived, SHORT_LIVED } from '@/lib/retention'
 
 // Ground-truth calibration from aviation METAR observations (NOAA Aviation
 // Weather Center — free, no key). For each city with a recent forecast, pull
@@ -110,7 +110,8 @@ async function saveShadow(cities, forecasts, observations, since, { near, temps 
     if (!reading) continue
     const latest = {}
     forecasts.filter(f => f.city === city).forEach(f => { latest[f.api_id] = f })
-    rows.push({ city, region, truth: reading.truth, truth_km: reading.km ?? null, actual: reading.actual, shown: await shownConsensus(city, since), errors: rawErrors(Object.values(latest), reading.actual) })
+    // not the short-lived sources: an error beside the reading is the source's value, kept for the log's 30 days
+    rows.push({ city, region, truth: reading.truth, truth_km: reading.km ?? null, actual: reading.actual, shown: await shownConsensus(city, since), errors: rawErrors(Object.values(latest).filter(f => !SHORT_LIVED.includes(f.api_id)), reading.actual) })
   }
   // the weights the peak view blends a summit with (one read a run), for the value it showed this hour
   const summitWeights = SUMMITS.some(s => temps.has(s.station)) ? await loadOutlookWeights('europe') : {}
