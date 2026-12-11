@@ -14,7 +14,7 @@ import {
 import { t, detectLang, preferredLang, langChoice, LANG_SYSTEM, translateCondition, loadLanguage } from '@/lib/i18n'
 import { getCookie, setCookie, clearCookie } from '@/lib/prefs'
 import { uniquePlaces, samePlace, placeChips, nextChip } from '@/lib/recent-places'
-import { searchFolds, searchBlockOpen, searchFloats } from '@/lib/home-search'
+import { searchFolds, searchBlockOpen, searchFloats, slideSheet } from '@/lib/home-search'
 import { countSources } from '@/lib/sources'
 import { nativeShare, isNative, nativePosition } from '@/lib/native'
 import { askName, nearParam, placeAt, rememberName, withNear } from '@/lib/geo'
@@ -273,6 +273,7 @@ export default function Home({ pageLang = null, example = null, peaks = 0 }) {
   // there it lies over the page and slides (owner, 2026-12-11)
   const floats = searchFloats({ folds, error, compare: compareMode })
   const searchOpener = useRef(null)
+  const sheetSlide = useRef([]) // the slide's animations, so the next one can turn from where it stands
   const [compareCity, setCompareCity] = useState('')
   const [compareData, setCompareData] = useState(null)
   const [compareLoading, setCompareLoading] = useState(false)
@@ -423,12 +424,19 @@ export default function Home({ pageLang = null, example = null, peaks = 0 }) {
   // the place's name and the magnifier open or close the search; opening puts the cursor in the field (UX review S6)
   // inside the tap itself, without scrolling the page: iOS raises the keyboard only for a focus made in the tap's own
   // handler, so the keyboard rises while the panel slides (owner, 2026-12-11). flushSync opens the block before the
-  // focus, since a field in the hidden (closed) panel cannot take it
+  // focus, since a field in the hidden (closed) panel cannot take it; the slide starts after the focus, which the field
+  // takes where it will stand
+  function slideSearch(open) {
+    const sheet = document.getElementById('home-search-block'), scrim = document.querySelector('.home-search-scrim')
+    if (!floats || !sheet?.animate || !scrim || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    sheetSlide.current = slideSheet({ sheet, scrim, open, wasOpen: sheet.classList.contains('open'), running: sheetSlide.current })
+  }
   function toggleSearch(e) {
     if (searchOpen) return closeSearch()
     searchOpener.current = e?.currentTarget ?? null
     flushSync(() => setSearchOpen(true))
     document.querySelector('.home-search input')?.focus({ preventScroll: true })
+    slideSearch(true)
   }
   // closing hands the focus back to what opened it, so the keyboard goes down with the panel
   function closeSearch() {
@@ -436,6 +444,7 @@ export default function Home({ pageLang = null, example = null, peaks = 0 }) {
       if (searchOpener.current?.isConnected) searchOpener.current.focus({ preventScroll: true })
       else document.activeElement.blur()
     }
+    slideSearch(false)
     setSearchOpen(false)
   }
   function forgetAllRecent() {
