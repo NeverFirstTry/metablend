@@ -3,6 +3,17 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
+## 2026-12-14
+
+### Update: Visual Crossing in the list of sources
+- The list of sources no longer shows Visual Crossing's own reading. It still counts in the forecast with its share, which the list shows as before.
+
+### Changed: the update above in detail
+- **Why.** Visual Crossing's terms (updated November 2026, clause 11) let raw data be shown to the public only where it is not "available through bulk export, API access, structured download, automated retrieval". The forecast answer the pages are drawn from is public JSON and held one Visual Crossing temperature per place since 21 November.
+- **What changes.** The answer names Visual Crossing with its timing and no value (`lib/sources.js`), as it did from 7 to 21 November; the copy kept for an outage, the start page's example and the browser's offline copy are made from that answer. The Sources panel shows the note "Value not shown (licence)" in place of the reading and the difference, in all 13 languages, and keeps the source's share; the dots and the sentence on agreement count it and take their range from the readings shown. The credit line under the list stays. Nothing changes in the blend: every value of Visual Crossing's still counts on the server.
+- The golden recording's expected answer differs in exactly one place: Visual Crossing's entry loses `temp` (3.8) and gains `valuesHidden`. The two recorded answers of the phone layout check were brought to the same shape.
+- Not changed: one recorded raw Visual Crossing answer among the test recordings of this public repository; replacing it needs a new recording.
+
 ## 2026-12-11
 
 ### Fixed: the search slide on the iPhone
