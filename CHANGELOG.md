@@ -3,6 +3,14 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
+## 2026-12-11
+
+### Update: clearer terms of use and privacy notice
+- The terms of use now say plainly that MetaBlend is a free service that is still being developed, and what applies when it changes or ends.
+- The privacy notice says more exactly what is kept on your device and why, and which services are involved.
+- You will see the terms notice once more, because the terms have changed.
+- In all 13 languages. The German text is the one that applies.
+
 ## 2026-12-10
 
 ### Update: the widgets show the summit window's own weather, and clearer labels
