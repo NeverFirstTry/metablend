@@ -19,6 +19,17 @@ What a data provider has confirmed to us in writing about the use of its data. T
   - Where the data are shown: the list of sources names the source "CHMI ALADIN". The credit line under that list, in the website's footer and on the app's More screen names "ČHMÚ (CHMI)" with a link and ends with "Sources and licences", which leads to the list on /terms.
   - The name: the app is called MetaBlend. "ALADIN" appears only as the name of the source, next to CHMI's.
 
+## Météo-France: the Licence Ouverte 2.0
+
+- **Read:** 11 December 2026, the licence text itself (Etalab, version 2.0, French original and Etalab's English translation) and Météo-France's page "Textes officiels et conditions d'accès", which names "La licence Ouverte d'Etalab (pour les données libres d'accès)". Open-Meteo's licence page links that Météo-France page beside "Atmospheric and wave forecasts from Météo-France".
+- **In the licence's words (English translation):**
+  > "An acknowledgement of the authorship of the “Information”: its source (at least, the name of the “Grantor”) and the date of the most recent update of the reused “Information”. Specifically, the “Reuser” may satisfy this condition by pointing, via a hypertext link, to the source of “the Information” and so supplying an actual acknowledgement of its authorship."
+
+  The acknowledgement
+  > "must not suggest any sort of recognition or endorsement on the part of the “Grantor”"
+- **What we use:** the ARPEGE and AROME forecast models, received through Open-Meteo only (`lib/weather.js`: `meteofrance_seamless` as a source of the blend, the AROME and ARPEGE models in the outlook and on the summits). No Météo-France API is called and no Météo-France key exists (checked 11 December 2026: no Météo-France address in the code, none among the production variable names).
+- **How we meet it:** /terms, "Data sources & attribution", in every language: the source by name, a link to donneespubliques.meteofrance.fr, the licence by name with a link to its text, and the note that the blend changes the data (`app/terms/content.jsx`; held by `lib/legal-pages.test.js`). The Sources panel lists the source as "Météo-France".
+
 ## Visual Crossing: attribution, and what its free plan allows
 
 - **Read:** 20 November 2026, by the owner, on Visual Crossing's own documentation pages. **Recorded:** 21 November 2026. The passages below are Visual Crossing's words as the owner copied them from the two pages. A fetch of the pages with this project's tools failed on 20 November (connection reset, three tries), so they were not read a second time here.

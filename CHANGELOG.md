@@ -3,6 +3,11 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
+## 2026-12-14
+
+### Changed: Météo-France is credited with its licence on the terms page
+- The list of data sources on /terms has a line of its own for Météo-France, like the ones for ECMWF and ČHMÚ: "ARPEGE and AROME model forecasts. Source: Météo-France, donneespubliques.meteofrance.fr, received through Open-Meteo. Licence: Licence Ouverte / Open Licence 2.0 (Etalab).", followed by the note that the blend changes the data, in each of the 13 languages. Why: the licence allows every reuse on one condition, naming the source and the date of the last update, and says a link to the source meets it; until now the page named Météo-France only inside the Open-Meteo line, without a link. We get these models only through Open-Meteo, never from a Météo-France API. The terms themselves are unchanged, so the terms notice does not show again.
+
 ## 2026-12-11
 
 ### Fixed: the search slide on the iPhone
