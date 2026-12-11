@@ -58,6 +58,7 @@ import PushPrompt from './components/push/PushPrompt'
 import { useDocTitle, readerTitle, homeTitle } from '@/lib/doc-title'
 import { cityShareUrl, shareText } from '@/lib/share'
 import { heroCondition } from '@/lib/conditions'
+import { withoutShortLived } from '@/lib/retention'
 
 // ── Offline cache (localStorage, per city): the last "right now" payload and
 // the last outlook, so the page still shows something without a connection.
@@ -582,7 +583,7 @@ export default function Home({ pageLang = null, example = null, peaks = 0 }) {
       setError(null)
       setIsExample(false)
       ownCity.current = true
-      cacheForecast(json.city ?? q, json, out)
+      cacheForecast(json.city ?? q, withoutShortLived(json), out)
       if (remember) setRecent(pushRecent(json.city ?? q))
       try { sessionStorage.setItem(LAST_KEY, json.city ?? q) } catch { /* private mode */ }
       if (!silent) bumpCityView(json.city ?? q).then(() => syncWidgets()) // app only: the soft prompt, the home-city preset, the widgets' recent cities
