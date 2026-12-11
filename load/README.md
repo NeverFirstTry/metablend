@@ -30,17 +30,17 @@ The test needs a preview built from the branch `test/launch-load`, with these va
 |---|---|
 | `LOAD_TEST_GUARD` | `on` |
 | `OPEN_METEO_PUBLIC` | `off` |
-| `OPEN_METEO_SELF`, `OPEN_METEO_SELF_ID`, `OPEN_METEO_SELF_SECRET` | as in Production, if Preview does not have them yet |
+| `OPEN_METEO_SELF`, `OPEN_METEO_SELF_ID`, `OPEN_METEO_SELF_SECRET` | our server's address, with a service token of its own for the load test, not production's (owner, 2026-12-11) |
 
-Then redeploy the preview. Check: `/api/health/meteo` on the preview shows `"loadTest":{"guard":true,"publicOff":true,…}`.
+A push to the branch builds the preview with them: main builds previews only for `main` and `merge/**`, and this branch's own `vercel.json` switches them on for `test/**`. Check: `/api/health/meteo` on the preview shows `"loadTest":{"guard":true,"publicOff":true,…}` (read so on 11 December 2026).
 
 The preview is protected, so the script needs the bypass secret: Vercel, Settings, Deployment Protection, Protection Bypass for Automation. Pass it on the command line only. Never use `--http-debug`: it prints the secret.
 
 ## The run
 
-Install k6 once: `winget install k6 --source winget`.
+k6 is installed on the owner's PC (2.4.0, `winget install --id GrafanaLabs.k6 --source winget`, 11 December 2026); a terminal that was open before finds it at `C:\Program Files\k6\k6.exe`.
 
-Start small. This first run also proves the script itself, which was written without k6 on this machine:
+Start small, in daytime, while the owner watches: 20 visitors first, more only after his OK, and stop at once if the live site's health or its time limits at our server rise (owner, 2026-12-11). k6 2.4.0 reads the script without error (`k6 inspect`); this first run is the first time it sends anything:
 
 ```
 k6 run -e BASE=https://<preview> -e BYPASS=<secret> -e USERS=20 -e MINUTES=1 load/launch.js
