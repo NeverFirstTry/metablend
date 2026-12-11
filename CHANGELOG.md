@@ -5,6 +5,12 @@ All notable changes to MetaBlend. Format loosely follows
 
 ## 2026-12-11
 
+### Update: the search slides in
+- In the app, the place search now slides down from the top of the screen and back up, over the forecast instead of pushing it down. Close it with Cancel, a tap outside it, or Escape.
+
+### Changed: the update above in detail
+- **The search slides in.** Where the search folds away (the app, once you have a place), the magnifier and the place's name opened the search at once above the forecast and pushed the whole page down by about 180 px; closing it pulled the page back up. The search now lies over the page: it slides down in 220 ms and back up in 180 ms, and a dimmed layer under it closes it on a tap; a Cancel button beside the field (all 13 languages, 44 px) and Escape close it too. Nothing behind it moves. The cursor goes into the field with the tap itself, so the keyboard rises while the panel slides (an iPhone raises the keyboard only for a focus made in the tap), and the page does not scroll to it. With "Reduce motion" on it comes and goes at once. With an error or in compare the search stays in the page as before. Website and first start unchanged.
+
 ### Update: clearer terms of use and privacy notice
 - The terms of use now say plainly that MetaBlend is a free service that is still being developed, and what applies when it changes or ends.
 - The privacy notice says more exactly what is kept on your device and why, and which services are involved.

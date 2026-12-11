@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef, useMemo, useLayoutEffect } from 'react'
+import { flushSync } from 'react-dom'
 import Link from 'next/link'
 import { STORES } from '@/lib/hike/stores'
 import {
@@ -13,7 +14,7 @@ import {
 import { t, detectLang, preferredLang, langChoice, LANG_SYSTEM, translateCondition, loadLanguage } from '@/lib/i18n'
 import { getCookie, setCookie, clearCookie } from '@/lib/prefs'
 import { uniquePlaces, samePlace, placeChips, nextChip } from '@/lib/recent-places'
-import { searchFolds, searchBlockOpen } from '@/lib/home-search'
+import { searchFolds, searchBlockOpen, searchFloats } from '@/lib/home-search'
 import { countSources } from '@/lib/sources'
 import { nativeShare, isNative, nativePosition } from '@/lib/native'
 import { askName, nearParam, placeAt, rememberName, withNear } from '@/lib/geo'
@@ -269,6 +270,9 @@ export default function Home({ pageLang = null, example = null, peaks = 0 }) {
   // server cannot know (Review, 2026-11-22: elsewhere a button said collapsed over a search always in view)
   const [folds, setFolds] = useState(false)
   const searchShown = searchBlockOpen({ tapped: searchOpen, error, compare: compareMode })
+  // there it lies over the page and slides (owner, 2026-12-11)
+  const floats = searchFloats({ folds, error, compare: compareMode })
+  const searchOpener = useRef(null)
   const [compareCity, setCompareCity] = useState('')
   const [compareData, setCompareData] = useState(null)
   const [compareLoading, setCompareLoading] = useState(false)
@@ -416,11 +420,23 @@ export default function Home({ pageLang = null, example = null, peaks = 0 }) {
     setFavorites(saveFavorites(undoSaved))
     setUndoSaved(null)
   }
-  // the place's name opens or closes the search; opening puts the cursor in the field (UX review S6)
-  function toggleSearch() {
-    const open = !searchOpen
-    setSearchOpen(open)
-    if (open) requestAnimationFrame(() => document.querySelector('.home-search input')?.focus())
+  // the place's name and the magnifier open or close the search; opening puts the cursor in the field (UX review S6)
+  // inside the tap itself, without scrolling the page: iOS raises the keyboard only for a focus made in the tap's own
+  // handler, so the keyboard rises while the panel slides (owner, 2026-12-11). flushSync opens the block before the
+  // focus, since a field in the hidden (closed) panel cannot take it
+  function toggleSearch(e) {
+    if (searchOpen) return closeSearch()
+    searchOpener.current = e?.currentTarget ?? null
+    flushSync(() => setSearchOpen(true))
+    document.querySelector('.home-search input')?.focus({ preventScroll: true })
+  }
+  // closing hands the focus back to what opened it, so the keyboard goes down with the panel
+  function closeSearch() {
+    if (document.getElementById('home-search-block')?.contains(document.activeElement)) {
+      if (searchOpener.current?.isConnected) searchOpener.current.focus({ preventScroll: true })
+      else document.activeElement.blur()
+    }
+    setSearchOpen(false)
   }
   function forgetAllRecent() {
     setRecent(clearRecent())
@@ -537,7 +553,7 @@ export default function Home({ pageLang = null, example = null, peaks = 0 }) {
       if (json.error) throw Object.assign(new Error(json.error), { status: json.status })
       const out = outRes.status === 'fulfilled' && !outRes.value?.error ? outRes.value : null
       setData(json)
-      if (!silent) setSearchOpen(false) // a place was picked: the start page shows its forecast again (S6)
+      if (!silent) closeSearch() // a place was picked: the start page shows its forecast again (S6)
       // the field takes the name the title shows (UX review R3: "Buôn Ma Thuột" typed, "Buon Ma Thuot" shown)
       const shownName = hans(json.cityShown ?? json.city)
       if (!silent && shownName && shownName !== q) {
@@ -858,7 +874,8 @@ ${url}`)
             and favourite sit under it, so a long place name fits (owner 2026-11-14, option 1 of the tester's report).
             There each of the three says what it does in a word (tester, 2026-11-19; UX review S1); beside the field on
             a wide screen compare keeps its word and the other two their icon */}
-        <div id="home-search-block" className={`home-search-block${searchShown ? ' open' : ''}`}>
+        <div id="home-search-block" className={`home-search-block${searchShown ? ' open' : ''}${floats ? ' overlay' : ''}`}
+          onKeyDown={e => { if (e.key === 'Escape' && floats) closeSearch() }}>
         <div className={`home-search @container relative flex flex-wrap gap-2 mb-8`}>
           <button
             onClick={handleLocation}
@@ -876,8 +893,10 @@ ${url}`)
           <div className="relative flex-1 @max-[26rem]:basis-full @max-[26rem]:order-first">
             {/* the search button sits inside the field at its right edge, so a phone shows more of a long name
                 (tester in Buôn Ma Thuột, 2026-11-14); its own box keeps it on the field where the website lets
-                the suggestions use the whole row (globals.css) */}
-            <div className="relative">
+                the suggestions use the whole row (globals.css). Where the panel floats, Cancel stands beside the
+                field: a visible way out besides the dimmed page and Escape (owner, 2026-12-11) */}
+            <div className="flex items-center gap-2">
+            <div className="relative flex-1">
               <input
                 className="w-full bg-zinc-900 border border-zinc-800 rounded-lg pl-4 pr-12 py-3 text-sm outline-none focus:border-emerald-400 transition-colors"
                 placeholder={t(lang, 'placeholder')}
@@ -903,6 +922,12 @@ ${url}`)
                   ? <Loader2 size={18} className="animate-spin-slow" aria-hidden />
                   : <Search size={18} aria-hidden />}
               </button>
+            </div>
+            {floats && (
+              <button type="button" onClick={closeSearch} className="press shrink-0 min-h-11 min-w-11 px-2 rounded-lg text-sm text-zinc-300 hover:opacity-75">
+                {t(lang, 'searchCancel')}
+              </button>
+            )}
             </div>
             {suggestionList}
           </div>
@@ -971,6 +996,8 @@ ${url}`)
           </div>
         )}
         </div>
+        {/* under the floating panel: dims the page, a tap on it closes the panel */}
+        {floats && <div className={`home-search-scrim${searchShown ? ' open' : ''}`} onClick={closeSearch} aria-hidden="true" />}
         {/* a saved place just removed: a short toast to bring it back; here in the page, so a keyboard reaches Undo next.
             After the search block's end, so it stays when the block folds away in the app */}
         {undoSaved && (
