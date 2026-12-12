@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { AlertTriangle } from 'lucide-react'
 import BackLink from '../components/BackLink'
-import { loadLeaflet } from '@/lib/leaflet'
+import { loadLeaflet, OSM_TILES } from '@/lib/leaflet'
 import { t } from '@/lib/i18n'
 import { escapeHtml } from '@/lib/html'
 import { useLang } from '@/lib/useLang'
@@ -58,7 +58,7 @@ export default function Heatmap() {
           zoom: 2,
           worldCopyJump: true,
         })
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        L.tileLayer(OSM_TILES, {
           attribution: '&copy; OpenStreetMap contributors',
         }).addTo(mapRef.current)
         mapRef.current.attributionControl.setPrefix(false) // the OpenStreetMap credit stays; the 'Leaflet' prefix is optional (UX review D1)

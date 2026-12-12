@@ -54,6 +54,9 @@ All notable changes to MetaBlend. Format loosely follows
 - `/api/route-heights`, which fills in the missing heights of a saved route, kept a row per route for good (a fingerprint of the line and up to 100 heights). It keeps nothing now. `supabase/route-heights.sql` ends with the delete for rows written before (production held none on 12 December 2026); it is run after this deploy.
 - Tests: `lib/route-heights-keeps-nothing.test.js` (the address called for real: no read from and no write to the heights table) and the 13 languages pinned in `lib/legal-pages.test.js`.
 
+### Fixed: OpenStreetMap tiles from the address its tile policy names
+- The rain radar's base map, the map of reports and the route map's fallback asked OpenStreetMap's tiles through `a.`, `b.` and `c.tile.openstreetmap.org`. The OSM Foundation's tile usage policy says "Use the correct URL: https://tile.openstreetmap.org/{z}/{x}/{y}.png" and that other subdomains "may be slower or withdrawn without notice". All three maps take that one address from `lib/leaflet.js` now. The Content Security Policy already allowed it. OpenTopoMap's address is unchanged.
+
 ## 2026-12-11
 
 ### Fixed: the search slide on the iPhone

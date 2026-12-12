@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { CloudRain } from 'lucide-react'
-import { loadLeaflet } from '@/lib/leaflet'
+import { loadLeaflet, OSM_TILES } from '@/lib/leaflet'
 import { useLang } from '@/lib/useLang'
 import { radarLegend, radarTime } from '@/lib/radar'
 
@@ -32,7 +32,7 @@ export default function RainRadar({ lat, lon, title = 'Rain Radar', bare = false
           zoom: 7,
           attributionControl: false,
         })
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        L.tileLayer(OSM_TILES, {
           attribution: '&copy; OpenStreetMap contributors',
           className: 'osm-dark',
         }).addTo(mapRef.current)
