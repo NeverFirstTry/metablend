@@ -5,6 +5,9 @@ All notable changes to MetaBlend. Format loosely follows
 
 ## 2026-12-14
 
+### Update: the privacy notice covers our Discord server
+- The privacy notice has a new section on the MetaBlend Discord server: who is responsible for Discord itself, what our bot does with support tickets, reports and the weather commands, who can see what, and when it is deleted.
+
 ### Update: Visual Crossing in the list of sources
 - The list of sources no longer shows Visual Crossing's own reading. It still counts in the forecast with its share, which the list shows as before.
 
@@ -13,6 +16,10 @@ All notable changes to MetaBlend. Format loosely follows
 - **What changes.** The answer names Visual Crossing with its timing and no value (`lib/sources.js`), as it did from 7 to 21 November; the copy kept for an outage, the start page's example and the browser's offline copy are made from that answer. The Sources panel shows the note "Value not shown (licence)" in place of the reading and the difference, in all 13 languages, and keeps the source's share; the dots and the sentence on agreement count it and take their range from the readings shown. The credit line under the list stays. Nothing changes in the blend: every value of Visual Crossing's still counts on the server.
 - The golden recording's expected answer differs in exactly one place: Visual Crossing's entry loses `temp` (3.8) and gains `valuesHidden`. The two recorded answers of the phone layout check were brought to the same shape.
 - Not changed: one recorded raw Visual Crossing answer among the test recordings of this public repository; replacing it needs a new recording.
+
+### Changed: the Discord section of the privacy notice in detail
+- New section "Unser Discord-Server" in the privacy notice, after the Android tester sign-up, German original and twelve translations: Discord Netherlands BV as the one responsible for people in the European Economic Area, with a link to Discord's privacy policy; moderators see only the public channels, and tickets, their transcripts, reports and the log are seen only by us; a ticket's transcript and the line beside it (who opened and closed the ticket, when, and the topic) 90 days, the bot's own entry for a ticket 25 hours after closing at the latest, the log and all reports 90 days; `/report` shows us who reported; the weather commands send only the place; legitimate interest as the legal basis.
+- **Checked against bot 1.8.0**, which runs on the owner's machine since 12 December 2026: every statement of the section against that version's README and code. The 25 hours follow from the code: a closed ticket's entry is deleted once 24 hours have passed since the ticket was opened, at a check that runs every hour. `docs/discord-server.md` lists every statement with what must hold for it, and says that giving a moderator access to tickets needs a new notice first.
 
 ### Changed: the privacy notice no longer says Apple is certified under the EU-US framework
 - The official Data Privacy Framework list was looked up on 11 December 2026: Vercel Inc. and Google LLC are on it as active, Apple is not, and Apple's own privacy policy names standard contractual clauses for its transfers. The sentence on push notifications said "Apple und Google sind nach dem EU-US Data Privacy Framework zertifiziert". It now says that the transfer to Google rests on the adequacy decision (Art. 45) and that Apple is not on that list and, by its own statement, relies on standard contractual clauses (Art. 46 Abs. 2 lit. c). German first, twelve translations, each in the citation form its notice already uses. Which basis our own sending of the push token to Apple rests on is a question on the lawyer's list.
