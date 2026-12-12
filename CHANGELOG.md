@@ -5,6 +5,9 @@ All notable changes to MetaBlend. Format loosely follows
 
 ## 2026-12-14
 
+### Update: the privacy notice on routes
+- The privacy notice now says what happens to a route when you open it: its points go to our server, which works out the weather along the route and the walking times and does not store the route. Routes are stored only on your phone.
+
 ### Update: the privacy notice covers our Discord server
 - The privacy notice has a new section on the MetaBlend Discord server: who is responsible for Discord itself, what our bot does with support tickets, reports and the weather commands, who can see what, and when it is deleted.
 
@@ -45,6 +48,11 @@ All notable changes to MetaBlend. Format loosely follows
 - The privacy notice names the app's random device key for a phone that turned notifications on. The app made the key at its first start and sent it with the widgets' request at every start, also from phones that never turned notifications on; the server answered "unknown" and stored nothing. Where the system grants the notification permission without asking (Android 12 and older), planning a hike sent the plan with the key as well, to the same answer.
 - Now a phone that has not turned notifications on in the app asks the notification addresses nothing and has no key: `lib/push-client.js` gives that answer itself. Turning notifications on makes the key, the off switch removes it, and a key left from before goes at the next start. Widgets, the plan screen and the Mountains tab work as before: they already read that answer as "notifications never turned on".
 - Web code only, so every app build gets it without an update. Tests: `lib/push-key-only-when-on.test.js` (8, among them Android 12 and the widgets of a phone with and without notifications).
+
+### Changed: routes in the privacy notice, and nothing kept of a saved route
+- The notice said "Routen bleiben auf Ihrem Telefon" and gave Open-Meteo "die Koordinaten des Ortes". Opening a route sends its points (in the app also those of a saved or imported route) with the day, the pace and a chosen start time to our server, which asks Open-Meteo for 6 to 10 points along the way and for the heights of points that have none. Three places of the notice say so now, German first and the twelve translations: the Open-Meteo item, the item on our own server, and "Gespeichert werden Routen nur auf Ihrem Telefon" in the notifications section.
+- `/api/route-heights`, which fills in the missing heights of a saved route, kept a row per route for good (a fingerprint of the line and up to 100 heights). It keeps nothing now. `supabase/route-heights.sql` ends with the delete for rows written before (production held none on 12 December 2026); it is run after this deploy.
+- Tests: `lib/route-heights-keeps-nothing.test.js` (the address called for real: no read from and no write to the heights table) and the 13 languages pinned in `lib/legal-pages.test.js`.
 
 ## 2026-12-11
 
