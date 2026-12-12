@@ -9,10 +9,10 @@
     "region": "europe",
     "consensus": {
       "temp": 5.5,
-      "feelsLike": 3.8,
+      "feelsLike": 3.6,
       "rainPct": 26,
-      "windKmh": 2,
-      "confidencePct": 80
+      "windKmh": 3,
+      "confidencePct": 82
     },
     "sources": [
       {
@@ -39,11 +39,11 @@
       {
         "apiId": "weatherapi",
         "displayName": "WeatherAPI",
-        "temp": -1,
-        "feelsLike": -4,
+        "temp": 1,
+        "feelsLike": -2,
         "rainPct": null,
-        "windKmh": 4,
-        "condition": "Mist",
+        "windKmh": 9,
+        "condition": "Cloudy",
         "responseMs": 0
       },
       {
@@ -317,10 +317,10 @@
         "lon": 12.76903,
         "api_id": "weatherapi",
         "valid_for": "2026-11-09",
-        "temp": -1,
+        "temp": 1,
         "rain_pct": null,
-        "wind_kmh": 4,
-        "condition": "Mist",
+        "wind_kmh": 9,
+        "condition": "Cloudy",
         "region": "europe"
       },
       {
@@ -341,10 +341,10 @@
         "lon": 12.76903,
         "api_id": "visual-crossing",
         "valid_for": "2026-11-09",
-        "temp": 4,
-        "rain_pct": 0,
-        "wind_kmh": 0,
-        "condition": "Overcast",
+        "temp": 2,
+        "rain_pct": 10,
+        "wind_kmh": 5,
+        "condition": "Partially cloudy",
         "region": "europe"
       },
       {
@@ -521,10 +521,10 @@
       "country": "Austria",
       "region": "europe",
       "temp": 5.5,
-      "feels_like": 3.8,
+      "feels_like": 3.6,
       "rain_pct": 26,
-      "wind_kmh": 2,
-      "confidence_pct": 80,
+      "wind_kmh": 3,
+      "confidence_pct": 82,
       "condition": "Cloudy",
       "source_count": 19
     }

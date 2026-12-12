@@ -1,5 +1,5 @@
 {
-  "_note": "Made-up answer in the provider's shape, written on 2026-12-11. Not recorded data: no value here came from the provider.",
+  "_note": "Made-up answer in the provider's shape, written on 2026-12-12. Not recorded data: every value is invented, the few the forecast reads included.",
   "location": {
     "name": "Made-up place",
     "region": "made-up",
@@ -13,16 +13,16 @@
   "current": {
     "last_updated_epoch": 0,
     "last_updated": "made-up",
-    "temp_c": -1,
+    "temp_c": 1,
     "temp_f": 0,
     "is_day": 0,
     "condition": {
-      "text": "Mist",
+      "text": "Cloudy",
       "icon": "made-up",
       "code": 0
     },
     "wind_mph": 0,
-    "wind_kph": 4,
+    "wind_kph": 9,
     "wind_degree": 0,
     "wind_dir": "made-up",
     "pressure_mb": 0,
@@ -31,7 +31,7 @@
     "precip_in": 0,
     "humidity": 0,
     "cloud": 0,
-    "feelslike_c": -4,
+    "feelslike_c": -2,
     "feelslike_f": 0,
     "windchill_c": 0,
     "windchill_f": 0,
