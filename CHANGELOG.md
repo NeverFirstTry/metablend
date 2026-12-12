@@ -62,6 +62,9 @@ All notable changes to MetaBlend. Format loosely follows
 - Google Play's User Data policy lists "Secure data handling procedures for personal and sensitive user data" among what a privacy policy must include; the notice had no sentence on it. The section "Technische Daten" now ends with three, German first and the twelve translations: the connection between device and server is encrypted (HTTPS), as are the server's connections to the providers named; the database is closed to direct access from the internet, so browser and app reach it only through our server; the device key for notifications is stored only as a hash.
 - Each statement was checked before it was written: the live site redirects plain http to https and sends Strict-Transport-Security; no address in the code asks a provider over plain http; all 32 tables of production have row level security on, with no policy and no grant to the public roles (read on 12 December 2026); the key is hashed with SHA-256. `lib/legal-pages.test.js` pins the 13 languages and guards the three facts it can see in the code.
 
+### Changed: the nightly backup exports only the learned tables
+- The backup now exports only the learned tables: weights and statistics per weather source and per place. A guard in the workflow (`scripts/backup-guard.mjs`) blocks any other table before the file is stored. Tests: `lib/backup-guard.test.js`.
+
 ## 2026-12-11
 
 ### Fixed: the search slide on the iPhone

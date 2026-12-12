@@ -139,11 +139,12 @@ native changes need a store build. Setup and device checklist:
 
 ### Backups
 
-`/api/backup` (gated like the other job endpoints) exports the learned state —
-`api_weights`, `outlook_weights`, `city_bias`, `feedback`, `api_stats` — and a nightly GitHub
+`/api/backup` (gated like the other job endpoints) exports the learned state,
+`api_weights`, `outlook_weights`, `city_bias` and `api_stats`, and a nightly GitHub
 Action (`.github/workflows/backup.yml`) stores it as a 30-day workflow
-artifact. This data is the product's memory and cannot be re-derived; the
-export contains nothing that isn't already public via the app's own endpoints.
+artifact. This data is the product's memory and cannot be re-derived. The
+workflow runs `scripts/backup-guard.mjs` on the file before it stores it: a
+table that is not on the guard's list fails the run.
 
 ---
 

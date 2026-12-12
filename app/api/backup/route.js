@@ -6,16 +6,14 @@ import { readAll } from '@/lib/push/paging'
 // Nightly export of the learned state — the data that can't be re-derived if
 // the database is lost (Supabase's free tier has no automated backups).
 // Fetched by .github/workflows/backup.yml, which stores the JSON as a workflow
-// artifact. Everything here is already publicly readable through the app's own
-// endpoints (leaderboard, heatmap), so an artifact on a public repo leaks
-// nothing new; error_log is deliberately NOT included.
+// artifact. Only the learned tables are exported: weights and statistics per
+// weather source and per place. The workflow checks the file against its own
+// list (scripts/backup-guard.mjs) before it stores it, so a table added here
+// must be added there too, on purpose.
 
 const TABLES = [
   { name: 'api_weights', order: 'id' },
   { name: 'city_bias', order: 'city' },
-  // newest first: past the cap the oldest reports drop out (20k rows ≈ 4 MB,
-  // Vercel's response limit is 4.5 MB)
-  { name: 'feedback', order: 'id', cap: 20000 },
   { name: 'api_stats', order: 'api_id' },
   { name: 'outlook_weights', order: 'id' }, // learned per-range trust — can't be re-derived either
 ]
