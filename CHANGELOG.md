@@ -41,6 +41,11 @@ All notable changes to MetaBlend. Format loosely follows
 - **The station log** (`station_errors`, 30 days): WeatherAPI's error is no longer logged, because the error beside the station's reading is its value. Its scoring and its weight are unchanged. Rows written before this deploy keep their entry until they age out.
 - Not changed, and why: the CDN copy of a forecast (15 minutes, at most 45 with the stale window); the copy of the answer in Vercel's data cache behind the city pages (15 minutes) and the start page (60 minutes), which no visitor is shown as such; the recorded test answers in the repo.
 
+### Fixed: the app makes and sends its device key only with notifications on
+- The privacy notice names the app's random device key for a phone that turned notifications on. The app made the key at its first start and sent it with the widgets' request at every start, also from phones that never turned notifications on; the server answered "unknown" and stored nothing. Where the system grants the notification permission without asking (Android 12 and older), planning a hike sent the plan with the key as well, to the same answer.
+- Now a phone that has not turned notifications on in the app asks the notification addresses nothing and has no key: `lib/push-client.js` gives that answer itself. Turning notifications on makes the key, the off switch removes it, and a key left from before goes at the next start. Widgets, the plan screen and the Mountains tab work as before: they already read that answer as "notifications never turned on".
+- Web code only, so every app build gets it without an update. Tests: `lib/push-key-only-when-on.test.js` (8, among them Android 12 and the widgets of a phone with and without notifications).
+
 ## 2026-12-11
 
 ### Fixed: the search slide on the iPhone
