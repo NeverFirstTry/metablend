@@ -75,6 +75,9 @@ All notable changes to MetaBlend. Format loosely follows
 - The terms of use name the operator before the first section, in all 13 languages: "Betreiber von MetaBlend („wir“, „der Betreiber“) ist …" with the name and address of the Impressum, taken from the Impressum's own constant. The version of the terms is unchanged: the line says who the other party is and changes no right or duty, so the notice about the terms does not come again.
 - `lib/legal-pages.test.js` pins the twenty corrections word for word in every language and the operator line.
 
+### Fixed: every request to NOAA's aviation weather service names us
+- Four of the five places that ask aviationweather.gov sent our User-Agent; the hourly station comparison did not. It does now. Test: `lib/noaa-user-agent.test.js`.
+
 ## 2026-12-11
 
 ### Fixed: the search slide on the iPhone

@@ -49,6 +49,7 @@ async function metarObs(lat, lon) {
   const bbox = `${(lat - 0.7).toFixed(2)},${(lon - 1.0).toFixed(2)},${(lat + 0.7).toFixed(2)},${(lon + 1.0).toFixed(2)}`
   try {
     const res = await fetch(`https://aviationweather.gov/api/data/metar?bbox=${bbox}&format=json`, {
+      headers: { 'User-Agent': 'MetaBlend/1.0 github.com/NeverFirstTry/metablend' }, // as every other request to this service
       signal: AbortSignal.timeout(8000),
     })
     if (!res.ok) return { temps: [], winds: [] }
