@@ -6,6 +6,7 @@ import { t } from '@/lib/i18n'
 import { useLang } from '@/lib/useLang'
 import Footer from '../components/Footer'
 import { DISCLAIMER } from './disclaimer'
+import { OPERATOR, IMPRESSUM } from '../impressum/content'
 import { TRANSLATION_NOTE } from '@/lib/legal-note'
 
 const REPO = 'https://github.com/NeverFirstTry/metablend'
@@ -279,6 +280,7 @@ const CONTENT = {
   en: {
     updated: 'Last updated December 2026',
     accept: 'By using the website you accept these Terms of Use. In the app you accept them once, at first start, by selecting “Continue”.',
+    operator: 'The operator of MetaBlend (“we”, “the operator”) is {who}. Contact and further details are on the page “{impressum}”.',
     t1: 'Terms ', t2: '& Copyright',
     sections: [
       { title: 'A free service in development', body: <>MetaBlend is free of charge and under active development. The service combines weather forecasts from various sources. Forecasts can be wrong, and features can change or be unavailable at times. We do not promise a particular accuracy, uninterrupted availability or fitness for a particular purpose. These terms do not exclude the statutory warranty (§ 9 KSchG) or the liability under the section “Disclaimer”.</> },
@@ -298,6 +300,7 @@ const CONTENT = {
   de: {
     updated: 'Zuletzt aktualisiert Dezember 2026',
     accept: 'Mit der Nutzung der Website akzeptieren Sie diese Nutzungsbedingungen. In der App akzeptieren Sie sie einmal beim ersten Start mit „Weiter“.',
+    operator: 'Betreiber von MetaBlend („wir“, „der Betreiber“) ist {who}. Kontakt und weitere Angaben stehen im {impressum}.',
     t1: 'Nutzung ', t2: '& Urheberrecht',
     sections: [
       { title: 'Kostenloser Dienst in Entwicklung', body: <>MetaBlend ist kostenlos und befindet sich in aktiver Entwicklung. Der Dienst fasst Wettervorhersagen verschiedener Quellen zusammen. Vorhersagen können falsch sein, und Funktionen können sich ändern oder zeitweise ausfallen. Eine bestimmte Genauigkeit, eine ununterbrochene Verfügbarkeit oder die Eignung für einen bestimmten Zweck sagen wir nicht zu. Die gesetzliche Gewährleistung (§ 9 KSchG) und die Haftung nach dem Abschnitt „Haftungsausschluss“ schließen diese Bedingungen nicht aus.</> },
@@ -317,6 +320,7 @@ const CONTENT = {
   fr: {
     updated: 'Dernière mise à jour : décembre 2026',
     accept: 'En utilisant le site web, vous acceptez les présentes conditions d’utilisation. Dans l’application, vous les acceptez une fois, au premier démarrage, en choisissant « Continuer ».',
+    operator: 'L’exploitant de MetaBlend (« nous », « l’exploitant ») est {who}. Le contact et les autres informations figurent sur la page « {impressum} ».',
     t1: 'Conditions ', t2: '& Droits',
     sections: [
       { title: 'Un service gratuit en cours de développement', body: <>MetaBlend est gratuit et en cours de développement actif. Le service regroupe des prévisions météorologiques provenant de différentes sources. Les prévisions peuvent être fausses, et des fonctions peuvent changer ou être temporairement indisponibles. Nous ne promettons ni une exactitude déterminée, ni une disponibilité ininterrompue, ni l’adéquation à un usage déterminé. Les présentes conditions n’excluent ni la garantie légale (§ 9 KSchG) ni la responsabilité prévue à la section « Clause de non-responsabilité ».</> },
@@ -336,6 +340,7 @@ const CONTENT = {
   es: {
     updated: 'Última actualización: diciembre de 2026',
     accept: 'Al usar el sitio web, usted acepta estas condiciones de uso. En la app las acepta una vez, en el primer inicio, al pulsar «Continuar».',
+    operator: 'El operador de MetaBlend («nosotros», «el operador») es {who}. El contacto y los demás datos figuran en la página «{impressum}».',
     t1: 'Términos ', t2: '& Derechos',
     sections: [
       { title: 'Un servicio gratuito en desarrollo', body: <>MetaBlend es gratuito y está en desarrollo activo. El servicio reúne previsiones meteorológicas de diversas fuentes. Las previsiones pueden ser erróneas, y las funciones pueden cambiar o no estar disponibles temporalmente. No prometemos una exactitud determinada, una disponibilidad ininterrumpida ni la idoneidad para un fin determinado. Estas condiciones no excluyen la garantía legal (§ 9 KSchG) ni la responsabilidad conforme a la sección «Exención de responsabilidad».</> },
@@ -355,6 +360,7 @@ const CONTENT = {
   it: {
     updated: 'Ultimo aggiornamento: dicembre 2026',
     accept: 'Usando il sito web, Lei accetta i presenti termini di utilizzo. Nell’app li accetta una volta, al primo avvio, scegliendo «Continua».',
+    operator: 'Il gestore di MetaBlend («noi», «il gestore») è {who}. Il contatto e gli altri dati si trovano nella pagina «{impressum}».',
     t1: 'Termini ', t2: '& Copyright',
     sections: [
       { title: 'Un servizio gratuito in sviluppo', body: <>MetaBlend è gratuito ed è in sviluppo attivo. Il servizio riunisce previsioni meteorologiche provenienti da diverse fonti. Le previsioni possono essere errate, e le funzioni possono cambiare o non essere temporaneamente disponibili. Non promettiamo una determinata esattezza, una disponibilità ininterrotta né l’idoneità a uno scopo determinato. Le presenti condizioni non escludono la garanzia legale (§ 9 KSchG) né la responsabilità prevista nella sezione «Esclusione di responsabilità».</> },
@@ -374,6 +380,7 @@ const CONTENT = {
   nl: {
     updated: 'Laatst bijgewerkt december 2026',
     accept: 'Door de website te gebruiken accepteert u deze gebruiksvoorwaarden. In de app accepteert u ze één keer, bij de eerste start, met “Verder”.',
+    operator: 'De exploitant van MetaBlend („wij”, „de exploitant”) is {who}. Contact en verdere gegevens staan op de pagina „{impressum}”.',
     t1: 'Voorwaarden ', t2: '& Auteursrecht',
     sections: [
       { title: 'Een gratis dienst in ontwikkeling', body: <>MetaBlend is gratis en is in actieve ontwikkeling. De dienst voegt weersverwachtingen uit verschillende bronnen samen. Verwachtingen kunnen onjuist zijn, en functies kunnen veranderen of tijdelijk uitvallen. Een bepaalde nauwkeurigheid, een ononderbroken beschikbaarheid of de geschiktheid voor een bepaald doel zeggen wij niet toe. Deze voorwaarden sluiten de wettelijke garantie (§ 9 KSchG) en de aansprakelijkheid volgens het onderdeel „Disclaimer” niet uit.</> },
@@ -393,6 +400,7 @@ const CONTENT = {
   pl: {
     updated: 'Ostatnia aktualizacja: grudzień 2026',
     accept: 'Korzystając ze strony internetowej, akceptują Państwo niniejsze warunki korzystania. W aplikacji akceptują je Państwo raz, przy pierwszym uruchomieniu, wybierając „Dalej”.',
+    operator: 'Operatorem MetaBlend („my”, „operator”) jest {who}. Kontakt i pozostałe dane znajdują się na stronie „{impressum}”.',
     t1: 'Warunki ', t2: '& Prawa autorskie',
     sections: [
       { title: 'Bezpłatna usługa w fazie rozwoju', body: <>MetaBlend jest bezpłatny i jest w aktywnym rozwoju. Usługa zestawia prognozy pogody z różnych źródeł. Prognozy mogą być błędne, a funkcje mogą się zmieniać lub być czasowo niedostępne. Nie przyrzekamy określonej dokładności, nieprzerwanej dostępności ani przydatności do określonego celu. Niniejsze warunki nie wyłączają ustawowej rękojmi (§ 9 KSchG) ani odpowiedzialności określonej w części „Wyłączenie odpowiedzialności”.</> },
@@ -412,6 +420,7 @@ const CONTENT = {
   cs: {
     updated: 'Naposledy aktualizováno v prosinci 2026',
     accept: 'Používáním webu přijímáte tyto podmínky používání. V aplikaci je přijímáte jednou, při prvním spuštění, volbou „Pokračovat“.',
+    operator: 'Provozovatelem MetaBlend („my“, „provozovatel“) je {who}. Kontakt a další údaje jsou na stránce „{impressum}“.',
     t1: 'Podmínky ', t2: '& Autorská práva',
     sections: [
       { title: 'Bezplatná služba ve vývoji', body: <>MetaBlend je bezplatný a je v aktivním vývoji. Služba shrnuje předpovědi počasí z různých zdrojů. Předpovědi mohou být chybné a funkce se mohou měnit nebo dočasně vypadnout. Neslibujeme určitou přesnost, nepřetržitou dostupnost ani vhodnost pro určitý účel. Tyto podmínky nevylučují zákonnou odpovědnost za vady (§ 9 KSchG) ani odpovědnost podle oddílu „Vyloučení odpovědnosti“.</> },
@@ -431,6 +440,7 @@ const CONTENT = {
   sl: {
     updated: 'Zadnja posodobitev: december 2026',
     accept: 'Z uporabo spletnega mesta sprejemate te pogoje uporabe. V aplikaciji jih sprejmete enkrat, ob prvem zagonu, z izbiro »Naprej«.',
+    operator: 'Upravljavec storitve MetaBlend (»mi«, »upravljavec«) je {who}. Kontakt in drugi podatki so na strani »{impressum}«.',
     t1: 'Pogoji ', t2: '& Avtorske pravice',
     sections: [
       { title: 'Brezplačna storitev v razvoju', body: <>MetaBlend je brezplačen in je v aktivnem razvoju. Storitev združuje vremenske napovedi iz različnih virov. Napovedi so lahko napačne, funkcije pa se lahko spremenijo ali začasno izpadejo. Ne obljubljamo določene natančnosti, neprekinjene razpoložljivosti ali primernosti za določen namen. Ti pogoji ne izključujejo zakonskega jamstva za napake (§ 9 KSchG) niti odgovornosti po razdelku »Izključitev odgovornosti«.</> },
@@ -450,6 +460,7 @@ const CONTENT = {
   pt: {
     updated: 'Última atualização: dezembro de 2026',
     accept: 'Ao usar o site, você aceita estes termos de uso. No app, você os aceita uma vez, na primeira abertura, ao escolher “Continuar”.',
+    operator: 'O operador do MetaBlend (“nós”, “o operador”) é {who}. O contato e os demais dados estão na página “{impressum}”.',
     t1: 'Termos ', t2: '& Direitos autorais',
     sections: [
       { title: 'Um serviço gratuito em desenvolvimento', body: <>O MetaBlend é gratuito e está em desenvolvimento ativo. O serviço reúne previsões do tempo de diversas fontes. As previsões podem estar erradas, e funções podem mudar ou ficar temporariamente indisponíveis. Não prometemos uma exatidão determinada, uma disponibilidade ininterrupta nem a adequação a uma finalidade determinada. Estes termos não excluem a garantia legal (§ 9 KSchG) nem a responsabilidade prevista na seção “Isenção de responsabilidade”.</> },
@@ -469,6 +480,7 @@ const CONTENT = {
   ja: {
     updated: '最終更新：2026年12月',
     accept: 'ウェブサイトを利用すると、本利用規約に同意したことになります。アプリでは、初回起動時に一度、「続ける」を選ぶことで同意します。',
+    operator: 'MetaBlendの運営者（「当社」「運営者」）は{who}です。連絡先その他の事項は「{impressum}」のページに記載しています。',
     t1: '利用規約 ', t2: '& 著作権',
     sections: [
       { title: '開発中の無料サービス', body: <>MetaBlendは無料で、現在も開発中です。本サービスは、さまざまな情報源の天気予報をまとめています。予報は誤ることがあり、機能は変更されたり一時的に使えなくなったりすることがあります。特定の精度、中断のない可用性、または特定の目的への適合性はお約束しません。本規約は、法律上の契約不適合責任（§ 9 KSchG）および「免責事項」の項に定める責任を排除するものではありません。</> },
@@ -488,6 +500,7 @@ const CONTENT = {
   zh: {
     updated: '最后更新：2026 年 12 月',
     accept: '使用本网站即表示您接受本使用条款。在应用中，您在首次启动时选择“继续”，接受一次。',
+    operator: 'MetaBlend 的运营者（“我们”“运营者”）是 {who}。联系方式和其他信息见“{impressum}”页面。',
     t1: '条款 ', t2: '& 版权',
     sections: [
       { title: '开发中的免费服务', body: <>MetaBlend 免费提供，仍在积极开发中。本服务汇总来自多个来源的天气预报。预报可能有误，功能也可能变更或暂时无法使用。我们不承诺特定的准确度、不间断的可用性或对特定用途的适用性。本条款不排除法定瑕疵担保责任（§ 9 KSchG），也不排除“免责声明”一节规定的责任。</> },
@@ -507,6 +520,7 @@ const CONTENT = {
   ko: {
     updated: '최종 업데이트: 2026년 12월',
     accept: '웹사이트를 이용하면 본 이용약관에 동의하는 것으로 봅니다. 앱에서는 처음 실행할 때 한 번, “계속”을 눌러 동의합니다.',
+    operator: 'MetaBlend의 운영자(“당사”, “운영자”)는 {who}입니다. 연락처와 그 밖의 사항은 “{impressum}” 페이지에 있습니다.',
     t1: '이용약관 ', t2: '& 저작권',
     sections: [
       { title: '개발 중인 무료 서비스', body: <>MetaBlend는 무료이며 활발히 개발 중입니다. 이 서비스는 여러 출처의 일기예보를 종합합니다. 예보는 틀릴 수 있으며, 기능은 변경되거나 일시적으로 이용하지 못할 수 있습니다. 특정한 정확도, 중단 없는 이용 가능성 또는 특정 목적에 대한 적합성은 약속하지 않습니다. 이 약관은 법정 하자담보책임(§ 9 KSchG)과 “면책 조항” 항목에 따른 책임을 배제하지 않습니다.</> },
@@ -531,6 +545,10 @@ export default function TermsContent() {
 export function TermsBody({ lang }) {
   const c = CONTENT[lang] ?? CONTENT.en
   const d = DISCLAIMER[lang] ?? DISCLAIMER.en
+  // who "the operator" of the liability sentence is: name and address from the Impressum's own constant, so the
+  // street address is written in no further file (owner, 2026-12-12; lib/legal-pages.test.js)
+  const imp = IMPRESSUM[lang] ?? IMPRESSUM.en
+  const operator = c.operator.replace('{who}', [...OPERATOR, imp.country].join(', ')).replace('{impressum}', imp.title)
 
   return (
     <main className="min-h-screen bg-[#0e0e12] text-white font-mono p-4 sm:p-8 overflow-x-hidden">
@@ -542,6 +560,7 @@ export function TermsBody({ lang }) {
 
         <div className="space-y-6 text-sm leading-relaxed text-zinc-300">
           {TRANSLATION_NOTE[lang] && <p className="text-zinc-400"><em className="text-zinc-500">{TRANSLATION_NOTE[lang]}</em></p>}
+          <p>{operator}</p>
           <p>{c.accept}</p>
           <Section id="disclaimer" title={d.title}>
             {d.paragraphs.map(p => <p key={p} className="mb-2 last:mb-0">{p}</p>)}

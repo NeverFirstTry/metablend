@@ -8,6 +8,8 @@ All notable changes to MetaBlend. Format loosely follows
 ### Update: the privacy notice on routes and on data security
 - The privacy notice now says what happens to a route when you open it: its points go to our server, which works out the weather along the route and the walking times and does not store the route. Routes are stored only on your phone.
 - It also says how your data is secured: encrypted connections, a database closed to the internet, and the notification key stored only as a hash.
+- Twenty smaller corrections make the notice say exactly what the app does, for example that your device keeps one forecast copy per place, how long cookies stay, and that a notification carries the link it opens.
+- The terms of use now name the operator.
 
 ### Update: the privacy notice covers our Discord server
 - The privacy notice has a new section on the MetaBlend Discord server: who is responsible for Discord itself, what our bot does with support tickets, reports and the weather commands, who can see what, and when it is deleted.
@@ -67,6 +69,11 @@ All notable changes to MetaBlend. Format loosely follows
 
 ### Added: a switch that takes the rain radar off
 - RainViewer's page says its free API "is available for personal and educational use only"; whether MetaBlend may use it is a question put to RainViewer. One environment variable now takes the radar off the Today tab: `NEXT_PUBLIC_RADAR=off`, then a redeploy. Nothing is asked from RainViewer then. Unset, the radar shows as before, and that is how this deploy goes out. Tests: `lib/radar-switch.test.js`.
+
+### Changed: twenty corrections to the privacy notice, and the terms name the operator
+- Twenty places where the notice said something untrue or left something out, found by the legal audit and checked in the code one by one, German first and the twelve translations. On the device: one forecast copy per place (not only the last), the website's offline copy of pages and the widgets' own copies, how long cookies stay (365 days) and that the rest has no time limit, that a remembered rounded position is sent again when its place is opened, how to delete everything inside the app, and that turning notifications on sends a city as home city. What we keep and send: the time of a weather report, the search text in the error log and in the host's log, Plausible without the words "ohne personenbezogene Daten", the tunnel by Cloudflare in front of our own weather server, Visual Crossing as the source of the reference measurements with Meteostat as its stand-in, route maps that fall back to OpenStreetMap tiles and also show on the website, the planner's search, the rounded position at every opening of the mountains section, the link a notification carries to Apple and Google, a copy of the standard contractual clauses on request, the fields of the notification record ("den Standort Ihres Telefons speichern wir nicht" in place of "keinen Standort"), planned hikes deleted three days after their day at the latest, one sentence on the daily job that can lengthen every period by a day, and for the Discord server how long posts stay and its place in the list for the right to object.
+- The terms of use name the operator before the first section, in all 13 languages: "Betreiber von MetaBlend („wir“, „der Betreiber“) ist …" with the name and address of the Impressum, taken from the Impressum's own constant. The version of the terms is unchanged: the line says who the other party is and changes no right or duty, so the notice about the terms does not come again.
+- `lib/legal-pages.test.js` pins the twenty corrections word for word in every language and the operator line.
 
 ## 2026-12-11
 
