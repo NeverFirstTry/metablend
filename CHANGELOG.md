@@ -65,6 +65,9 @@ All notable changes to MetaBlend. Format loosely follows
 ### Changed: the nightly backup exports only the learned tables
 - The backup now exports only the learned tables: weights and statistics per weather source and per place. A guard in the workflow (`scripts/backup-guard.mjs`) blocks any other table before the file is stored. Tests: `lib/backup-guard.test.js`.
 
+### Added: a switch that takes the rain radar off
+- RainViewer's page says its free API "is available for personal and educational use only"; whether MetaBlend may use it is a question put to RainViewer. One environment variable now takes the radar off the Today tab: `NEXT_PUBLIC_RADAR=off`, then a redeploy. Nothing is asked from RainViewer then. Unset, the radar shows as before, and that is how this deploy goes out. Tests: `lib/radar-switch.test.js`.
+
 ## 2026-12-11
 
 ### Fixed: the search slide on the iPhone
