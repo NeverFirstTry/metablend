@@ -78,6 +78,10 @@ All notable changes to MetaBlend. Format loosely follows
 ### Fixed: every request to NOAA's aviation weather service names us
 - Four of the five places that ask aviationweather.gov sent our User-Agent; the hourly station comparison did not. It does now. Test: `lib/noaa-user-agent.test.js`.
 
+### Changed: MET Norway is asked the way its terms ask
+- MET Norway's terms of service: "Never repeat requests until the time indicated in the Expires response header." and "Use the If-Modified-Since request header to avoid repeatedly downloading the same data." The forecast and the 7-day outlook each asked with a plain request at every rebuild of a place (every 15 minutes, after 2 minutes when a source had failed), while an answer is valid for about half an hour.
+- `lib/met-norway.js` keeps a place's answer until its Expires, asks with If-Modified-Since after it and keeps the answer on a 304, and serves the forecast and the outlook from one request. The answer is kept in the memory of one server instance (60 places), so two instances can still each ask once inside one window; the file says so. No value a visitor sees changes: an answer asked again before its Expires is the same answer. Tests: `lib/met-norway.test.js` (8).
+
 ## 2026-12-11
 
 ### Fixed: the search slide on the iPhone
