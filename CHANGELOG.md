@@ -3,15 +3,16 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
-## 2026-12-11
+## 2026-12-14
 
 ### Update: the privacy notice covers our Discord server
 - The privacy notice has a new section on the MetaBlend Discord server: who is responsible for Discord itself, what our bot does with support tickets, reports and the weather commands, who can see what, and when it is deleted.
 
-### Changed: the update above in detail
-- New section "Unser Discord-Server" in the privacy notice, after the Android tester sign-up, German original and twelve translations: Discord Netherlands BV as the one responsible for people in the European Economic Area, with a link to Discord's privacy policy; moderators see only the public channels, and tickets, their transcripts, reports and the log are seen only by us; ticket transcripts 90 days, the bot's own entry for a ticket about 25 hours after closing at the latest, the log and all reports 90 days; `/report` shows us who reported; the weather commands send only the place; legitimate interest as the legal basis.
-- **The section describes the bot as it has to be, not as it is today.** Bot 1.7.0 gives ticket channels to the Moderator role too and deletes neither its log nor the reports. This entry goes live only after the bot is changed; `docs/discord-server.md` lists every statement of the section with what must hold for it, and says that giving a moderator access to tickets needs a new notice first.
-- This entry moves to the day of its deploy.
+### Changed: the Discord section of the privacy notice in detail
+- New section "Unser Discord-Server" in the privacy notice, after the Android tester sign-up, German original and twelve translations: Discord Netherlands BV as the one responsible for people in the European Economic Area, with a link to Discord's privacy policy; moderators see only the public channels, and tickets, their transcripts, reports and the log are seen only by us; a ticket's transcript and the line beside it (who opened and closed the ticket, when, and the topic) 90 days, the bot's own entry for a ticket 25 hours after closing at the latest, the log and all reports 90 days; `/report` shows us who reported; the weather commands send only the place; legitimate interest as the legal basis.
+- **Checked against bot 1.8.0**, which runs on the owner's machine since 12 December 2026: every statement of the section against that version's README and code. The 25 hours follow from the code: a closed ticket's entry is deleted once 24 hours have passed since the ticket was opened, at a check that runs every hour. `docs/discord-server.md` lists every statement with what must hold for it, and says that giving a moderator access to tickets needs a new notice first.
+
+## 2026-12-11
 
 ### Fixed: the search slide on the iPhone
 - **The search slides in on the iPhone too.** On the owner's iPhone the sheet stood almost in place in the first frame after the tap and only the dimming faded; the close ran in about 80 ms. The keyboard that the tap's focus raises holds back the next frames, and the CSS transition, timed from the tap, had nearly ended by the first frame drawn. The slide now runs in script (Web Animations, `slideSheet` in `lib/home-search.js`): the sheet and the dimming wait at their starting place and move from the second frame after the tap, so the whole slide is drawn however late that frame comes; a slide under way turns back from where it stands. Timed like the iOS keyboard: down in 300 ms, up in 220 ms, both on `cubic-bezier(0.32, 0.72, 0, 1)`, the dimming on the same curve. The focus still goes into the field inside the tap. The style sheet keeps only the two resting states. Measured in WebKit at 390 px with the frame after the tap held back 150 ms (a model of the keyboard): before, the first frame that moved was drawn 182 ms into the 220 ms transition, 98 % down; after, 29 ms into the 300 ms slide, and the sheet then passes through 10 positions (WebKit here draws about 30 frames a second); held back 300 ms, the same. The place's name stays at 80 px and the page does not scroll.

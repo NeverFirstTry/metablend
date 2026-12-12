@@ -11,21 +11,23 @@ The privacy notice (/privacy, section "Unser Discord-Server"; German is the orig
 | The notice says | What must hold |
 |---|---|
 | Moderators see only the public channels. Tickets, their transcripts, reports and the log are seen only by us | No role but Developer can view the Tickets category and its ticket channels, `support-transcripts`, `bot-logs` and `support-inbox`. The bot gives a new ticket channel to its creator and to the Developer role, to no other role |
-| A ticket's transcript holds time, display name, text and the names of attached files; deleted after 90 days, earlier on request | The bot's transcript on closing, its daily deletion after 90 days, `/transcript-delete` |
-| On our computer the bot keeps for a ticket only the channel, the Discord ID, the topic and the times, and deletes the entry about 25 hours after closing at the latest | The bot's table `tickets`: the entry goes at the first hourly check at least 24 hours after the ticket was opened (it counts toward the daily limit), so between the closing and about 25 hours after it (the Bot session's plan, 2026-12-11) |
+| A ticket's transcript holds time, display name, text and the names of attached files. The text file and one line beside it (who opened and closed the ticket, when, and the topic) are deleted after 90 days, earlier on request | On closing the bot posts the transcript with its summary line to `support-transcripts` and the same line to `support-inbox`. Its daily deletions after 90 days remove both. **On a request:** `/transcript-delete` removes the member's posts in `support-transcripts` only; the line in `support-inbox` is deleted by hand |
+| On our computer the bot keeps for a ticket only the channel, the Discord ID, the topic and the times, and deletes the entry 25 hours after closing at the latest | The bot's table `tickets`: `prune` deletes a closed ticket's entry once 24 hours have passed since the ticket was **opened** (until then it counts toward the daily limit), and the sweep that calls it runs at the bot's start and then once an hour. A ticket is closed after it was opened, so the entry goes no later than 25 hours after the closing, and within the hour for a ticket that was open a day or longer (bot 1.8.0's code, read 2026-12-12). The bound holds while the bot runs: after a stop, or an hour in which the database refused the delete, the entry goes at the next sweep |
 | `/report` sends us the link and a reason; we see who reported, moderators and members do not | The report goes to `support-inbox` only; the bot's answer to the member is visible to that member alone |
 | `/weather`, `/peak` and `/compare` send only the place to metablend.app | The bot asks the site's public addresses from its own machine, with its own User-Agent |
 | The log records who opened or closed a ticket, who switched the role for notices, who reached a limit, who ran which moderation command | The bot's lines in `bot-logs` |
-| The log's entries and all reports are deleted after 90 days | The bot deletes every message older than 90 days in `bot-logs` and `support-inbox`, once a day, so a message goes between its day 90 and day 91 (the Bot session's plan, 2026-12-11; from bot 1.8.0) |
-| The bot evaluates messages only in ticket channels, at the moment a ticket is closed | No Server Messages intent; where the bot fetches message lists elsewhere it uses only their ids |
+| The log's entries and all reports are deleted after 90 days | The bot deletes every message older than 90 days in `bot-logs` and `support-inbox`, once a day, so a message goes between its day 90 and day 91 (bot 1.8.0: `LOG_DAYS = 90`, at most 500 messages per channel a day, so a channel that got more than 500 messages a day would fall behind) |
+| The bot evaluates messages only in ticket channels, at the moment a ticket is closed | The bot reads message text only from a ticket channel, when it writes the transcript; where it fetches message lists elsewhere (the 90-day deletions among them) it uses only their ids and dates |
 | The bot runs on our own computer in Austria | The container on the owner's own machine; it connects outwards only |
 | Discord Netherlands BV is responsible for people in the European Economic Area; standard contractual clauses and the EU-US Data Privacy Framework | Discord's privacy policy as read on 2026-12-11 (effective 15 December 2026); read it again when Discord changes it |
 
-## State on 11 December 2026 (bot 1.7.0): the section must not go live yet
+## State on 12 December 2026: bot 1.8.0
 
-Two statements of the notice are not true of the bot as it is. The branch with the section waits for both, which bot 1.8.0 is to bring; it stays local until that version runs on the owner's machine:
+Bot 1.8.0 runs on the owner's machine since 12 December 2026, about 13:39 CET (owner). It brought the two things the section waited for:
 
-1. **Tickets.** The bot gives every new ticket channel to the Moderator role as well as to Developer (its `STAFF` roles), and lets a Moderator close tickets. The notice says moderators have no access to tickets.
-2. **90 days for the log and the reports.** Nothing deletes `bot-logs` or `support-inbox`.
+1. **Tickets.** A new ticket channel goes to its creator and to the Developer role, to no other role (`STAFF = ("developer",)`); a Moderator can neither see nor close a ticket.
+2. **90 days for the log and the reports.** The daily deletion in `bot-logs` and `support-inbox`.
 
-To check by hand in Discord before the section goes live (Server Settings, Roles, "View Server As Role", the Moderator role): `support-inbox`, `bot-logs`, `support-transcripts` and the Tickets category are not visible. The bot itself only checks that @everyone cannot see `bot-logs` and `support-transcripts`; it does not check `support-inbox` at all, and it does not check the Moderator role anywhere.
+Every statement of the section was checked against that version's README and code on 12 December 2026; the table above holds the result. The bot posts transcripts, summaries, reports and log lines only while no role but Developer and its own can see the channel it posts to, and skips the post otherwise.
+
+To check by hand in Discord after any change of roles or channels (Server Settings, Roles, "View Server As Role", the Moderator role): `support-inbox`, `bot-logs`, `support-transcripts` and the Tickets category are not visible.
