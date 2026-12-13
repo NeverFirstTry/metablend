@@ -82,6 +82,10 @@ All notable changes to MetaBlend. Format loosely follows
 - MET Norway's terms of service: "Never repeat requests until the time indicated in the Expires response header." and "Use the If-Modified-Since request header to avoid repeatedly downloading the same data." The forecast and the 7-day outlook each asked with a plain request at every rebuild of a place (every 15 minutes, after 2 minutes when a source had failed), while an answer is valid for about half an hour.
 - `lib/met-norway.js` keeps a place's answer until its Expires, asks with If-Modified-Since after it and keeps the answer on a 304, and serves the forecast and the outlook from one request. The answer is kept in the memory of one server instance (60 places), so two instances can still each ask once inside one window; the file says so. No value a visitor sees changes: an answer asked again before its Expires is the same answer. Tests: `lib/met-norway.test.js` (8).
 
+### Added: a failed check of our weather server writes its reason to the log
+- On 12 December `/api/health/meteo` answered 503 for a minute and nothing recorded why: our server had answered in 0.13 s, so it was a state of its data, and the state word stood only in the answers the monitors received.
+- A check that fails now writes the answer it gives to the server log, one line starting `[health meteo]`, once per check (the address asks our server once a minute at most). A check that is fine writes nothing; the line holds nothing about where the server is. Test: `lib/health-meteo.test.js`.
+
 ## 2026-12-11
 
 ### Fixed: the search slide on the iPhone
