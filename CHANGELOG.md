@@ -3,6 +3,25 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
+## 2026-12-11
+
+### Fixed: the search slide on the iPhone
+- **The search slides in on the iPhone too.** On the owner's iPhone the sheet stood almost in place in the first frame after the tap and only the dimming faded; the close ran in about 80 ms. The keyboard that the tap's focus raises holds back the next frames, and the CSS transition, timed from the tap, had nearly ended by the first frame drawn. The slide now runs in script (Web Animations, `slideSheet` in `lib/home-search.js`): the sheet and the dimming wait at their starting place and move from the second frame after the tap, so the whole slide is drawn however late that frame comes; a slide under way turns back from where it stands. Timed like the iOS keyboard: down in 300 ms, up in 220 ms, both on `cubic-bezier(0.32, 0.72, 0, 1)`, the dimming on the same curve. The focus still goes into the field inside the tap. The style sheet keeps only the two resting states. Measured in WebKit at 390 px with the frame after the tap held back 150 ms (a model of the keyboard): before, the first frame that moved was drawn 182 ms into the 220 ms transition, 98 % down; after, 29 ms into the 300 ms slide, and the sheet then passes through 10 positions (WebKit here draws about 30 frames a second); held back 300 ms, the same. The place's name stays at 80 px and the page does not scroll.
+- **With Reduce Motion the cursor goes into the field again.** The rule that cuts all motion gives every property of every element a 0.001 ms transition, `visibility` too, so the sheet's field was still hidden when the tap focused it, and WebKit refused the focus: no cursor, no keyboard (measured on the live site in WebKit). Nothing in the sheet transitions under Reduce Motion now; the sheet comes and goes at once, as before.
+- The form bar above the iOS keyboard (arrows and a tick) stays: hiding it needs `@capacitor/keyboard`, which the app build does not carry (a native change, iOS 1.0 is frozen).
+
+### Update: the search slides in
+- In the app, the place search now slides down from the top of the screen and back up, over the forecast instead of pushing it down. Close it with Cancel, a tap outside it, or Escape.
+
+### Changed: the update above in detail
+- **The search slides in.** Where the search folds away (the app, once you have a place), the magnifier and the place's name opened the search at once above the forecast and pushed the whole page down by about 180 px; closing it pulled the page back up. The search now lies over the page: it slides down in 220 ms and back up in 180 ms, and a dimmed layer under it closes it on a tap; a Cancel button beside the field (all 13 languages, 44 px) and Escape close it too. Nothing behind it moves. The cursor goes into the field with the tap itself, so the keyboard rises while the panel slides (an iPhone raises the keyboard only for a focus made in the tap), and the page does not scroll to it. With "Reduce motion" on it comes and goes at once. With an error or in compare the search stays in the page as before. Website and first start unchanged.
+
+### Update: clearer terms of use and privacy notice
+- The terms of use now say plainly that MetaBlend is a free service that is still being developed, and what applies when it changes or ends.
+- The privacy notice says more exactly what is kept on your device and why, and which services are involved.
+- You will see the terms notice once more, because the terms have changed.
+- In all 13 languages. The German text is the one that applies.
+
 ## 2026-12-10
 
 ### Update: the widgets show the summit window's own weather, and clearer labels

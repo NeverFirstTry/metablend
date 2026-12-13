@@ -33,6 +33,7 @@ function Article({ lang }) {
             {OPERATOR.map(line => <span key={line}>{line}<br /></span>)}
             {c.country}
           </address>
+          {c.ownership && <p className="mt-2">{c.ownership}</p>}
         </Section>
         <Section title={c.contact}>
           {c.email}: <a href={`mailto:${EMAIL}`} className="text-emerald-400 hover:underline">{EMAIL}</a>

@@ -276,11 +276,11 @@ function AttributionList({ lang }) {
 // text itself lives in ./disclaimer.js and is shown first.
 const CONTENT = {
   en: {
-    updated: 'Last updated November 2026',
+    updated: 'Last updated December 2026',
     accept: 'By using the website you accept these Terms of Use. In the app you accept them once, at first start, by selecting “Continue”.',
     t1: 'Terms ', t2: '& Copyright',
     sections: [
-      { title: 'Beta: no warranty', body: <>MetaBlend is provided <strong>“as is”</strong> and is under active development. We make no warranty of availability or fitness for any purpose.</> },
+      { title: 'A free service in development', body: <>MetaBlend is free of charge and under active development. The service combines weather forecasts from various sources. Forecasts can be wrong, and features can change or be unavailable at times. We do not promise a particular accuracy, uninterrupted availability or fitness for a particular purpose. These terms do not exclude the statutory warranty (§ 9 KSchG) or the liability under the section “Disclaimer”.</> },
       { title: 'Not for safety-critical use', body: <>Do not rely on MetaBlend for decisions where weather accuracy matters to safety: aviation, marine, hiking, mountaineering, ski touring, severe weather, medical, or similar. Always consult an official meteorological service. For mountain tours and avalanche danger, always check the official mountain weather forecast and the official avalanche bulletin of the region (avalanche warning service). The Aviation pages (<Link href="/aviation" className="text-emerald-400 hover:underline">/aviation</Link>) are supplementary information only: never use them for flight planning or navigation; always obtain an official preflight briefing.</> },
       { title: 'Acceptable use', body: <>Please don’t abuse the service: no automated scraping, no attempts to overload the APIs, and no submitting deliberately false feedback to skew the accuracy rankings.</> },
       { id: 'copyright', title: 'Copyright', body: <>© 2026 Rene Kostmann. The source code is published on <A href={REPO}>GitHub</A> under the Functional Source License 1.1 with Apache 2.0 as the future license (FSL-1.1-ALv2): it may be used, modified and redistributed for any purpose, except for a commercial offering that competes with MetaBlend. Two years after its release, each version is additionally licensed under the Apache License 2.0. The MetaBlend name and logo are not covered by the license and remain the property of their author.</> },
@@ -289,16 +289,17 @@ const CONTENT = {
         <AttributionList lang="en" />
         <p className="mt-2 text-zinc-400">Weather data remains the property of its respective providers and is used under their licenses.</p>
       </> },
-      { title: 'Changes', body: <>These terms may change as the app develops. The “last updated” date above reflects the current version. Questions? Open an issue on <A href={ISSUES}>GitHub</A>.</> },
+      { title: 'Changes to the service and its discontinuation', body: <>Because MetaBlend is free of charge, there is no entitlement to the service or individual features being offered permanently. We may change, restrict or remove features and data sources and may discontinue the service altogether, for example if a data source ceases to exist or changes its terms, for technical or legal reasons, or if running the service can no longer be managed. Where possible, we announce a planned discontinuation on the website in advance. What is stored on your device stays there; the privacy notice applies to the data stored with us.</> },
+      { title: 'Changes', body: <>These terms may change as the app develops. If they change in substance, the notice about the Terms of Use appears again, and in the app you confirm the new version with “Continue”. The “last updated” date above reflects the current version. Questions? Open an issue on <A href={ISSUES}>GitHub</A>.</> },
     ],
   },
 
   de: {
-    updated: 'Zuletzt aktualisiert November 2026',
+    updated: 'Zuletzt aktualisiert Dezember 2026',
     accept: 'Mit der Nutzung der Website akzeptieren Sie diese Nutzungsbedingungen. In der App akzeptieren Sie sie einmal beim ersten Start mit „Weiter“.',
     t1: 'Nutzung ', t2: '& Urheberrecht',
     sections: [
-      { title: 'Beta: keine Gewährleistung', body: <>MetaBlend wird <strong>„wie besehen“</strong> bereitgestellt und befindet sich in aktiver Entwicklung. Wir übernehmen keine Gewähr für Verfügbarkeit oder Eignung für irgendeinen Zweck.</> },
+      { title: 'Kostenloser Dienst in Entwicklung', body: <>MetaBlend ist kostenlos und befindet sich in aktiver Entwicklung. Der Dienst fasst Wettervorhersagen verschiedener Quellen zusammen. Vorhersagen können falsch sein, und Funktionen können sich ändern oder zeitweise ausfallen. Eine bestimmte Genauigkeit, eine ununterbrochene Verfügbarkeit oder die Eignung für einen bestimmten Zweck sagen wir nicht zu. Die gesetzliche Gewährleistung (§ 9 KSchG) und die Haftung nach dem Abschnitt „Haftungsausschluss“ schließen diese Bedingungen nicht aus.</> },
       { title: 'Nicht für sicherheitskritische Zwecke', body: <>Verlassen Sie sich nicht auf MetaBlend, wenn Wettergenauigkeit sicherheitsrelevant ist: Luftfahrt, Seefahrt, Wandern, Bergsteigen, Skitouren, Unwetter, Medizin oder Ähnliches. Ziehen Sie immer einen offiziellen Wetterdienst zurate. Prüfen Sie für Bergtouren und zur Lawinengefahr immer den offiziellen Bergwetterbericht und den offiziellen Lawinenlagebericht der Region (Lawinenwarndienst). Die Aviation-Seiten (<Link href="/aviation" className="text-emerald-400 hover:underline">/aviation</Link>) sind reine Zusatzinformation: niemals für Flugplanung oder Navigation verwenden; holen Sie immer ein offizielles Preflight-Briefing ein.</> },
       { title: 'Zulässige Nutzung', body: <>Bitte missbrauchen Sie den Dienst nicht: kein automatisiertes Scraping, keine Versuche, die APIs zu überlasten, und kein absichtlich falsches Feedback, um die Genauigkeits-Ranglisten zu verzerren.</> },
       { id: 'copyright', title: 'Urheberrecht', body: <>© 2026 Rene Kostmann. Der Quellcode ist auf <A href={REPO}>GitHub</A> veröffentlicht und steht unter der Functional Source License 1.1 mit Apache 2.0 als späterer Lizenz (FSL-1.1-ALv2): Er darf für jeden Zweck genutzt, verändert und weitergegeben werden, außer für ein kommerzielles Angebot, das mit MetaBlend konkurriert. Zwei Jahre nach ihrer Veröffentlichung steht jede Version zusätzlich unter der Apache-Lizenz 2.0. Name und Logo von MetaBlend sind von der Lizenz nicht erfasst und bleiben Eigentum ihres Urhebers.</> },
@@ -307,16 +308,17 @@ const CONTENT = {
         <AttributionList lang="de" />
         <p className="mt-2 text-zinc-400">Wetterdaten bleiben Eigentum der jeweiligen Anbieter und werden unter deren Lizenzen genutzt.</p>
       </> },
-      { title: 'Änderungen', body: <>Diese Bedingungen können sich mit der Weiterentwicklung der App ändern. Das Datum „zuletzt aktualisiert“ oben zeigt die aktuelle Fassung. Fragen? Öffnen Sie ein Issue auf <A href={ISSUES}>GitHub</A>.</> },
+      { title: 'Änderung und Einstellung des Dienstes', body: <>Weil MetaBlend kostenlos ist, besteht kein Anspruch darauf, dass der Dienst oder einzelne Funktionen auf Dauer angeboten werden. Wir können Funktionen und Datenquellen ändern, einschränken oder entfernen und den Dienst ganz einstellen, zum Beispiel wenn eine Datenquelle wegfällt oder ihre Bedingungen ändert, aus technischen oder rechtlichen Gründen oder wenn der Betrieb nicht mehr zu leisten ist. Eine geplante Einstellung kündigen wir nach Möglichkeit vorab auf der Website an. Was auf Ihrem Gerät gespeichert ist, bleibt dort; für die bei uns gespeicherten Daten gilt die Datenschutzerklärung.</> },
+      { title: 'Änderungen', body: <>Diese Bedingungen können sich mit der Weiterentwicklung der App ändern. Ändern sie sich inhaltlich, erscheint der Hinweis auf die Nutzungsbedingungen erneut, und in der App bestätigen Sie die neue Fassung mit „Weiter“. Das Datum „zuletzt aktualisiert“ oben zeigt die aktuelle Fassung. Fragen? Öffnen Sie ein Issue auf <A href={ISSUES}>GitHub</A>.</> },
     ],
   },
 
   fr: {
-    updated: 'Dernière mise à jour : novembre 2026',
+    updated: 'Dernière mise à jour : décembre 2026',
     accept: 'En utilisant le site web, vous acceptez les présentes conditions d’utilisation. Dans l’application, vous les acceptez une fois, au premier démarrage, en choisissant « Continuer ».',
     t1: 'Conditions ', t2: '& Droits',
     sections: [
-      { title: 'Bêta : aucune garantie', body: <>MetaBlend est fourni <strong>« en l’état »</strong> et est en cours de développement actif. Nous ne garantissons ni la disponibilité, ni l’adéquation à un quelconque usage.</> },
+      { title: 'Un service gratuit en cours de développement', body: <>MetaBlend est gratuit et en cours de développement actif. Le service regroupe des prévisions météorologiques provenant de différentes sources. Les prévisions peuvent être fausses, et des fonctions peuvent changer ou être temporairement indisponibles. Nous ne promettons ni une exactitude déterminée, ni une disponibilité ininterrompue, ni l’adéquation à un usage déterminé. Les présentes conditions n’excluent ni la garantie légale (§ 9 KSchG) ni la responsabilité prévue à la section « Clause de non-responsabilité ».</> },
       { title: 'Pas pour un usage critique pour la sécurité', body: <>Ne vous fiez pas à MetaBlend pour des décisions où la précision météo touche à la sécurité : aviation, navigation, randonnée, alpinisme, ski de randonnée, phénomènes violents, médical ou similaire. Consultez toujours un service météorologique officiel. Pour les courses en montagne et le risque d’avalanche, consultez toujours le bulletin météo de montagne officiel et le bulletin d’avalanche officiel de la région (service de prévision des avalanches). Les pages Aviation (<Link href="/aviation" className="text-emerald-400 hover:underline">/aviation</Link>) ne sont qu’une information complémentaire : ne les utilisez jamais pour la préparation des vols ni la navigation ; obtenez toujours un briefing prévol officiel.</> },
       { title: 'Usage acceptable', body: <>Merci de ne pas abuser du service : pas de scraping automatisé, pas de tentatives de surcharger les API, et pas de signalements délibérément faux pour fausser les classements de précision.</> },
       { id: 'copyright', title: 'Droits d’auteur', body: <>© 2026 Rene Kostmann. Le code source est publié sur <A href={REPO}>GitHub</A> sous la Functional Source License 1.1, avec Apache 2.0 comme licence ultérieure (FSL-1.1-ALv2) : il peut être utilisé, modifié et redistribué à toute fin, sauf pour une offre commerciale concurrente de MetaBlend. Deux ans après sa publication, chaque version est en outre placée sous la licence Apache 2.0. Le nom et le logo de MetaBlend ne sont pas couverts par la licence et restent la propriété de leur auteur.</> },
@@ -325,16 +327,17 @@ const CONTENT = {
         <AttributionList lang="fr" />
         <p className="mt-2 text-zinc-400">Les données météo restent la propriété de leurs fournisseurs respectifs et sont utilisées sous leurs licences.</p>
       </> },
-      { title: 'Modifications', body: <>Ces conditions peuvent évoluer avec l’application. La date de « dernière mise à jour » ci-dessus reflète la version en vigueur. Des questions ? Ouvrez un ticket sur <A href={ISSUES}>GitHub</A>.</> },
+      { title: 'Modification et arrêt du service', body: <>MetaBlend étant gratuit, il n’existe aucun droit à ce que le service ou certaines fonctions soient proposés durablement. Nous pouvons modifier, restreindre ou supprimer des fonctions et des sources de données et arrêter complètement le service, par exemple si une source de données disparaît ou modifie ses conditions, pour des raisons techniques ou juridiques, ou si l’exploitation ne peut plus être assurée. Dans la mesure du possible, nous annonçons à l’avance sur le site web un arrêt prévu. Ce qui est enregistré sur votre appareil y reste ; la déclaration de confidentialité s’applique aux données enregistrées chez nous.</> },
+      { title: 'Modifications', body: <>Ces conditions peuvent évoluer avec l’application. Si elles changent sur le fond, l’avis relatif aux conditions d’utilisation s’affiche de nouveau et, dans l’application, vous confirmez la nouvelle version avec « Continuer ». La date de « dernière mise à jour » ci-dessus reflète la version en vigueur. Des questions ? Ouvrez un ticket sur <A href={ISSUES}>GitHub</A>.</> },
     ],
   },
 
   es: {
-    updated: 'Última actualización: noviembre de 2026',
+    updated: 'Última actualización: diciembre de 2026',
     accept: 'Al usar el sitio web, usted acepta estas condiciones de uso. En la app las acepta una vez, en el primer inicio, al pulsar «Continuar».',
     t1: 'Términos ', t2: '& Derechos',
     sections: [
-      { title: 'Beta: sin garantía', body: <>MetaBlend se ofrece <strong>«tal cual»</strong> y está en desarrollo activo. No garantizamos disponibilidad ni idoneidad para ningún fin.</> },
+      { title: 'Un servicio gratuito en desarrollo', body: <>MetaBlend es gratuito y está en desarrollo activo. El servicio reúne previsiones meteorológicas de diversas fuentes. Las previsiones pueden ser erróneas, y las funciones pueden cambiar o no estar disponibles temporalmente. No prometemos una exactitud determinada, una disponibilidad ininterrumpida ni la idoneidad para un fin determinado. Estas condiciones no excluyen la garantía legal (§ 9 KSchG) ni la responsabilidad conforme a la sección «Exención de responsabilidad».</> },
       { title: 'No apto para usos críticos de seguridad', body: <>No confíe en MetaBlend para decisiones donde la precisión meteorológica afecte a la seguridad: aviación, navegación, senderismo, alpinismo, esquí de travesía, fenómenos severos, medicina o similares. Consulte siempre un servicio meteorológico oficial. Para rutas de montaña y el peligro de aludes, consulte siempre el parte oficial de meteorología de montaña y el boletín oficial de aludes de la región (servicio de predicción de aludes). Las páginas de Aviación (<Link href="/aviation" className="text-emerald-400 hover:underline">/aviation</Link>) son solo información complementaria: no las use nunca para planificación de vuelos ni navegación; obtenga siempre un briefing prevuelo oficial.</> },
       { title: 'Uso aceptable', body: <>Por favor, no abuse del servicio: nada de scraping automatizado, ni intentos de sobrecargar las API, ni feedback deliberadamente falso para distorsionar las clasificaciones de precisión.</> },
       { id: 'copyright', title: 'Derechos de autor', body: <>© 2026 Rene Kostmann. El código fuente está publicado en <A href={REPO}>GitHub</A> bajo la Functional Source License 1.1, con Apache 2.0 como licencia posterior (FSL-1.1-ALv2): puede usarse, modificarse y redistribuirse para cualquier fin, salvo para una oferta comercial que compita con MetaBlend. Dos años después de su publicación, cada versión queda además bajo la Licencia Apache 2.0. El nombre y el logotipo de MetaBlend no están cubiertos por la licencia y siguen siendo propiedad de su autor.</> },
@@ -343,16 +346,17 @@ const CONTENT = {
         <AttributionList lang="es" />
         <p className="mt-2 text-zinc-400">Los datos meteorológicos siguen siendo propiedad de sus respectivos proveedores y se usan bajo sus licencias.</p>
       </> },
-      { title: 'Cambios', body: <>Estos términos pueden cambiar a medida que la app evoluciona. La fecha de «última actualización» de arriba refleja la versión vigente. ¿Preguntas? Abra una incidencia en <A href={ISSUES}>GitHub</A>.</> },
+      { title: 'Modificación y cese del servicio', body: <>Como MetaBlend es gratuito, no existe ningún derecho a que el servicio o determinadas funciones se ofrezcan de forma permanente. Podemos modificar, limitar o eliminar funciones y fuentes de datos y cesar el servicio por completo, por ejemplo si una fuente de datos desaparece o cambia sus condiciones, por motivos técnicos o legales, o si ya no es posible asumir su funcionamiento. En la medida de lo posible, anunciamos con antelación en el sitio web un cese previsto. Lo que está guardado en su dispositivo permanece allí; a los datos guardados por nosotros se les aplica la política de privacidad.</> },
+      { title: 'Cambios', body: <>Estos términos pueden cambiar a medida que la app evoluciona. Si cambian en cuanto al fondo, el aviso sobre las condiciones de uso aparece de nuevo y, en la app, usted confirma la nueva versión con «Continuar». La fecha de «última actualización» de arriba refleja la versión vigente. ¿Preguntas? Abra una incidencia en <A href={ISSUES}>GitHub</A>.</> },
     ],
   },
 
   it: {
-    updated: 'Ultimo aggiornamento: novembre 2026',
+    updated: 'Ultimo aggiornamento: dicembre 2026',
     accept: 'Usando il sito web, Lei accetta i presenti termini di utilizzo. Nell’app li accetta una volta, al primo avvio, scegliendo «Continua».',
     t1: 'Termini ', t2: '& Copyright',
     sections: [
-      { title: 'Beta: nessuna garanzia', body: <>MetaBlend è fornito <strong>«così com’è»</strong> ed è in sviluppo attivo. Non garantiamo disponibilità o idoneità ad alcuno scopo.</> },
+      { title: 'Un servizio gratuito in sviluppo', body: <>MetaBlend è gratuito ed è in sviluppo attivo. Il servizio riunisce previsioni meteorologiche provenienti da diverse fonti. Le previsioni possono essere errate, e le funzioni possono cambiare o non essere temporaneamente disponibili. Non promettiamo una determinata esattezza, una disponibilità ininterrotta né l’idoneità a uno scopo determinato. Le presenti condizioni non escludono la garanzia legale (§ 9 KSchG) né la responsabilità prevista nella sezione «Esclusione di responsabilità».</> },
       { title: 'Non per usi critici per la sicurezza', body: <>Non si affidi a MetaBlend per decisioni in cui la precisione meteo riguarda la sicurezza: aviazione, navigazione, escursionismo, alpinismo, scialpinismo, eventi severi, ambito medico o simili. Consulti sempre un servizio meteorologico ufficiale. Per le gite in montagna e il pericolo di valanghe, consulti sempre il bollettino meteo di montagna ufficiale e il bollettino valanghe ufficiale della regione (servizio valanghe). Le pagine Aviation (<Link href="/aviation" className="text-emerald-400 hover:underline">/aviation</Link>) sono solo informazioni supplementari: non le usi mai per la pianificazione dei voli né per la navigazione; ottenga sempre un briefing pre-volo ufficiale.</> },
       { title: 'Uso accettabile', body: <>La preghiamo di non abusare del servizio: niente scraping automatizzato, niente tentativi di sovraccaricare le API e niente feedback deliberatamente falso per alterare le classifiche di precisione.</> },
       { id: 'copyright', title: 'Copyright', body: <>© 2026 Rene Kostmann. Il codice sorgente è pubblicato su <A href={REPO}>GitHub</A> con la Functional Source License 1.1 e Apache 2.0 come licenza successiva (FSL-1.1-ALv2): può essere usato, modificato e ridistribuito per qualsiasi scopo, tranne che per un’offerta commerciale in concorrenza con MetaBlend. Due anni dopo la sua pubblicazione, ogni versione è inoltre soggetta alla licenza Apache 2.0. Il nome e il logo di MetaBlend non sono coperti dalla licenza e restano proprietà del loro autore.</> },
@@ -361,16 +365,17 @@ const CONTENT = {
         <AttributionList lang="it" />
         <p className="mt-2 text-zinc-400">I dati meteo restano di proprietà dei rispettivi fornitori e sono usati secondo le loro licenze.</p>
       </> },
-      { title: 'Modifiche', body: <>Questi termini possono cambiare con l’evolversi dell’app. La data di «ultimo aggiornamento» in alto riflette la versione corrente. Domande? Apra una issue su <A href={ISSUES}>GitHub</A>.</> },
+      { title: 'Modifica e cessazione del servizio', body: <>Poiché MetaBlend è gratuito, non sussiste alcun diritto a che il servizio o singole funzioni siano offerti in modo permanente. Possiamo modificare, limitare o rimuovere funzioni e fonti di dati e cessare del tutto il servizio, ad esempio se una fonte di dati viene meno o modifica le proprie condizioni, per motivi tecnici o legali, oppure se la gestione non è più sostenibile. Per quanto possibile, annunciamo in anticipo sul sito web una cessazione programmata. Ciò che è salvato sul suo dispositivo vi rimane; ai dati salvati presso di noi si applica l’informativa sulla privacy.</> },
+      { title: 'Modifiche', body: <>Questi termini possono cambiare con l’evolversi dell’app. Se cambiano nella sostanza, l’avviso sulle condizioni d’uso compare di nuovo e, nell’app, Lei conferma la nuova versione con «Continua». La data di «ultimo aggiornamento» in alto riflette la versione corrente. Domande? Apra una issue su <A href={ISSUES}>GitHub</A>.</> },
     ],
   },
 
   nl: {
-    updated: 'Laatst bijgewerkt november 2026',
+    updated: 'Laatst bijgewerkt december 2026',
     accept: 'Door de website te gebruiken accepteert u deze gebruiksvoorwaarden. In de app accepteert u ze één keer, bij de eerste start, met “Verder”.',
     t1: 'Voorwaarden ', t2: '& Auteursrecht',
     sections: [
-      { title: 'Beta: geen garantie', body: <>MetaBlend wordt <strong>„zoals het is”</strong> aangeboden en is in actieve ontwikkeling. Wij geven geen garantie voor beschikbaarheid of geschiktheid voor enig doel.</> },
+      { title: 'Een gratis dienst in ontwikkeling', body: <>MetaBlend is gratis en is in actieve ontwikkeling. De dienst voegt weersverwachtingen uit verschillende bronnen samen. Verwachtingen kunnen onjuist zijn, en functies kunnen veranderen of tijdelijk uitvallen. Een bepaalde nauwkeurigheid, een ononderbroken beschikbaarheid of de geschiktheid voor een bepaald doel zeggen wij niet toe. Deze voorwaarden sluiten de wettelijke garantie (§ 9 KSchG) en de aansprakelijkheid volgens het onderdeel „Disclaimer” niet uit.</> },
       { title: 'Niet voor veiligheidskritisch gebruik', body: <>Vertrouw niet op MetaBlend voor beslissingen waarbij de nauwkeurigheid van het weer van belang is voor de veiligheid: luchtvaart, scheepvaart, wandelen, bergbeklimmen, toerskiën, zwaar weer, medisch of vergelijkbaar. Raadpleeg altijd een officiële meteorologische dienst. Raadpleeg voor bergtochten en lawinegevaar altijd het officiële bergweerbericht en het officiële lawinebericht van de regio (lawinewaarschuwingsdienst). De Aviation-pagina’s (<Link href="/aviation" className="text-emerald-400 hover:underline">/aviation</Link>) zijn uitsluitend aanvullende informatie: gebruik ze nooit voor vluchtplanning of navigatie; vraag altijd een officiële preflight-briefing aan.</> },
       { title: 'Aanvaardbaar gebruik', body: <>Misbruik de dienst alstublieft niet: geen geautomatiseerd scrapen, geen pogingen om de API’s te overbelasten en geen opzettelijk onjuiste feedback om de nauwkeurigheidsranglijsten te beïnvloeden.</> },
       { id: 'copyright', title: 'Auteursrecht', body: <>© 2026 Rene Kostmann. De broncode is op <A href={REPO}>GitHub</A> gepubliceerd onder de Functional Source License 1.1 met Apache 2.0 als latere licentie (FSL-1.1-ALv2): de code mag voor elk doel worden gebruikt, gewijzigd en verspreid, behalve voor een commercieel aanbod dat met MetaBlend concurreert. Twee jaar na publicatie valt elke versie daarnaast onder de Apache-licentie 2.0. De naam en het logo van MetaBlend vallen niet onder de licentie en blijven eigendom van hun auteur.</> },
@@ -379,16 +384,17 @@ const CONTENT = {
         <AttributionList lang="nl" />
         <p className="mt-2 text-zinc-400">Weergegevens blijven eigendom van de respectieve aanbieders en worden onder hun licenties gebruikt.</p>
       </> },
-      { title: 'Wijzigingen', body: <>Deze voorwaarden kunnen veranderen naarmate de app zich ontwikkelt. De datum „laatst bijgewerkt” hierboven geeft de huidige versie weer. Vragen? Open een issue op <A href={ISSUES}>GitHub</A>.</> },
+      { title: 'Wijziging en beëindiging van de dienst', body: <>Omdat MetaBlend gratis is, bestaat er geen aanspraak op dat de dienst of afzonderlijke functies blijvend worden aangeboden. Wij kunnen functies en gegevensbronnen wijzigen, beperken of verwijderen en de dienst geheel beëindigen, bijvoorbeeld wanneer een gegevensbron wegvalt of haar voorwaarden wijzigt, om technische of juridische redenen of wanneer de exploitatie niet meer op te brengen is. Een geplande beëindiging kondigen wij zo mogelijk vooraf op de website aan. Wat op uw apparaat is opgeslagen, blijft daar; voor de bij ons opgeslagen gegevens geldt de privacyverklaring.</> },
+      { title: 'Wijzigingen', body: <>Deze voorwaarden kunnen veranderen naarmate de app zich ontwikkelt. Als ze inhoudelijk veranderen, verschijnt de melding over de gebruiksvoorwaarden opnieuw, en in de app bevestigt u de nieuwe versie met „Verder”. De datum „laatst bijgewerkt” hierboven geeft de huidige versie weer. Vragen? Open een issue op <A href={ISSUES}>GitHub</A>.</> },
     ],
   },
 
   pl: {
-    updated: 'Ostatnia aktualizacja: listopad 2026',
+    updated: 'Ostatnia aktualizacja: grudzień 2026',
     accept: 'Korzystając ze strony internetowej, akceptują Państwo niniejsze warunki korzystania. W aplikacji akceptują je Państwo raz, przy pierwszym uruchomieniu, wybierając „Dalej”.',
     t1: 'Warunki ', t2: '& Prawa autorskie',
     sections: [
-      { title: 'Beta: brak gwarancji', body: <>MetaBlend jest udostępniany <strong>„w stanie, w jakim jest”</strong> i jest w aktywnym rozwoju. Nie gwarantujemy dostępności ani przydatności do jakiegokolwiek celu.</> },
+      { title: 'Bezpłatna usługa w fazie rozwoju', body: <>MetaBlend jest bezpłatny i jest w aktywnym rozwoju. Usługa zestawia prognozy pogody z różnych źródeł. Prognozy mogą być błędne, a funkcje mogą się zmieniać lub być czasowo niedostępne. Nie przyrzekamy określonej dokładności, nieprzerwanej dostępności ani przydatności do określonego celu. Niniejsze warunki nie wyłączają ustawowej rękojmi (§ 9 KSchG) ani odpowiedzialności określonej w części „Wyłączenie odpowiedzialności”.</> },
       { title: 'Nie do zastosowań krytycznych dla bezpieczeństwa', body: <>Nie należy polegać na MetaBlend przy decyzjach, w których dokładność pogody ma znaczenie dla bezpieczeństwa: lotnictwo, żegluga, wędrówki, wspinaczka górska, skitouring, groźne zjawiska, medycyna lub podobne. Należy zawsze korzystać z oficjalnej służby meteorologicznej. Przed wyjściem w góry i w sprawie zagrożenia lawinowego należy zawsze sprawdzić oficjalną prognozę pogody dla gór oraz oficjalny komunikat lawinowy dla danego regionu (służba lawinowa). Strony Aviation (<Link href="/aviation" className="text-emerald-400 hover:underline">/aviation</Link>) to wyłącznie informacje uzupełniające: nigdy nie należy ich używać do planowania lotów ani nawigacji; należy zawsze uzyskać oficjalny briefing przedlotowy.</> },
       { title: 'Dopuszczalne użycie', body: <>Prosimy nie nadużywać usługi: żadnego automatycznego scrapingu, prób przeciążania API ani celowo fałszywych zgłoszeń zniekształcających rankingi dokładności.</> },
       { id: 'copyright', title: 'Prawa autorskie', body: <>© 2026 Rene Kostmann. Kod źródłowy jest opublikowany na <A href={REPO}>GitHub</A> na licencji Functional Source License 1.1 z Apache 2.0 jako licencją późniejszą (FSL-1.1-ALv2): wolno go używać, zmieniać i rozpowszechniać w dowolnym celu, z wyjątkiem oferty komercyjnej konkurującej z MetaBlend. Dwa lata po publikacji każda wersja jest dodatkowo objęta licencją Apache 2.0. Nazwa i logo MetaBlend nie są objęte licencją i pozostają własnością ich autora.</> },
@@ -397,16 +403,17 @@ const CONTENT = {
         <AttributionList lang="pl" />
         <p className="mt-2 text-zinc-400">Dane pogodowe pozostają własnością ich dostawców i są używane na podstawie ich licencji.</p>
       </> },
-      { title: 'Zmiany', body: <>Te warunki mogą się zmieniać wraz z rozwojem aplikacji. Data „ostatniej aktualizacji” powyżej wskazuje aktualną wersję. Pytania? Prosimy zgłosić sprawę na <A href={ISSUES}>GitHub</A>.</> },
+      { title: 'Zmiana i zakończenie usługi', body: <>Ponieważ MetaBlend jest bezpłatny, nie przysługuje roszczenie o to, by usługa lub poszczególne funkcje były oferowane trwale. Możemy zmieniać, ograniczać lub usuwać funkcje i źródła danych oraz całkowicie zakończyć usługę, na przykład gdy źródło danych przestaje istnieć lub zmienia swoje warunki, z przyczyn technicznych lub prawnych albo gdy prowadzenie usługi nie jest już możliwe do udźwignięcia. Planowane zakończenie zapowiadamy w miarę możliwości z wyprzedzeniem na stronie internetowej. To, co jest zapisane na Państwa urządzeniu, pozostaje tam; do danych zapisanych u nas stosuje się politykę prywatności.</> },
+      { title: 'Zmiany', body: <>Te warunki mogą się zmieniać wraz z rozwojem aplikacji. Jeżeli zmienią się co do treści, informacja o warunkach korzystania pojawi się ponownie, a w aplikacji potwierdzają Państwo nową wersję przyciskiem „Dalej”. Data „ostatniej aktualizacji” powyżej wskazuje aktualną wersję. Pytania? Prosimy zgłosić sprawę na <A href={ISSUES}>GitHub</A>.</> },
     ],
   },
 
   cs: {
-    updated: 'Naposledy aktualizováno v listopadu 2026',
+    updated: 'Naposledy aktualizováno v prosinci 2026',
     accept: 'Používáním webu přijímáte tyto podmínky používání. V aplikaci je přijímáte jednou, při prvním spuštění, volbou „Pokračovat“.',
     t1: 'Podmínky ', t2: '& Autorská práva',
     sections: [
-      { title: 'Beta: bez záruky', body: <>MetaBlend je poskytován <strong>„tak, jak je“</strong> a je v aktivním vývoji. Neposkytujeme záruku dostupnosti ani vhodnosti pro jakýkoli účel.</> },
+      { title: 'Bezplatná služba ve vývoji', body: <>MetaBlend je bezplatný a je v aktivním vývoji. Služba shrnuje předpovědi počasí z různých zdrojů. Předpovědi mohou být chybné a funkce se mohou měnit nebo dočasně vypadnout. Neslibujeme určitou přesnost, nepřetržitou dostupnost ani vhodnost pro určitý účel. Tyto podmínky nevylučují zákonnou odpovědnost za vady (§ 9 KSchG) ani odpovědnost podle oddílu „Vyloučení odpovědnosti“.</> },
       { title: 'Ne pro bezpečnostně kritické použití', body: <>Nespoléhejte na MetaBlend při rozhodnutích, kde přesnost počasí ovlivňuje bezpečnost: letectví, námořní doprava, turistika, horolezectví, skialpinismus, nebezpečné jevy, zdravotnictví a podobně. Vždy se obraťte na oficiální meteorologickou službu. Pro horské túry a lavinové nebezpečí si vždy ověřte oficiální horskou předpověď počasí a oficiální lavinovou zprávu pro daný region (lavinová služba). Stránky Aviation (<Link href="/aviation" className="text-emerald-400 hover:underline">/aviation</Link>) jsou pouze doplňkové informace: nikdy je nepoužívejte k plánování letů ani navigaci; vždy si opatřete oficiální předletový briefing.</> },
       { title: 'Přijatelné použití', body: <>Prosíme, nezneužívejte službu: žádný automatický scraping, žádné pokusy o přetížení API a žádná záměrně nepravdivá hlášení zkreslující žebříčky přesnosti.</> },
       { id: 'copyright', title: 'Autorská práva', body: <>© 2026 Rene Kostmann. Zdrojový kód je na <A href={REPO}>GitHub</A> zveřejněn pod licencí Functional Source License 1.1 s Apache 2.0 jako pozdější licencí (FSL-1.1-ALv2): smí se používat, upravovat a šířit k jakémukoli účelu, s výjimkou komerční nabídky, která konkuruje MetaBlend. Dva roky po zveřejnění se na každou verzi navíc vztahuje licence Apache 2.0. Název a logo MetaBlend nejsou licencí pokryty a zůstávají majetkem jejich autora.</> },
@@ -415,16 +422,17 @@ const CONTENT = {
         <AttributionList lang="cs" />
         <p className="mt-2 text-zinc-400">Data o počasí zůstávají majetkem příslušných poskytovatelů a používají se podle jejich licencí.</p>
       </> },
-      { title: 'Změny', body: <>Tyto podmínky se mohou s vývojem aplikace měnit. Datum „naposledy aktualizováno“ výše odpovídá aktuální verzi. Dotazy? Otevřete issue na <A href={ISSUES}>GitHub</A>.</> },
+      { title: 'Změna a ukončení služby', body: <>Protože je MetaBlend bezplatný, nevzniká nárok na to, aby služba nebo jednotlivé funkce byly nabízeny trvale. Funkce a zdroje dat můžeme měnit, omezovat nebo odstraňovat a službu můžeme zcela ukončit, například když zdroj dat zanikne nebo změní své podmínky, z technických nebo právních důvodů nebo když provoz již nelze zvládnout. Plánované ukončení podle možností předem oznámíme na webu. Co je uloženo ve vašem zařízení, tam zůstává; pro data uložená u nás platí zásady ochrany osobních údajů.</> },
+      { title: 'Změny', body: <>Tyto podmínky se mohou s vývojem aplikace měnit. Změní-li se obsahově, upozornění na podmínky užívání se zobrazí znovu a v aplikaci novou verzi potvrdíte tlačítkem „Pokračovat“. Datum „naposledy aktualizováno“ výše odpovídá aktuální verzi. Dotazy? Otevřete issue na <A href={ISSUES}>GitHub</A>.</> },
     ],
   },
 
   sl: {
-    updated: 'Zadnja posodobitev: november 2026',
+    updated: 'Zadnja posodobitev: december 2026',
     accept: 'Z uporabo spletnega mesta sprejemate te pogoje uporabe. V aplikaciji jih sprejmete enkrat, ob prvem zagonu, z izbiro »Naprej«.',
     t1: 'Pogoji ', t2: '& Avtorske pravice',
     sections: [
-      { title: 'Beta: brez jamstva', body: <>MetaBlend je na voljo <strong>»tak, kot je«</strong> in je v aktivnem razvoju. Ne jamčimo za razpoložljivost ali primernost za kakršen koli namen.</> },
+      { title: 'Brezplačna storitev v razvoju', body: <>MetaBlend je brezplačen in je v aktivnem razvoju. Storitev združuje vremenske napovedi iz različnih virov. Napovedi so lahko napačne, funkcije pa se lahko spremenijo ali začasno izpadejo. Ne obljubljamo določene natančnosti, neprekinjene razpoložljivosti ali primernosti za določen namen. Ti pogoji ne izključujejo zakonskega jamstva za napake (§ 9 KSchG) niti odgovornosti po razdelku »Izključitev odgovornosti«.</> },
       { title: 'Ni za varnostno kritično uporabo', body: <>Ne zanašajte se na MetaBlend pri odločitvah, pri katerih je natančnost vremena pomembna za varnost: letalstvo, plovba, pohodništvo, alpinizem, turno smučanje, nevarni pojavi, medicina ali podobno. Vedno se posvetujte z uradno meteorološko službo. Za gorske ture in nevarnost plazov vedno preverite uradno gorsko vremensko napoved in uradni lavinski bilten za regijo (služba za opozarjanje pred plazovi). Strani Aviation (<Link href="/aviation" className="text-emerald-400 hover:underline">/aviation</Link>) so le dopolnilne informacije: nikoli jih ne uporabljajte za načrtovanje letov ali navigacijo; vedno pridobite uradni predpoletni brifing.</> },
       { title: 'Sprejemljiva uporaba', body: <>Prosimo, ne zlorabljajte storitve: brez samodejnega zajemanja podatkov, brez poskusov preobremenitve API-jev in brez namerno lažnih odzivov, ki bi popačili lestvice natančnosti.</> },
       { id: 'copyright', title: 'Avtorske pravice', body: <>© 2026 Rene Kostmann. Izvorna koda je na <A href={REPO}>GitHub</A> objavljena pod licenco Functional Source License 1.1 z Apache 2.0 kot poznejšo licenco (FSL-1.1-ALv2): dovoljeno jo je uporabljati, spreminjati in razširjati za kateri koli namen, razen za komercialno ponudbo, ki konkurira MetaBlendu. Dve leti po objavi za vsako različico dodatno velja licenca Apache 2.0. Ime in logotip MetaBlenda nista zajeta v licenci in ostajata last njunega avtorja.</> },
@@ -433,16 +441,17 @@ const CONTENT = {
         <AttributionList lang="sl" />
         <p className="mt-2 text-zinc-400">Vremenski podatki ostajajo last njihovih ponudnikov in se uporabljajo pod njihovimi licencami.</p>
       </> },
-      { title: 'Spremembe', body: <>Ti pogoji se lahko spremenijo z razvojem aplikacije. Datum »zadnja posodobitev« zgoraj ustreza trenutni različici. Vprašanja? Odprite zadevo na <A href={ISSUES}>GitHub</A>.</> },
+      { title: 'Sprememba in prenehanje storitve', body: <>Ker je MetaBlend brezplačen, ni pravice do tega, da bi bila storitev ali posamezne funkcije na voljo trajno. Funkcije in vire podatkov lahko spremenimo, omejimo ali odstranimo ter storitev v celoti ukinemo, na primer če vir podatkov preneha obstajati ali spremeni svoje pogoje, iz tehničnih ali pravnih razlogov ali če delovanja ni več mogoče zagotavljati. Načrtovano ukinitev po možnosti vnaprej napovemo na spletnem mestu. Kar je shranjeno na vaši napravi, ostane tam; za podatke, shranjene pri nas, velja izjava o varstvu podatkov.</> },
+      { title: 'Spremembe', body: <>Ti pogoji se lahko spremenijo z razvojem aplikacije. Če se vsebinsko spremenijo, se obvestilo o pogojih uporabe prikaže znova, v aplikaciji pa novo različico potrdite z gumbom »Naprej«. Datum »zadnja posodobitev« zgoraj ustreza trenutni različici. Vprašanja? Odprite zadevo na <A href={ISSUES}>GitHub</A>.</> },
     ],
   },
 
   pt: {
-    updated: 'Última atualização: novembro de 2026',
+    updated: 'Última atualização: dezembro de 2026',
     accept: 'Ao usar o site, você aceita estes termos de uso. No app, você os aceita uma vez, na primeira abertura, ao escolher “Continuar”.',
     t1: 'Termos ', t2: '& Direitos autorais',
     sections: [
-      { title: 'Beta: sem garantia', body: <>O MetaBlend é fornecido <strong>“no estado em que se encontra”</strong> e está em desenvolvimento ativo. Não garantimos disponibilidade nem adequação a qualquer finalidade.</> },
+      { title: 'Um serviço gratuito em desenvolvimento', body: <>O MetaBlend é gratuito e está em desenvolvimento ativo. O serviço reúne previsões do tempo de diversas fontes. As previsões podem estar erradas, e funções podem mudar ou ficar temporariamente indisponíveis. Não prometemos uma exatidão determinada, uma disponibilidade ininterrupta nem a adequação a uma finalidade determinada. Estes termos não excluem a garantia legal (§ 9 KSchG) nem a responsabilidade prevista na seção “Isenção de responsabilidade”.</> },
       { title: 'Não use para fins críticos de segurança', body: <>Não confie no MetaBlend para decisões em que a precisão do tempo afete a segurança: aviação, navegação marítima, trilhas, montanhismo, esqui de travessia, fenômenos severos, medicina ou semelhantes. Consulte sempre um serviço meteorológico oficial. Para passeios na montanha e o risco de avalanche, consulte sempre a previsão oficial do tempo de montanha e o boletim oficial de avalanches da região (serviço de alerta de avalanches). As páginas de Aviação (<Link href="/aviation" className="text-emerald-400 hover:underline">/aviation</Link>) são apenas informação complementar: nunca as use para planejamento de voo ou navegação; obtenha sempre um briefing pré-voo oficial.</> },
       { title: 'Uso aceitável', body: <>Por favor, não abuse do serviço: nada de scraping automatizado, tentativas de sobrecarregar as APIs ou retornos deliberadamente falsos para distorcer os rankings de precisão.</> },
       { id: 'copyright', title: 'Direitos autorais', body: <>© 2026 Rene Kostmann. O código-fonte está publicado no <A href={REPO}>GitHub</A> sob a Functional Source License 1.1, com Apache 2.0 como licença posterior (FSL-1.1-ALv2): pode ser usado, modificado e redistribuído para qualquer finalidade, exceto para uma oferta comercial que concorra com o MetaBlend. Dois anos após a sua publicação, cada versão fica também sob a Licença Apache 2.0. O nome e o logotipo do MetaBlend não são cobertos pela licença e continuam sendo propriedade de seu autor.</> },
@@ -451,16 +460,17 @@ const CONTENT = {
         <AttributionList lang="pt" />
         <p className="mt-2 text-zinc-400">Os dados meteorológicos continuam sendo propriedade de seus respectivos fornecedores e são usados sob suas licenças.</p>
       </> },
-      { title: 'Alterações', body: <>Estes termos podem mudar à medida que o app evolui. A data de “última atualização” acima indica a versão atual. Dúvidas? Abra uma issue no <A href={ISSUES}>GitHub</A>.</> },
+      { title: 'Alteração e encerramento do serviço', body: <>Como o MetaBlend é gratuito, não existe direito a que o serviço ou funções específicas sejam oferecidos de forma permanente. Podemos alterar, restringir ou remover funções e fontes de dados e encerrar o serviço por completo, por exemplo se uma fonte de dados deixar de existir ou alterar as suas condições, por motivos técnicos ou jurídicos, ou se a operação já não puder ser mantida. Sempre que possível, anunciamos com antecedência no site um encerramento planejado. O que está salvo no seu dispositivo permanece lá; aos dados salvos conosco aplica-se a política de privacidade.</> },
+      { title: 'Alterações', body: <>Estes termos podem mudar à medida que o app evolui. Se mudarem quanto ao conteúdo, o aviso sobre os termos de uso aparece de novo e, no app, você confirma a nova versão com “Continuar”. A data de “última atualização” acima indica a versão atual. Dúvidas? Abra uma issue no <A href={ISSUES}>GitHub</A>.</> },
     ],
   },
 
   ja: {
-    updated: '最終更新：2026年11月',
+    updated: '最終更新：2026年12月',
     accept: 'ウェブサイトを利用すると、本利用規約に同意したことになります。アプリでは、初回起動時に一度、「続ける」を選ぶことで同意します。',
     t1: '利用規約 ', t2: '& 著作権',
     sections: [
-      { title: 'ベータ版：保証なし', body: <>MetaBlendは<strong>「現状のまま」</strong>提供され、現在も開発中です。可用性や特定目的への適合性については保証しません。</> },
+      { title: '開発中の無料サービス', body: <>MetaBlendは無料で、現在も開発中です。本サービスは、さまざまな情報源の天気予報をまとめています。予報は誤ることがあり、機能は変更されたり一時的に使えなくなったりすることがあります。特定の精度、中断のない可用性、または特定の目的への適合性はお約束しません。本規約は、法律上の契約不適合責任（§ 9 KSchG）および「免責事項」の項に定める責任を排除するものではありません。</> },
       { title: '安全に関わる用途には使用不可', body: <>航空、海事、ハイキング、登山、スキーツアー、荒天、医療など、気象の正確さが安全に関わる判断にMetaBlendを頼らないでください。必ず公式の気象機関を確認してください。山行や雪崩の危険については、必ず公式の山岳気象予報と、その地域の公式の雪崩情報（雪崩警報機関）を確認してください。航空ページ（<Link href="/aviation" className="text-emerald-400 hover:underline">/aviation</Link>）は補足情報にすぎません。飛行計画やナビゲーションには絶対に使用せず、必ず公式の飛行前ブリーフィングを受けてください。</> },
       { title: '利用上のルール', body: <>サービスを悪用しないでください。自動スクレイピング、APIに過負荷をかける行為、精度ランキングを歪めるための故意に虚偽のフィードバックは禁止です。</> },
       { id: 'copyright', title: '著作権', body: <>© 2026 Rene Kostmann. ソースコードは<A href={REPO}>GitHub</A>で公開されており、Functional Source License 1.1（将来のライセンスはApache 2.0、FSL-1.1-ALv2）が適用されます。MetaBlendと競合する商用の製品またはサービスに用いる場合を除き、あらゆる目的で使用、改変、再配布できます。各バージョンには、公開から2年後にApache License 2.0も併せて適用されます。MetaBlendの名称とロゴはこのライセンスの対象ではなく、引き続き作者の所有物です。</> },
@@ -469,16 +479,17 @@ const CONTENT = {
         <AttributionList lang="ja" />
         <p className="mt-2 text-zinc-400">気象データは各提供者の所有物であり、各ライセンスに基づいて使用しています。</p>
       </> },
-      { title: '変更', body: <>本規約はアプリの開発に伴い変更されることがあります。上記の「最終更新」日が現行版を示します。ご質問は<A href={ISSUES}>GitHub</A>のissueでどうぞ。</> },
+      { title: 'サービスの変更と終了', body: <>MetaBlendは無料であるため、本サービスまたは個々の機能が継続して提供されることを求める権利はありません。当方は、機能およびデータソースを変更、制限または削除し、本サービスを完全に終了することがあります。たとえば、データソースがなくなった場合やその条件が変更された場合、技術的または法的な理由がある場合、運営を続けられなくなった場合です。終了を予定している場合は、可能なかぎり事前にウェブサイトでお知らせします。端末に保存されているものは端末に残ります。当方に保存されているデータにはプライバシーポリシーが適用されます。</> },
+      { title: '変更', body: <>本規約はアプリの開発に伴い変更されることがあります。内容が実質的に変更された場合は、利用規約に関する通知が再び表示され、アプリでは「続ける」で新しい版を確認していただきます。上記の「最終更新」日が現行版を示します。ご質問は<A href={ISSUES}>GitHub</A>のissueでどうぞ。</> },
     ],
   },
 
   zh: {
-    updated: '最后更新：2026 年 11 月',
+    updated: '最后更新：2026 年 12 月',
     accept: '使用本网站即表示您接受本使用条款。在应用中，您在首次启动时选择“继续”，接受一次。',
     t1: '条款 ', t2: '& 版权',
     sections: [
-      { title: '测试版：不作保证', body: <>MetaBlend 按<strong>“现状”</strong>提供，仍在积极开发中。我们不保证可用性或对任何用途的适用性。</> },
+      { title: '开发中的免费服务', body: <>MetaBlend 免费提供，仍在积极开发中。本服务汇总来自多个来源的天气预报。预报可能有误，功能也可能变更或暂时无法使用。我们不承诺特定的准确度、不间断的可用性或对特定用途的适用性。本条款不排除法定瑕疵担保责任（§ 9 KSchG），也不排除“免责声明”一节规定的责任。</> },
       { title: '不适用于安全攸关的用途', body: <>请勿在天气准确性关系到安全的决策中依赖 MetaBlend，例如航空、航海、徒步、登山、滑雪登山、恶劣天气、医疗或类似情况。请始终查询官方气象服务。进行山地行程以及涉及雪崩危险时，请始终查看官方山地天气预报和所在地区的官方雪崩公报（雪崩预警机构）。航空页面（<Link href="/aviation" className="text-emerald-400 hover:underline">/aviation</Link>）仅为补充信息，切勿用于飞行计划或导航；请始终获取官方飞行前简报。</> },
       { title: '可接受的使用', body: <>请勿滥用本服务：禁止自动抓取、禁止尝试使 API 过载，也禁止故意提交虚假反馈以扭曲准确度排名。</> },
       { id: 'copyright', title: '版权', body: <>© 2026 Rene Kostmann。源代码在 <A href={REPO}>GitHub</A> 上公开，采用 Functional Source License 1.1，并以 Apache 2.0 作为后续许可（FSL-1.1-ALv2）：可出于任何目的使用、修改和再分发，但不得用于与 MetaBlend 竞争的商业产品或服务。每个版本在发布两年后同时适用 Apache License 2.0。MetaBlend 的名称和标志不在该许可范围内，仍归其作者所有。</> },
@@ -487,16 +498,17 @@ const CONTENT = {
         <AttributionList lang="zh" />
         <p className="mt-2 text-zinc-400">天气数据仍归各提供方所有，并依其许可使用。</p>
       </> },
-      { title: '变更', body: <>这些条款可能随应用的发展而变更。上方的“最后更新”日期表示当前版本。有问题？请在 <A href={ISSUES}>GitHub</A> 上提交 issue。</> },
+      { title: '服务的变更与终止', body: <>由于 MetaBlend 是免费的，您无权要求本服务或个别功能长期提供。我们可以变更、限制或移除功能和数据来源，也可以完全终止本服务，例如当某个数据来源不复存在或更改其条件时、出于技术或法律原因时，或运营已无法维持时。对于计划中的终止，我们会尽可能提前在网站上公告。保存在您设备上的内容会保留在设备上；保存在我们这里的数据适用隐私政策。</> },
+      { title: '变更', body: <>这些条款可能随应用的发展而变更。如果条款在实质内容上发生变更，有关使用条款的提示会再次出现，在应用中您需通过“继续”确认新版本。上方的“最后更新”日期表示当前版本。有问题？请在 <A href={ISSUES}>GitHub</A> 上提交 issue。</> },
     ],
   },
 
   ko: {
-    updated: '최종 업데이트: 2026년 11월',
+    updated: '최종 업데이트: 2026년 12월',
     accept: '웹사이트를 이용하면 본 이용약관에 동의하는 것으로 봅니다. 앱에서는 처음 실행할 때 한 번, “계속”을 눌러 동의합니다.',
     t1: '이용약관 ', t2: '& 저작권',
     sections: [
-      { title: '베타: 보증 없음', body: <>MetaBlend는 <strong>“있는 그대로”</strong> 제공되며 활발히 개발 중입니다. 가용성이나 특정 목적에 대한 적합성을 보증하지 않습니다.</> },
+      { title: '개발 중인 무료 서비스', body: <>MetaBlend는 무료이며 활발히 개발 중입니다. 이 서비스는 여러 출처의 일기예보를 종합합니다. 예보는 틀릴 수 있으며, 기능은 변경되거나 일시적으로 이용하지 못할 수 있습니다. 특정한 정확도, 중단 없는 이용 가능성 또는 특정 목적에 대한 적합성은 약속하지 않습니다. 이 약관은 법정 하자담보책임(§ 9 KSchG)과 “면책 조항” 항목에 따른 책임을 배제하지 않습니다.</> },
       { title: '안전이 중요한 용도에는 사용 불가', body: <>항공, 해상, 하이킹, 등산, 스키 투어링, 악천후, 의료 등 날씨의 정확성이 안전에 영향을 주는 결정에 MetaBlend를 의존하지 마십시오. 항상 공식 기상 서비스를 확인하십시오. 산행과 눈사태 위험에 대해서는 항상 공식 산악 기상 예보와 해당 지역의 공식 눈사태 정보(눈사태 경보 기관)를 확인하십시오. 항공 페이지(<Link href="/aviation" className="text-emerald-400 hover:underline">/aviation</Link>)는 보조 정보일 뿐이며, 비행 계획이나 항법에 절대 사용하지 마십시오. 항상 공식 비행 전 브리핑을 받으십시오.</> },
       { title: '허용되는 사용', body: <>서비스를 악용하지 마십시오. 자동 스크래핑, API 과부하 시도, 정확도 순위를 왜곡하기 위한 고의적인 허위 피드백을 금지합니다.</> },
       { id: 'copyright', title: '저작권', body: <>© 2026 Rene Kostmann. 소스 코드는 <A href={REPO}>GitHub</A>에 공개되어 있으며 Functional Source License 1.1(향후 라이선스는 Apache 2.0, FSL-1.1-ALv2)이 적용됩니다. MetaBlend와 경쟁하는 상업적 제품이나 서비스에 쓰는 경우를 제외하고 어떤 목적으로든 사용, 수정, 재배포할 수 있습니다. 각 버전에는 공개 2년 후부터 Apache License 2.0도 함께 적용됩니다. MetaBlend의 이름과 로고는 이 라이선스의 대상이 아니며 계속 저작자의 소유입니다.</> },
@@ -505,7 +517,8 @@ const CONTENT = {
         <AttributionList lang="ko" />
         <p className="mt-2 text-zinc-400">날씨 데이터는 각 제공자의 소유이며 해당 라이선스에 따라 사용됩니다.</p>
       </> },
-      { title: '변경', body: <>이 약관은 앱의 발전에 따라 변경될 수 있습니다. 위의 “최종 업데이트” 날짜가 현재 버전을 나타냅니다. 질문이 있으면 <A href={ISSUES}>GitHub</A>에 issue를 등록하십시오.</> },
+      { title: '서비스의 변경 및 종료', body: <>MetaBlend는 무료이므로, 서비스 또는 개별 기능이 계속 제공될 것을 요구할 권리는 없습니다. 당사는 기능과 데이터 출처를 변경, 제한 또는 제거할 수 있으며 서비스를 완전히 종료할 수 있습니다. 예를 들어 데이터 출처가 없어지거나 그 조건이 변경되는 경우, 기술적 또는 법적 사유가 있는 경우, 운영을 더 이상 감당할 수 없는 경우입니다. 계획된 종료는 가능한 한 사전에 웹사이트에서 알립니다. 기기에 저장된 것은 기기에 그대로 남으며, 당사에 저장된 데이터에는 개인정보 처리방침이 적용됩니다.</> },
+      { title: '변경', body: <>이 약관은 앱의 발전에 따라 변경될 수 있습니다. 내용이 실질적으로 변경되면 이용약관 안내가 다시 표시되며, 앱에서는 “계속”으로 새 버전을 확인합니다. 위의 “최종 업데이트” 날짜가 현재 버전을 나타냅니다. 질문이 있으면 <A href={ISSUES}>GitHub</A>에 issue를 등록하십시오.</> },
     ],
   },
 }
