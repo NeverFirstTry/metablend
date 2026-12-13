@@ -86,6 +86,17 @@ All notable changes to MetaBlend. Format loosely follows
 - On 12 December `/api/health/meteo` answered 503 for a minute and nothing recorded why: our server had answered in 0.13 s, so it was a state of its data, and the state word stood only in the answers the monitors received.
 - A check that fails now writes the answer it gives to the server log, one line starting `[health meteo]`, once per check (the address asks our server once a minute at most). A check that is fine writes nothing; the line holds nothing about where the server is. Test: `lib/health-meteo.test.js`.
 
+### Changed: heights for a route sent without them have a day's budget
+- A route that comes without heights (a GPX recorded without them) gets them from the terrain model, one Open-Meteo call a point. That lookup now has a budget: 1,000 new points in 24 hours for an address, counted in memory like the other limits per address, and 2,000 new points a UTC day for everyone (`OPEN_METEO_WEATHER_POINTS`), a fifth of Open-Meteo's day. The alerts for planned hikes ask through the same cap.
+- Past either limit the route comes back as any route without heights does: its distance, no walking time, status 200. Never an error.
+- A block of points that was looked up is answered from memory for a day, so the same route opened again for another day, pace or start costs nothing and asks nobody. The privacy notice already says that the height service's answers are kept up to a day.
+- Every lookup that goes out is charged: requests for the same block at the same moment share one lookup, a lookup that gave nothing is charged again when it is tried again, and an address pays in the same step in which it is checked and gets back what the day's cap then refuses. One address uses up no more of the day's cap than its own budget.
+- Points our own weather server answers are not in the request counter (it holds what the public service was asked). The new cap therefore also counts, on each server copy, what that copy let through; the budgets of the listed and the saved routes follow the counter alone, as before. A new UTC day now starts every budget at once, not up to a minute later.
+- `lib/route/weather-heights.js`, `createBudget` in `lib/ratelimit.js`, `everyAnswer` in `dailyBudget`. Tests: `lib/route/weather-heights.test.js` (13, the route called for real), `lib/route/weather-heights-alerts.test.js` (the alerts job called for real), and additions to `lib/ratelimit.test.js` and `lib/route/height-store.test.js`.
+
+### Changed: one address, 20 weather reports an hour
+- Beside the limit of one report per city and hour, an address may send 20 reports an hour over all cities. The 21st gets status 429 and is not written. Nothing changes for a normal reporter. Test: `lib/feedback-per-address.test.js`.
+
 ## 2026-12-11
 
 ### Fixed: the search slide on the iPhone

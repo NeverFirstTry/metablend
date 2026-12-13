@@ -7,8 +7,8 @@ import { senderFromEnv } from '@/lib/push/send'
 import { getRegion } from '@/lib/weather'
 import { loadOutlookWeights } from '@/lib/outlook/weights'
 import { getJson as outlookGetJson } from '@/lib/outlook/http'
-import { fetchElevations } from '@/lib/hike/sources'
 import { routeWeather } from '@/lib/route/weather'
+import { weatherElevations } from '@/lib/route/weather-heights'
 import { supabase } from '@/lib/supabase'
 import { warningsIn, warningsAtPoint } from '@/lib/warnings/store'
 import { lookupWarnings } from '@/lib/warnings/lookup'
@@ -32,10 +32,11 @@ async function getJson(url) {
   } catch { return null }
 }
 
-// weather along a planned route, with the same regional weights as /api/route-weather
+// weather along a planned route, with the same regional weights as /api/route-weather, and heights for a route
+// planned without them from the same day's cap (no address here: the job asks for every phone)
 async function routeWeatherFor(q) {
   const weights = await loadOutlookWeights(getRegion(q.points[0].lat, q.points[0].lon))
-  return routeWeather(q, { getJson: outlookGetJson, getElevations: fetchElevations, weights })
+  return routeWeather(q, { getJson: outlookGetJson, getElevations: weatherElevations(), weights })
 }
 
 // The two region maps are 1.5 and 1.7 MB: loaded on the first lookup that
