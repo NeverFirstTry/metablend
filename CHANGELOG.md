@@ -100,6 +100,12 @@ All notable changes to MetaBlend. Format loosely follows
 ### Fixed: an offline copy saved before this change shows no value of Visual Crossing
 - The copy of a forecast that the browser keeps for use without a connection has no end date. A copy saved before this deploy still held Visual Crossing's values and could hold WeatherAPI's entry, and without a connection the Sources list showed them (found by the Design session's reviewer, 13 December). A copy is now read back in the form the answer has today: Visual Crossing named without its values, WeatherAPI's entry left out. The stored copy itself is replaced the next time the place loads with a connection. Test: `lib/visual-crossing-display.test.js`.
 
+### Changed: our weather server has its own queue, and the public service a cap when it stands in
+- A server instance sent at most four Open-Meteo requests at a time, to our own server and to the public service together. Our own server now has eight places of its own and the public service keeps its four, so a slow answer of the one no longer holds up the other. The wait for a turn stays at 10 seconds. Measured in the load test of 13 December at 100 visits a minute: our server answered 3,251 requests in 54 ms on average at under 20 % of its processor.
+- When our server fails, gives an answer without any value or is left out after failures, the same request goes to the public service. Those requests may now use 150 weighted calls an hour, all server instances together; past that they are not sent, and the forecast is the last full one or a thin one. A normal day uses 3,900 to 5,000 of the public service's 10,000 calls; 150 an hour adds at most 3,600. `OPEN_METEO_FALLBACK_CAP=off` and a redeploy of the same build take the cap away.
+- Such requests are counted as `fallback:<kind>` in the request counter, where they were under their usual kind. Not capped: places outside our server's area, models it does not hold or has lost, its 400 and 404 answers, and the height lookups with their daily budgets.
+- Tests: `lib/open-meteo-fallback.test.js` (12, among them 400 requests at the same moment); two expectations in `lib/open-meteo-self.test.js` and `lib/open-meteo-first.test.js` follow the new counting. `docs/home-server.md` step 12 and `.env.example` describe both.
+
 ## 2026-12-11
 
 ### Fixed: the search slide on the iPhone
