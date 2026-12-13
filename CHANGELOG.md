@@ -93,6 +93,9 @@ All notable changes to MetaBlend. Format loosely follows
 - Points our own weather server answers are not in the request counter (it holds what the public service was asked). The new cap therefore also counts, on each server copy, what that copy let through; the budgets of the listed and the saved routes follow the counter alone, as before. A new UTC day now starts every budget at once, not up to a minute later.
 - `lib/route/weather-heights.js`, `createBudget` in `lib/ratelimit.js`, `everyAnswer` in `dailyBudget`. Tests: `lib/route/weather-heights.test.js` (9, the route called for real), `lib/route/weather-heights-alerts.test.js` (the alerts job called for real), and additions to `lib/ratelimit.test.js` and `lib/route/height-store.test.js`.
 
+### Changed: one address, 20 weather reports an hour
+- Beside the limit of one report per city and hour, an address may send 20 reports an hour over all cities. The 21st gets status 429 and is not written. Nothing changes for a normal reporter. Test: `lib/feedback-per-address.test.js`.
+
 ## 2026-12-11
 
 ### Fixed: the search slide on the iPhone
