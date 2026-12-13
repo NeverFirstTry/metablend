@@ -97,6 +97,9 @@ All notable changes to MetaBlend. Format loosely follows
 ### Changed: one address, 20 weather reports an hour
 - Beside the limit of one report per city and hour, an address may send 20 reports an hour over all cities. The 21st gets status 429 and is not written. Nothing changes for a normal reporter. Test: `lib/feedback-per-address.test.js`.
 
+### Fixed: an offline copy saved before this change shows no value of Visual Crossing
+- The copy of a forecast that the browser keeps for use without a connection has no end date. A copy saved before this deploy still held Visual Crossing's values and could hold WeatherAPI's entry, and without a connection the Sources list showed them (found by the Design session's reviewer, 13 December). A copy is now read back in the form the answer has today: Visual Crossing named without its values, WeatherAPI's entry left out. The stored copy itself is replaced the next time the place loads with a connection. Test: `lib/visual-crossing-display.test.js`.
+
 ## 2026-12-11
 
 ### Fixed: the search slide on the iPhone

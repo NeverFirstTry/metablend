@@ -15,7 +15,7 @@ import { t, detectLang, preferredLang, langChoice, LANG_SYSTEM, translateConditi
 import { getCookie, setCookie, clearCookie } from '@/lib/prefs'
 import { uniquePlaces, samePlace, placeChips, nextChip } from '@/lib/recent-places'
 import { searchFolds, searchBlockOpen, searchFloats, slideSheet } from '@/lib/home-search'
-import { countSources } from '@/lib/sources'
+import { countSources, withPublicSources } from '@/lib/sources'
 import { nativeShare, isNative, nativePosition } from '@/lib/native'
 import { askName, nearParam, placeAt, rememberName, withNear } from '@/lib/geo'
 import { useRouter } from 'next/navigation'
@@ -62,6 +62,9 @@ import { withoutShortLived } from '@/lib/retention'
 
 // ── Offline cache (localStorage, per city): the last "right now" payload and
 // the last outlook, so the page still shows something without a connection.
+// A copy is read back in the form the answer has today, whenever it was saved: without the entries that may be
+// kept for an hour only (lib/retention.js) and without the values a source's terms keep out of the public answer
+// (lib/sources.js). A copy has no end date, so one saved before those rules still holds both.
 function cacheForecast(city, json, outlook) {
   if (typeof localStorage === 'undefined' || !city) return
   try {
@@ -69,14 +72,14 @@ function cacheForecast(city, json, outlook) {
     localStorage.setItem('mb_forecast_last', city.toLowerCase())
   } catch { /* quota / private mode */ }
 }
-function readCachedForecast(city) {
+export function readCachedForecast(city) {
   if (typeof localStorage === 'undefined') return null
   try {
     const key = city ? `mb_forecast_${city.toLowerCase()}` : `mb_forecast_${localStorage.getItem('mb_forecast_last')}`
     const raw = localStorage.getItem(key)
     if (!raw) return null
     const { json, outlook } = JSON.parse(raw)
-    return json ? { json, outlook: outlook ?? null } : null
+    return json ? { json: withPublicSources(withoutShortLived(json)), outlook: outlook ?? null } : null
   } catch {
     return null
   }
