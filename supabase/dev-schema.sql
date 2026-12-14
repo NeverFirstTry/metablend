@@ -1454,8 +1454,9 @@ grant execute on function public.keep_last_answer(text, text, text, integer) to 
 -- One row so far, open_meteo_self (lib/open-meteo.js, "The switch"):
 --   {"on": true, "models": ["icon_seamless", "ecmwf_ifs025"], "box": [34, -25, 72, 45], "status": true}
 -- on: our own Open-Meteo server answers first (its address is the environment variable OPEN_METEO_SELF)
---   and the public service fills what it leaves empty. Anything but true, no row, or a table that cannot be
---   read: the public service answers everything, as before.
+--   and the public service fills what it leaves empty. Anything but true, or no row: the public service
+--   answers everything, as before. A table that cannot be read: the row as last read stays in use for ten
+--   minutes, then the same (lib/open-meteo.js, SETTING_KEEP_MS).
 -- models: the model ids our server holds. A request's other models are asked from the public service. An
 --   empty list: every model is tried on our server first.
 -- box: the box our server's sync covers, as the sync's own --bounding-box gives it: lat1, lon1, lat2, lon2.
