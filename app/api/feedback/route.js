@@ -7,7 +7,7 @@ import { isNightAt, localDateForLon } from '@/lib/localtime'
 import { parseFeedback, feedbackOriginProblem, FEEDBACK_LEARN_WINDOW_MS, FEEDBACK_REGION_DAILY_CAP } from '@/lib/feedback'
 import { withErrorLog, logError } from '@/lib/log'
 import { clientIp } from '@/lib/auth'
-import { forgetExpired } from '@/lib/ratelimit'
+import { forgetExpired, createRateLimiter } from '@/lib/ratelimit'
 
 // ── Rate limit ────────────────────────────────────────────────────────────────
 // Claimed in the same step as the check, so reports sent at the same moment
@@ -29,6 +29,10 @@ function claimRateLimit(ip, city) {
   return true
 }
 const releaseRateLimit = (ip, city) => ipCache.delete(`${ip}:${city.toLowerCase()}`)
+// And 20 reports an hour from one address over all cities; the limit above is per city (owner, 2026-12-13: "a
+// per-address limit on feedback writes (your number), rejected writes get 429, no change for normal users").
+// Counted like the other limits: in memory, for the hour, then forgotten.
+const perAddress = createRateLimiter({ max: 20, windowMs: ONE_HOUR })
 
 // Only daytime-sun values (new i18n key + legacy German). "Clear"/"Klar" is a
 // nighttime answer, so it's allowed around the clock.
@@ -49,6 +53,7 @@ export const POST = withErrorLog('feedback', async (request) => {
   const { city, actualTemp, actualCond, lat, lon } = parsed.value
 
   // ── Rate limit (claimed now; released below if the report is rejected) ────
+  if (perAddress.limited(ip)) return Response.json({ error: 'Too many requests — please slow down.' }, { status: 429 })
   if (!claimRateLimit(ip, city)) {
     return Response.json(
       { error: 'You have already submitted feedback for this city in the last hour.' },

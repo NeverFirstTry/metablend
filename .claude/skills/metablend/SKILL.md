@@ -83,5 +83,5 @@ Scheduled workflows pause after 60 days without commits to the repo.
 - `/privacy`: `app/privacy/content.jsx`. Merge, never replace or shorten; do not remove services still in use.
 - "The German version applies" note: `lib/legal-note.js`, on /privacy and /terms, all 12 translations.
 - `lib/legal-pages.test.js` pins the German text word for word.
-- **The street address appears only on /impressum and in the privacy controller block.** Never in listings, the README, metadata, OG images, commit messages or the changelog. The test checks tracked files.
+- **The street address is written only in the Impressum's content and in the privacy controller block; /terms shows it in its operator line, taken from the Impressum's constant (owner, 2026-12-12).** Never in listings, the README, metadata, OG images, commit messages or the changelog. The test checks tracked files.
 - The notice states a data processing agreement with Vercel, which requires the Pro plan or higher.

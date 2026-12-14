@@ -14,6 +14,7 @@ The reports read `station_errors`. Anything below changes what a source's errors
 | Date (UTC) | Source | Change |
 |---|---|---|
 | 2026-11-07 12:22, deploy of `49f2112` | `geosphere` | Moved from INCA-v1 (the south-west corner of a small box) to the nearest cell of INCA-v2. Errors before and after are different data. |
+| the deploy of `fix/weatherapi-storage` (the changelog has the day) | `weatherapi` | No longer in `errors`: its terms allow 60 minutes for current conditions, and its error beside the station's reading is its value (`lib/retention.js`). A report covers it up to that deploy only. |
 
 ## What the run keeps since the interim report
 

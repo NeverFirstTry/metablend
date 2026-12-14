@@ -23,6 +23,7 @@ import { blendNow } from '@/lib/consensus'
 import { noStore } from '@/lib/no-store'
 import { blendTtl, freshCopy, FULL_TTL, lostOpenMeteo } from '@/lib/forecast-cache'
 import { keepAnswer, lastAnswer, placeKey, asker } from '@/lib/last-answer'
+import { withoutShortLived } from '@/lib/retention'
 import { dailyLimited, failuresSince } from '@/lib/open-meteo'
 import { mayStore } from '@/lib/write-cap'
 
@@ -299,6 +300,6 @@ export const GET = withErrorLog('forecast', async (request) => {
     generatedAt: new Date().toISOString(),
   }
   // a full blend is kept for the place, without the request's fields (lib/last-answer.js)
-  if (!failed.length) await keepAnswer('forecast', place, blend, { by: asker(request) })
+  if (!failed.length) await keepAnswer('forecast', place, withoutShortLived(blend), { by: asker(request) })
   return send({ ...(await named()), ...blend })
 })

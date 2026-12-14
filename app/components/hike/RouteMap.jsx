@@ -1,11 +1,11 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { loadLeaflet } from '@/lib/leaflet'
+import { loadLeaflet, OSM_TILES } from '@/lib/leaflet'
 import { watchTopo } from '@/lib/hike/tile-fallback'
 
 const TOPO = 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png'
-const OSM = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
+const OSM = OSM_TILES
 
 // The route on a topographic map: the line, start (green), the highest point
 // (white) and the end (red). OpenTopoMap first; its first tile error, or its tiles not in within 5 s,
@@ -26,7 +26,7 @@ export default function RouteMap({ points, highIndex }) {
       const topo = L.tileLayer(TOPO, { maxZoom: 17, subdomains: 'abc' })
       stop = watchTopo(topo, () => {
         m.removeLayer(topo)
-        L.tileLayer(OSM, { maxZoom: 19, subdomains: 'abc' }).addTo(m)
+        L.tileLayer(OSM, { maxZoom: 19 }).addTo(m)
         if (!gone) setOsm(true)
       })
       topo.addTo(m)

@@ -1,6 +1,7 @@
 // The Impressum (Austrian law: § 5 ECG, § 25 Mediengesetz). German is the legal
-// original, the others translate it. The street address appears only here and
-// in the privacy notice's controller block (lib/legal-pages.test.js checks).
+// original, the others translate it. The street address is written only here and
+// in the privacy notice's controller block (lib/legal-pages.test.js checks); the
+// terms page shows it too, taken from OPERATOR below (owner, 2026-12-12).
 //
 // Once the business is registered, add this as a further section in every
 // language (no EU ODR link):
