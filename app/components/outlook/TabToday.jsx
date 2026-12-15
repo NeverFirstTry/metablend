@@ -9,6 +9,7 @@ import WarningsCard from './WarningsCard'
 import { MetricCard, SectionTitle, Fold, TileGrid } from '../ui'
 import Glyph from '../Glyph'
 import RainRadar from '../RainRadar'
+import { radarOn } from '@/lib/radar'
 import Headline from './Headline'
 import HourlyChart from './HourlyChart'
 import HourStrip from './HourStrip'
@@ -62,7 +63,7 @@ export default function TabToday({ outlook, now, unit, lang, fmt, prompt = null 
         {x?.pollen != null && <MetricCard icon={Flower2} label={t(lang, 'pollenLabel')} value={x.pollen} sub={pollenText(lang, x.pollen)} color={pollenColor(x.pollen)} />}
       </TileGrid>
       <Notes notes={outlook.notes} lang={lang} />
-      {outlook.lat != null && outlook.lon != null && (
+      {radarOn() && outlook.lat != null && outlook.lon != null && (
         <Fold icon={CloudRain} title={t(lang, 'radarFold')}>
           <RainRadar lat={outlook.lat} lon={outlook.lon} bare />
         </Fold>
