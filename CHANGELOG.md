@@ -7,7 +7,7 @@ All notable changes to MetaBlend. Format loosely follows
 
 ### Fixed: a place name goes to the town that is meant
 - A place asked by its name alone (the home-screen widgets, the alerts, a shared link, the compare view) went to the most populous town anywhere that carries the name in some language. "Baden" was South San Francisco, which was once called Baden; "Freistadt" was a town in Romania; "Valencia" was the one in Venezuela.
-- Now three things each count like ten times the people: the name is the town's own name and not one of its other names, the town lies in the area our own weather server covers (Europe and around the Mediterranean), and the town lies in a country where the language of the request is spoken. Baden is Baden near Vienna again, Freistadt is in Upper Austria, Valencia is in Spain.
+- Now four things each count like ten times the people: the name is the town's own name and not one of its other names, the town lies in the area our own weather server covers (Europe and around the Mediterranean), the town lies in a country where the language of the request is spoken, and the town is a national capital. Baden is Baden near Vienna again, Freistadt is in Upper Austria, Valencia is in Spain, and Tripoli stays the capital of Libya.
 - Unchanged: a place picked from the suggestions or found by "My location" (those carry a position), and the big cities of the world, which keep their name against a small namesake in Europe (Lagos, Boston, Perth).
 - Not solved by a name alone: two towns of one name in one language area, like Neunkirchen in Austria and in Germany. Without a position the bigger one is shown, as before.
 
