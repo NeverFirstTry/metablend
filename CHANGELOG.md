@@ -3,6 +3,21 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
+## 2026-12-17
+
+### Release: MetaBlend 1.0 is in the App Store and on Google Play
+MetaBlend is out for iPhone and Android: one forecast blended from up to 20 weather sources at once, plus summit forecasts, hiking routes and the best time to reach the summit.
+
+- **The forecast:** today, tomorrow and the week, hour by hour, and how strongly the sources agree.
+- **Mountains:** summit forecasts worldwide, the favourable window to be on the summit, 195 featured peaks, marked routes and GPX import.
+- **Alerts and widgets:** alerts for rain or snow, storms, severe weather and heat, a morning briefing and hike alerts; home-screen widgets for your city and your next hike.
+- No account, no ads, free. In 13 languages.
+
+App Store: https://apps.apple.com/app/metablend/id6818788729
+Google Play: https://play.google.com/store/apps/details?id=app.metablend
+
+Mountain weather changes fast and forecasts can be wrong. For mountain tours, always check the official mountain weather forecast and the avalanche bulletin, and turn back when in doubt.
+
 ## 2026-12-14
 
 ### Update: the privacy notice on routes and on data security
