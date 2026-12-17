@@ -296,8 +296,7 @@ everything that runs on your machine.
 - Admin scripts that change production (`scripts/backfill-route-heights.mjs`)
   take its keys from **`.env.production-admin`** (git-ignored; Next never loads
   it), say what they'll change and go on only once you type the project ref (or
-  pass `--confirm=<ref>`). Read-only ones (`scripts/verify-local.mjs`) and the
-  tester list (`scripts/testers.mjs`, through the live site's API) use the same
+  pass `--confirm=<ref>`). Read-only ones (`scripts/verify-local.mjs`) use the same
   file, without asking.
 
 ```bash

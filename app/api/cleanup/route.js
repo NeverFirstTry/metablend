@@ -9,6 +9,7 @@ import { runOutlookVerification } from '@/lib/outlook/job'
 import { CACHE_DAYS as NOMINATIM_DAYS } from '@/lib/hike/nominatim'
 import { NOTE_SCOPES } from '@/lib/health'
 import { purgeShortLived } from '@/lib/retention'
+import { STORES } from '@/lib/hike/stores'
 
 // Meteostat lookups, weight round-trips per city and the outlook's METAR
 // verification take a while: the default 300 s that every route shares
@@ -189,6 +190,18 @@ export const GET = withErrorLog('cleanup', withJobLog('cleanup', async (request)
   const climates = await supabase.from('place_climate').delete().lt('fetched_at', new Date(Date.now() - 400 * 86_400_000).toISOString())
   if (climates.error && climates.error.code !== 'PGRST205') await logError('cleanup.place-climate', climates.error)
 
+  // The Android tester list. The sign-up on /testers ended with the launch, and the privacy notice promised the
+  // deletion "at the latest once the app is public on Google Play": from the first night with the store badges on
+  // (lib/hike/stores.js) every row goes. Only the status column comes back, so no address reaches this job or its
+  // log. Before that the list stays, because the closed test still needs it. Once the owner has dropped the empty
+  // table (supabase/drop-tester-signups.sql) this finds none and does nothing: remove the step then.
+  let testersDeleted = null
+  if (STORES.android) {
+    const testers = await supabase.from('tester_signups').delete().not('email', 'is', null).select('status')
+    if (!testers.error) testersDeleted = testers.data?.length ?? 0
+    else if (testers.error.code !== 'PGRST205') await logError('cleanup.testers', testers.error)
+  }
+
   // The database's size (supabase/database-size.sql), once a night after the deletes: in the job's summary,
   // so the growth per day can be read from the job log. No alarm from here: that is /api/health/db's, which a
   // monitor of its own asks. The function may not exist yet: then there is no size.
@@ -227,12 +240,12 @@ export const GET = withErrorLog('cleanup', withJobLog('cleanup', async (request)
 
   const failed = deletes.find(d => d.error)
   if (failed) {
-    return Response.json({ error: failed.error.message, validation, outlook, databaseMb }, { status: 500 })
+    return Response.json({ error: failed.error.message, validation, outlook, databaseMb, testersDeleted }, { status: 500 })
   }
 
   // the night's outlook counts as plain numbers: the job log keeps numbers, not nested objects
   const counts = outlook && !outlook.error
     ? { outlookDue: outlook.snapshots, outlookScored: outlook.scored, outlookExpired: outlook.expired, outlookWaiting: outlook.waiting, outlookStations: outlook.stations, outlookRequests: outlook.requests, outlookRetries: outlook.retries, outlookTruncated: outlook.truncated, outlookStationsLeft: outlook.stationsLeft, outlookStationsFailed: outlook.stationsFailed }
     : {}
-  return Response.json({ ok: true, cutoff, retentionCutoff, validation, outlook, databaseMb, ...counts })
+  return Response.json({ ok: true, cutoff, retentionCutoff, validation, outlook, databaseMb, testersDeleted, ...counts })
 }))

@@ -18,6 +18,11 @@ Google Play: https://play.google.com/store/apps/details?id=app.metablend
 
 Mountain weather changes fast and forecasts can be wrong. For mountain tours, always check the official mountain weather forecast and the avalanche bulletin, and turn back when in doubt.
 
+### Internal: the tester sign-up is closed
+- The sign-up form for Android testers on /testers is gone, with its two addresses on the site, its texts in 13 languages and the owner's script. The page stays as the tester programme page: the Google Group steps, TestFlight, the tips, what to try.
+- The nightly job deletes the list of testers from the first night with the store badges on, and asks only a status back, so no address reaches the job or its log.
+- The privacy notice, the store privacy answers and the iPhone privacy manifest are unchanged: they still describe the sign-up, and their wording follows on its own.
+
 ## 2026-12-14
 
 ### Update: the privacy notice on routes and on data security

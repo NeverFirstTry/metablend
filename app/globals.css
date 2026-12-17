@@ -596,9 +596,6 @@ a.text-emerald-400:not(.inline-flex, .flex, .block) { text-decoration-line: unde
   & .text-red-100 { color: var(--bad); }
   & .bg-amber-950\/40 { background-color: rgb(189 75 0 / 0.08); }
   & .text-amber-100 { color: var(--warn); }
-  /* the testers form: its focus ring and its ticked box in ink, like the other fields (bright green on white was 1.9:1) */
-  & .focus-visible\:ring-emerald-400:focus-visible { --tw-ring-color: rgb(20 28 43 / 0.5); }
-  & .accent-emerald-400 { accent-color: var(--foreground); }
 }
 .app-tabbar { transition: background-color 0.3s ease; }
 

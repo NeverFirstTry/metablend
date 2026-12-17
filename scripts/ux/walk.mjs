@@ -90,7 +90,7 @@ await send('Fetch.enable', { patterns: [{ urlPattern: `${BASE}/api/*`, requestSt
 handlers['Fetch.requestPaused'] = async p => {
   const { requestId, request } = p, path = request.url.slice(BASE.length)
   const key = `${request.method} ${path}${request.postData ? ' ' + request.postData.slice(0, 600) : ''}`
-  const keep = (request.method === 'GET' && !/^\/api\/(push|health|feedback|testers)/.test(path)) || /^\/api\/(route-weather|route-heights)/.test(path)
+  const keep = (request.method === 'GET' && !/^\/api\/(push|health|feedback)/.test(path)) || /^\/api\/(route-weather|route-heights)/.test(path)
   try {
     if (p.responseStatusCode === undefined && !p.responseErrorReason) {
       if (mode.fail?.test(path)) return await send('Fetch.fulfillRequest', { requestId, responseCode: mode.code ?? 500, responseHeaders: [{ name: 'content-type', value: 'application/json' }], body: b64(mode.body ?? '{"error":"stand-in failure"}') })
