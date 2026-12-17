@@ -1040,6 +1040,10 @@ ${url}`)
           </div>
         )}
 
+        {/* the store badges, once on this page (one App Store badge per page): in the hero under the search field,
+            so a visitor sees them without scrolling (owner, 2026-12-17); website only, and none without a store */}
+        <OfficialBadges lang={lang} big className="mb-8" />
+
         {/* Side-by-side comparison */}
         {compareMode && compareLoading && <SkyLoader lang={lang} title={t(lang, 'loadingForecast')} compact />}
         {compareMode && data && compareData && !compareLoading && (
@@ -1193,9 +1197,6 @@ ${url}`)
             </div>
 
             <div className="home-forecast space-y-4">
-              {/* the store badges, once on this page (one App Store badge per page): under the hero and above the
-                  tabs, where a new visitor meets them (owner, 2026-12-17); website only, and none without a store */}
-              <OfficialBadges lang={lang} />
               <RangeTabs value={tab} onChange={changeTab} lang={lang} />
 
               {outlook ? (
@@ -1263,7 +1264,7 @@ ${url}`)
             </div>
           </Fold>
         </div>
-        {/* no badges here: the page's one pair stands under the hero (lib/home-badges.test.js) */}
+        {/* no badges here: the page's one pair stands under the search field (lib/home-badges.test.js) */}
         <Footer lang={lang} badges={false} />
       </div>
 

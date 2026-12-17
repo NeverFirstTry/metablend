@@ -23,8 +23,8 @@ Mountain weather changes fast and forecasts can be wrong. For mountain tours, al
 - The nightly job deletes the list of testers from the first night with the store badges on, and asks only a status back, so no address reaches the job or its log.
 - The privacy notice, the store privacy answers and the iPhone privacy manifest are unchanged: they still describe the sign-up, and their wording follows on its own.
 
-### Internal: the store badges stand under the hero on the home page
-- The home page shows its two store badges under the first block of the forecast and above the tabs, on a phone and on a desktop, in place of the spot above the footer. Still one pair on the page; no new text.
+### Internal: the store badges stand under the search field on the home page
+- The home page shows its two store badges in the hero, directly under the search field, in place of the spot above the footer: 48 px high on a phone, 56 px on a wider screen. Still one pair on the page; no new text. The footer keeps its text links to the stores.
 
 ## 2026-12-14
 
