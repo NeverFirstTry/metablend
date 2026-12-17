@@ -1193,6 +1193,9 @@ ${url}`)
             </div>
 
             <div className="home-forecast space-y-4">
+              {/* the store badges, once on this page (one App Store badge per page): under the hero and above the
+                  tabs, where a new visitor meets them (owner, 2026-12-17); website only, and none without a store */}
+              <OfficialBadges lang={lang} />
               <RangeTabs value={tab} onChange={changeTab} lang={lang} />
 
               {outlook ? (
@@ -1260,9 +1263,7 @@ ${url}`)
             </div>
           </Fold>
         </div>
-        {/* the store badges from launch day, once on this page, outside the fold so they show (lib/hike/stores.js) */}
-        <OfficialBadges lang={lang} className="mt-6" />
-
+        {/* no badges here: the page's one pair stands under the hero (lib/home-badges.test.js) */}
         <Footer lang={lang} badges={false} />
       </div>
 
