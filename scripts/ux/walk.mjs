@@ -315,7 +315,6 @@ const SCREENS = [
   { id: 'privacy', path: '/privacy', slices: 2 },
   { id: 'impressum', path: '/impressum', slices: 2 },
   { id: 'support', path: '/support', slices: 3 },
-  { id: 'testers', app: false, path: '/testers', slices: 3 },
   { id: 'notfound', path: '/gibt-es-nicht', slices: 1 },
   { id: 'widget', app: false, path: '/widget/vienna', settle: 3000, slices: 1 },
   { id: 'probe-recents', hidden: true, path: '/?city=Buon%20Ma%20Thuot', ready: FORECAST, steps: async x => {

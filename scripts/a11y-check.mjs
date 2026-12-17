@@ -24,7 +24,6 @@ const PAGES = [
   ['/hike?peak=grossglockner&app=1', null, 'avalanche'], // avalanche danger, answered by AVALANCHE_MOCK
   ['/more?app=1', null],
   ['/more?app=1&terms=show', null], // the terms notice of the app's first start
-  ['/testers', null],
   ['/?app=0&terms=show', null], // the website's one-time terms bar
   ['/', null],
   ['/mountains/grossglockner', null],

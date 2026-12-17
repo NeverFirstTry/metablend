@@ -3,7 +3,6 @@
 import { useState, useEffect, useRef, useMemo, useLayoutEffect } from 'react'
 import { flushSync } from 'react-dom'
 import Link from 'next/link'
-import { STORES } from '@/lib/hike/stores'
 import {
   RefreshCw,
   Search, Navigation, Columns2, Star, Share2, Code2,
@@ -1245,7 +1244,6 @@ ${url}`)
         )}
         <div className="web-only mt-12 max-w-prose space-y-2 text-sm text-zinc-400">
           <p>{t(lang, 'forecastDisclaimer')}</p>
-          {!(STORES.ios && STORES.android) && <Link href="/testers" className={`inline-block text-emerald-400 hover:underline`}>{t(lang, 'testersTryApp')}</Link>}
         </div>
 
         {/* Plain-language explainer: comprehension for new visitors and the

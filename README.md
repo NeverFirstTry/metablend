@@ -37,9 +37,8 @@ The short version is on the start page, under ["What is consensus forecasting?"]
 ## Platforms and links
 
 * **Website:** [metablend.app](https://metablend.app)
-* **iPhone:** App Store, coming soon
-* **Android:** Google Play, coming soon
-* **Test the apps before launch:** [metablend.app/testers](https://metablend.app/testers)
+* **iPhone:** [App Store](https://apps.apple.com/app/metablend/id6818788729)
+* **Android:** [Google Play](https://play.google.com/store/apps/details?id=app.metablend)
 * **Support:** [metablend.app/support](https://metablend.app/support) or [info@metablend.app](mailto:info@metablend.app)
 * **Privacy:** [metablend.app/privacy](https://metablend.app/privacy)
 * **Terms and data credits:** [metablend.app/terms](https://metablend.app/terms)

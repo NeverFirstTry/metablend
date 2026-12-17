@@ -8,7 +8,7 @@ export const metadata = {
 }
 
 // Metadata in a server component; the localized body is client-side (it
-// reads the language cookie), like /testers and /privacy. Static: no render per visit.
+// reads the language cookie), like /privacy. Static: no render per visit.
 export default function Support() {
   return <><DocTitle k="footerSupport" /><SupportContent /></>
 }

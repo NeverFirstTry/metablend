@@ -55,8 +55,8 @@ const WIDTHS = (process.env.WIDTHS ?? '320,360,390').split(',').map(Number)
 const ONLY = process.env.ONLY?.split(',')
 // Pages only the measurement opens, so that every page of the site is in the list: the two lists whose page
 // files clip sideways too, the home page as it opens, the landing page of each language (/de, /fr, …; English
-// has none), the testers page, the embeddable widget and the page a shared city link opens.
-const MEASURE_ONLY = [['summit list', '/mountains'], ['city list', '/weather'], ['home', '/'], ['language landing', '/{lang}'], ['testers', '/testers'], ['widget', '/widget/vienna'], ['shared city link', '/city/Wien']]
+// has none), the embeddable widget and the page a shared city link opens.
+const MEASURE_ONLY = [['summit list', '/mountains'], ['city list', '/weather'], ['home', '/'], ['language landing', '/{lang}'], ['widget', '/widget/vienna'], ['shared city link', '/city/Wien']]
 const measured = []
 // [name, path, how]: 'search' opens the forecast by searching Wien; 'week' then opens the Week tab;
 // 'notice' is the terms notice (lib/terms.js): the app's first-start screen, the website's one-time bar

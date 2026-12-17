@@ -37,6 +37,17 @@ const nextConfig = {
     // switches); the tab bar prefetches Hiking and More in full (5 minutes)
     staleTimes: { dynamic: 180 },
   },
+  // The tester programme ended with the launch and its Google Group is deleted (owner, 2026-12-17): /testers leads
+  // to the home page for good (permanent: Next answers 308). That page read the reader's language setting as the
+  // home page does, so "/" is the same language; with a language in front it is that language's home page
+  // (lib/landing.js LANDING_LANGS; English has none). lib/next-config.test.js pins the list.
+  async redirects() {
+    return [
+      { source: '/testers', destination: '/', permanent: true },
+      { source: '/en/testers', destination: '/', permanent: true },
+      { source: '/:lang(de|fr|es|it|nl|pl|cs|sl|pt|ja|zh|ko)/testers', destination: '/:lang', permanent: true },
+    ]
+  },
   async headers() {
     return [
       // every path, /widget included; the framing rule further down replaces this value on every other path
