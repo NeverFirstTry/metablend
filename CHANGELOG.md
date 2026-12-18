@@ -8,6 +8,10 @@ All notable changes to MetaBlend. Format loosely follows
 ### Update: the privacy notice no longer describes the tester sign-up
 - The sign-up for Android testers ended with the launch and its list is deleted. The privacy notice drops its section on the sign-up and the bracket in its opening paragraph that named it, in all 13 languages. Nothing else in the notice changes.
 
+### Internal: the store privacy answers no longer name the e-mail address
+- `store/compliance.md`: neither store form ticks the e-mail address any more (App Store: no data linked to the user; Google Play: five data types in place of six). It was named for the tester sign-up alone. Nothing on the site or in the app takes an e-mail address; the mail links open the visitor's own mail app.
+- The iPhone app's privacy manifest drops its e-mail entry. The file is part of the app, so this reaches the App Store with the next iPhone build.
+
 ## 2026-12-17
 
 ### Release: MetaBlend 1.0 is in the App Store and on Google Play
