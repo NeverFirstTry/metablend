@@ -384,6 +384,11 @@ alter table public.warnings enable row level security;
 -- Actual, not a Cancel, level 2–4, any info valid after `cutoff`; every other
 -- alert shrinks to identifier / msgType / status / sent / references, which
 -- is all update / cancel replacement and duplicate handling read.
+--
+-- The entries are gathered in an array (jsonb[]) and made one jsonb value at the end: PL/pgSQL appends to an array
+-- variable in place. Appended to a jsonb value, everything gathered so far was copied for each entry, so twice the
+-- entries took four times as long. On 18 December 2026 the Dutch feed held 16,075 entries (34 MB, five in force) and
+-- took over 100 seconds alone: the database's run was cancelled at its two-minute limit every quarter hour.
 
 -- the first parameter of that name in a CAP info block ("3; orange; Severe")
 create or replace function public.cap_param(info jsonb, name text)
@@ -408,7 +413,7 @@ end $$;
 create or replace function public.trim_warning_feed(feed jsonb, cutoff timestamptz)
 returns jsonb language plpgsql stable set search_path = '' as $$
 declare
-  out jsonb := '[]'::jsonb;
+  out jsonb[] := '{}'; -- an array, appended to in place (see above)
   w jsonb;
   a jsonb;
   infos jsonb;
@@ -436,14 +441,14 @@ begin
       );
     end if;
     if keep then
-      out := out || jsonb_build_array(w);
+      out := array_append(out, w);
     else
-      out := out || jsonb_build_array(jsonb_build_object('alert', jsonb_strip_nulls(jsonb_build_object(
+      out := array_append(out, jsonb_build_object('alert', jsonb_strip_nulls(jsonb_build_object(
         'identifier', a->'identifier', 'msgType', a->'msgType', 'status', a->'status', 'sent', a->'sent', 'references', a->'references'
       ))));
     end if;
   end loop;
-  return jsonb_build_object('warnings', out);
+  return jsonb_build_object('warnings', to_jsonb(out));
 end $$;
 
 -- only the database's own download job uses these; not callable through the API

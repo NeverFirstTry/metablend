@@ -52,6 +52,25 @@ test('trim_warning_feed — an absurd awareness level (11 digits) is shrunk as t
   assert.deepEqual(await trimSql(feed, NOW - 3600e3), trimFeed(feed, NOW - 3600e3))
 })
 
+// 18 December 2026: the Dutch feed held 16,075 entries (34 MB, five in force). The function added each entry to a
+// jsonb value, which copies everything added so far, so twice the entries took four times as long: over 100 seconds
+// for that one feed. The database's run was cancelled at its two-minute limit every quarter hour, and no warning was
+// refreshed for three and a half hours. The time for twice the entries may at most triple here (it quadrupled).
+test('trim_warning_feed — a feed as long as the Dutch one of 18 December 2026 is trimmed in seconds, the same as trimFeed', async () => {
+  const long = n => ({ warnings: [
+    ...Array.from({ length: n }, (_, i) => alert(`ended-${i}`, {}, { expires: '2026-10-07T20:00:00+02:00' })),
+    ...[1, 2, 3, 4, 5].map(i => alert(`on-${i}`)),
+  ] })
+  const timed = async feed => { const t0 = performance.now(); const got = await trimSql(feed, NOW - 3600e3); return [got, performance.now() - t0] }
+  const half = long(8000), whole = long(16000)
+  const [, halfMs] = await timed(half)
+  const [got, wholeMs] = await timed(whole)
+  assert.deepEqual(got, trimFeed(whole, NOW - 3600e3))
+  assert.equal(got.warnings.filter(w => w.alert.info).length, 5, 'the five in force stay whole')
+  assert.ok(wholeMs < 15000, `16,000 entries took ${Math.round(wholeMs)} ms`)
+  assert.ok(wholeMs < 3 * halfMs + 500, `8,000 entries ${Math.round(halfMs)} ms, 16,000 entries ${Math.round(wholeMs)} ms`)
+})
+
 test('the trim helpers are not callable through the API (anon / authenticated), and cap_time is not cached as immutable', async () => {
   for (const fn of ['public.cap_param(jsonb, text)', 'public.cap_time(text)', 'public.trim_warning_feed(jsonb, timestamptz)']) {
     for (const role of ['anon', 'authenticated']) {

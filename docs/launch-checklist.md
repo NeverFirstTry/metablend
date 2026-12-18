@@ -120,7 +120,7 @@ The pages load from metablend.app, so a reviewer may ask what the app does that 
 `CALIBRATE_SECRET` is one value in five places, and pg_cron calls with it every hour, so rotate in this order within one hour:
 
 1. Vercel → Settings → Environment Variables: the new value for Production (and Preview), then redeploy. From now on the old value gets 401 everywhere.
-2. Supabase → Vault: update the secret `calibrate_secret`. The jobs `station-calibrate-hourly`, `push-dispatch-hourly`, `push-dispatch-nowcast` and `warnings-refresh` read it at run time (`supabase/cron.sql`), no SQL change.
+2. Supabase → Vault: update the secret `calibrate_secret`. The jobs `station-calibrate-hourly`, `push-dispatch-hourly`, `push-dispatch-nowcast`, `warnings-refresh` and `warnings-refresh-site` read it at run time (`supabase/cron.sql`), no SQL change.
 3. GitHub → repository secrets: `CALIBRATE_SECRET` (`backup.yml` nightly, `station-calibrate.yml`).
 4. `.env.production-admin` on this machine (`scripts/testers.mjs` and the admin scripts read it).
 5. Nothing else: the server's own internal fetches read the Vercel value. `CRON_SECRET` is Vercel's own and is rotated in the Vercel UI alone.
