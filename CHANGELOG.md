@@ -11,8 +11,11 @@ All notable changes to MetaBlend. Format loosely follows
 - Unchanged: a place picked from the suggestions or found by "My location" (those carry a position), and the big cities of the world, which keep their name against a small namesake in Europe (Lagos, Boston, Perth).
 - Not solved by a name alone: two towns of one name in one language area, like Neunkirchen in Austria and in Germany. Without a position the bigger one is shown, as before.
 
+### Update: official warnings were late on 18 December
+On 18 December the official warnings were not refreshed from 11:16 to 14:43 CET. This is fixed, and the warnings are up to date again.
+
 ### Internal: official warnings keep refreshing when a country's feed grows very long
-- On 18 December 2026 the official warnings were not refreshed from 10:16 to 13:43 UTC. The database's quarter-hourly download was cancelled at its two-minute limit: trimming the Dutch feed, which had grown to 16,075 entries with five in force, took over 100 seconds alone. The cancel also ended the command before its call to the site, so the site did not download the feeds itself either.
+- The cause on 18 December 2026 (10:16 to 13:43 UTC): the database's quarter-hourly download was cancelled at its two-minute limit, because trimming the Dutch feed, which had grown to 16,075 entries with five in force, took over 100 seconds alone. The cancel also ended the command before its call to the site, so the site did not download the feeds itself either.
 - The trim gathers the entries in an array now. Twice the entries take about twice the time; before, four times (16,000 entries in the test database: 2 seconds, before 69).
 - A second job asks the site three minutes after each quarter hour whenever a feed is waiting or late, whatever became of the database's run. It runs on production since 18 December, 13:48 UTC.
 
