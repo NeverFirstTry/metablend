@@ -3,6 +3,11 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
+## 2026-12-18
+
+### Update: the privacy notice no longer describes the tester sign-up
+- The sign-up for Android testers ended with the launch and its list is deleted. The privacy notice drops its section on the sign-up and the bracket in its opening paragraph that named it, in all 13 languages. Nothing else in the notice changes.
+
 ## 2026-12-17
 
 ### Release: MetaBlend 1.0 is in the App Store and on Google Play
