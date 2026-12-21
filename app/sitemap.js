@@ -9,7 +9,7 @@ export default function sitemap() {
   // Search engines learn to distrust lastModified when everything always
   // claims "just now" — only genuinely live pages carry the current time.
   const legalUpdated = new Date('2026-07-07')
-  const privacyUpdated = new Date('2026-11-05') // + controller, hosting, email contact, rights
+  const privacyUpdated = new Date('2026-12-21') // the tester sign-up out, the first sentence (routes, data security and Discord came on 14 December)
   const termsUpdated = new Date('2026-11-05') // + disclaimer, all 13 languages
   // each language page names all the others (hreflang), here as in its own HTML
   const languages = Object.fromEntries(Object.entries(landingAlternates('en').languages).map(([tag, path]) => [tag, `${BASE}${path}`]))
