@@ -145,7 +145,9 @@ test('refresh_warning_feeds — a download that breaks off at once is tried once
 
 // The pg_cron job (supabase/cron.sql), run against stand-ins for pg_cron, pg_net and Vault.
 const cronSql = read('./cron.sql').replace(/\r\n/g, '\n')
-const jobEnd = cronSql.indexOf('$job$\n);', cronSql.indexOf("'warnings-refresh'")) + '$job$\n);'.length
+// both warnings jobs: 'warnings-refresh' and, when it is in the file, 'warnings-refresh-site' after it
+const lastJob = cronSql.includes("'warnings-refresh-site'") ? "'warnings-refresh-site'" : "'warnings-refresh'"
+const jobEnd = cronSql.indexOf('$job$\n);', cronSql.indexOf(lastJob)) + '$job$\n);'.length
 const jobSql = cronSql.slice(cronSql.indexOf('-- Official warnings'), jobEnd)
 await db.exec(`
   create schema cron; create schema net; create schema vault;
@@ -187,6 +189,28 @@ test('the warnings-refresh job still calls Vercel when the database download its
   await db.exec("create or replace function public.refresh_warning_feeds(budget interval default interval '75 seconds') returns integer language plpgsql as $f$ begin raise exception 'broken'; end $f$")
   await db.exec("update public.warning_feeds set ok_at = now() - interval '1 hour'")
   assert.equal((await runJob()).length, 1)
+})
+
+// 18 December 2026, 10:30 to 13:43 UTC: the database's run was not broken, it was cancelled at the two-minute
+// statement limit (the Dutch feed, supabase/warnings-trim.test.js). "exception when others" does not catch a cancel,
+// so the command ended there, the call under it was never made, and no warning was refreshed. The job
+// warnings-refresh-site makes the same call three minutes later, in a command of its own.
+test('a run cancelled at the time limit ends the warnings-refresh command without its call; the job warnings-refresh-site still calls the site', async () => {
+  await db.exec("create or replace function public.refresh_warning_feeds(budget interval default interval '75 seconds') returns integer language plpgsql as $f$ begin raise exception sqlstate '57014' using message = 'canceling statement due to statement timeout'; end $f$")
+  await db.exec("update public.warning_feeds set ok_at = now() - interval '1 hour'")
+  await assert.rejects(runJob(), /statement timeout/)
+  assert.deepEqual((await db.query('select url from net.calls')).rows, [], 'the cancelled command made no call')
+
+  const site = (await db.query("select schedule, command from cron.jobs where name = 'warnings-refresh-site'")).rows[0]
+  assert.equal(site?.schedule, '3,18,33,48 * * * *', 'three minutes after each run of warnings-refresh: that run has ended or was cancelled at two')
+  const runSite = async () => { await db.exec('delete from net.calls'); await db.exec(site.command); return (await db.query('select url, key from net.calls')).rows }
+  assert.deepEqual(await runSite(), [{ url: 'https://metablend.app/api/warnings/refresh', key: 'k' }])
+  // the database's run went well and the site took what changed: nothing waits, nothing is late, no second call
+  await db.exec('update public.warning_feeds set ok_at = now(), processed_hash = hash')
+  assert.deepEqual(await runSite(), [])
+  // a changed feed the site has not taken yet is asked for too
+  await db.exec("update public.warning_feeds set processed_hash = 'older' where country = 'AT'")
+  assert.equal((await runSite()).length, 1)
 })
 
 test('cron.sql refuses to schedule the warnings job before the warnings SQL exists', async () => {

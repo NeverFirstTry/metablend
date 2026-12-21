@@ -26,6 +26,21 @@ Mountain weather changes fast and forecasts can be wrong. For mountain tours, al
 
 ### Internal: the store badges stand under the search field on the home page
 - The home page shows its two store badges in the hero, directly under the search field, in place of the spot above the footer: 48 px high on a phone, 56 px on a wider screen. Still one pair on the page; no new text. The footer keeps its text links to the stores.
+## 2026-12-15
+
+### Fixed: a place name goes to the town that is meant
+- A place asked by its name alone (the home-screen widgets, the alerts, a shared link, the compare view) went to the most populous town anywhere that carries the name in some language. "Baden" was South San Francisco, which was once called Baden; "Freistadt" was a town in Romania; "Valencia" was the one in Venezuela.
+- Now four things each count like ten times the people: the name is the town's own name and not one of its other names, the town lies in the area our own weather server covers (Europe and around the Mediterranean), the town lies in a country where the language of the request is spoken, and the town is a national capital. Baden is Baden near Vienna again, Freistadt is in Upper Austria, Valencia is in Spain, and Tripoli stays the capital of Libya.
+- Unchanged: a place picked from the suggestions or found by "My location" (those carry a position), and the big cities of the world, which keep their name against a small namesake in Europe (Lagos, Boston, Perth).
+- Not solved by a name alone: two towns of one name in one language area, like Neunkirchen in Austria and in Germany. Without a position the bigger one is shown, as before.
+
+### Update: official warnings were late on 18 December
+On 18 December the official warnings were not refreshed from 11:16 to 14:43 CET. This is fixed, and the warnings are up to date again.
+
+### Internal: official warnings keep refreshing when a country's feed grows very long
+- The cause on 18 December 2026 (10:16 to 13:43 UTC): the database's quarter-hourly download was cancelled at its two-minute limit, because trimming the Dutch feed, which had grown to 16,075 entries with five in force, took over 100 seconds alone. The cancel also ended the command before its call to the site, so the site did not download the feeds itself either.
+- The trim gathers the entries in an array now. Twice the entries take about twice the time; before, four times (16,000 entries in the test database: 2 seconds, before 69).
+- A second job asks the site three minutes after each quarter hour whenever a feed is waiting or late, whatever became of the database's run. It runs on production since 18 December, 13:48 UTC.
 
 ## 2026-12-14
 

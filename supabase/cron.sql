@@ -111,6 +111,26 @@ select cron.schedule(
   $job$
 );
 
+-- The same call to the site three minutes after each quarter hour, in a command of its own (owner, 2026-12-18).
+-- The job above is one command: when its first statement is cancelled at the two-minute statement limit, the
+-- call under it is never made ("exception when others" does not catch a cancel). On 18 December 2026 that
+-- happened from 10:30 to 13:43 UTC: the Dutch feed had grown to 16,075 entries, its trim alone took over 100
+-- seconds (warnings-trim.sql), and no warning was refreshed. Three minutes on, the run above has ended or was
+-- cancelled; when it went well and called the site itself, nothing is waiting or late and this asks for nothing.
+select cron.schedule(
+  'warnings-refresh-site',
+  '3,18,33,48 * * * *',
+  $job$
+  select net.http_get(
+    url := 'https://metablend.app/api/warnings/refresh',
+    headers := jsonb_build_object('x-calibrate-key',
+      (select decrypted_secret from vault.decrypted_secrets where name = 'calibrate_secret')),
+    timeout_milliseconds := 120000
+  ) where exists (select 1 from public.warning_feeds_pending)
+       or exists (select 1 from public.warning_feeds_behind);
+  $job$
+);
+
 -- WeatherAPI's terms cap how long its current conditions may be kept at 60 minutes (lib/retention.js). Its
 -- forecast rows go once they are 50 minutes old, checked every 5 minutes: none is older than 55 minutes, and
 -- with one check missed none is older than an hour. Plain SQL, no request to the site. The hourly station
