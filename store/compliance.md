@@ -17,15 +17,14 @@ Facts behind every answer:
   alert choices, briefing hour, planned peaks/dates/routes, language, unit, 14-day send log.
 - Weather feedback (opt-in): city, temperature, condition, date, the city's map coordinates.
 - Analytics: Plausible and Vercel Web Analytics (cookieless, aggregate page counts) and Vercel Speed Insights (anonymous load times). Plausible keeps the visitor's country, region and city with each visit, derived from the IP address, which it never stores (plausible.io/data-policy, read 2026-11-30). Vercel Web Analytics may store country, region and city with a page view ("Geolocation", vercel.com/docs/analytics/privacy-policy), Vercel Speed Insights the country (vercel.com/docs/speed-insights/privacy-policy; both read 2026-12-03). That is the approximate location used for analytics in both forms.
-- Android tester sign-up (opt-in form on /testers, reachable inside the app until both stores are live): e-mail address, optionally phone model and country; deleted when the closed test ends.
+- E-mail address: not collected. Nothing on the site or in the app takes one. "Send feedback", the support page and the legal pages open the visitor's own mail app with a `mailto:` link; the app sends nothing itself. The Android tester sign-up (a form on /testers with an e-mail field) ended with the launch on 17 December 2026 and its list is deleted; until 2026-12-18 both forms named the e-mail address for it.
 - Everything travels over HTTPS.
 
 ## App Store — App Privacy
 
 - **Do you or your third-party partners collect data from this app?** Yes.
 - **Data used to track you:** none.
-- **Data linked to you:**
-  - Contact Info → **Email Address** — purpose: App Functionality (the Android tester sign-up on /testers, only if you fill the form in; deleted when the closed test ends).
+- **Data linked to you:** none (under Contact Info, Email Address is unticked since 2026-12-18: the tester sign-up ended).
 - **Data not linked to you:**
   - Location → **Coarse Location** — purposes: App Functionality, Analytics (App Functionality: peak search near you and the town for "my location", rounded to ~5–10 km; Analytics: the country, region and city the analytics derive from the visitor's IP address). Filled in this way by the owner on 2026-11-30.
   - Identifiers → **Device ID** — purpose: App Functionality (push token, only when notifications are on).
@@ -52,18 +51,17 @@ Grow users → Store presence → Store settings.
 
 - **Delete data URL:** https://metablend.app/privacy (the section on your rights: write to info@metablend.app). Filled in by the owner on 2026-11-30.
 
-**Step 3 — Data types:** tick these six, nothing else (Precise location is no longer ticked since "my location" asks our own server with a rounded position; untick it in the form once that version is live).
+**Step 3 — Data types:** tick these five, nothing else (Precise location is no longer ticked since "my location" asks our own server with a rounded position; Personal info → Email address is no longer ticked since 2026-12-18, the tester sign-up ended).
 
 | Type | What it is | Purpose | Ephemeral |
 |---|---|---|---|
 | Location → Approximate location | Near you, peak search, the town for "my location" (~5–10 km); the home city of the push record; the country, region and city the analytics keep per visit | App functionality, Analytics | No |
-| Personal info → Email address | Android tester sign-up on /testers (optional form) | App functionality | No |
 | Device or other IDs | Push token | App functionality | No |
 | App activity → App interactions | Plausible and Vercel Web Analytics page counts | Analytics | No |
 | App activity → Other user-generated content | Weather feedback, planned hikes | App functionality | No |
 | App info and performance → Diagnostics | Speed Insights load times | Analytics | No |
 
-**Step 4 — For every type:** collected **yes**, shared **no**, optional **yes**, except App interactions and Diagnostics: optional **no** (required: the analytics run without a switch in the app; filled in this way by the owner on 2026-11-30). The e-mail address goes into our own tester list in Play Console (Google as the platform, not a third party); if the reviewer treats that as sharing, answer shared **yes — Google, to run the closed test**.
+**Step 4 — For every type:** collected **yes**, shared **no**, optional **yes**, except App interactions and Diagnostics: optional **no** (required: the analytics run without a switch in the app; filled in this way by the owner on 2026-11-30).
 
 Privacy policy: https://metablend.app/privacy
 
