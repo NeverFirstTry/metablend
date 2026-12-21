@@ -3,6 +3,13 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
+## 2026-12-22
+
+### Internal: the privacy notice says where the Discord server's transcripts and log are kept
+- In the notice's section on our Discord server, the transcript of a support ticket and the bot's log are now said to be kept "in a channel on Discord's servers that only we see" (before: "in a channel that only we see"), in all 13 languages. Both are messages in channels of the server, so Discord stores them; the sentence before says the bot runs on our own computer, which could be read as if they stayed there.
+- `docs/discord-server.md` records the source of the section's sentence on transfers to the USA: Discord's own privacy policy, its section, its version and the day it was read. The sentence itself is unchanged. The same page notes that the bot's 07:00 morning report names no member.
+- The sitemap gives /privacy the day of this change.
+
 ## 2026-12-21
 
 ### Update: a place name goes to the town that is meant
