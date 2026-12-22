@@ -9,7 +9,7 @@ export default function sitemap() {
   // Search engines learn to distrust lastModified when everything always
   // claims "just now" — only genuinely live pages carry the current time.
   const legalUpdated = new Date('2026-07-07')
-  const privacyUpdated = new Date('2026-12-22') // where the Discord server's transcripts and log are kept (the tester sign-up out and the first sentence: 21 December; routes, data security and Discord: 14 December)
+  const privacyUpdated = new Date('2026-12-28') // the rain radar and its provider out (where the Discord server's transcripts and log are kept: 22 December; the tester sign-up out and the first sentence: 21 December; routes, data security and Discord: 14 December)
   const termsUpdated = new Date('2026-12-28') // the list of sources without the rain radar's line (the disclaimer, all 13 languages: 5 November)
   const impressumUpdated = new Date('2026-11-05')
   // each language page names all the others (hreflang), here as in its own HTML

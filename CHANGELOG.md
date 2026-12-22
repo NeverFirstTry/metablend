@@ -3,6 +3,19 @@
 All notable changes to MetaBlend. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/). Dates are UTC.
 
+## 2026-12-28
+
+### Update: the rain radar is paused
+The rain radar map is gone from the Today tab for now. The source of its pictures no longer allows them in MetaBlend, so we had to take the map out. We are looking into a radar of our own. The rain outlook for the next two hours and the hourly chance of rain stay as they are.
+
+### Internal: the rain radar is off in the code and out of the texts
+- No source for the radar's picture is set (`RADAR_SOURCE` in `lib/radar.js`), so the Today tab has no radar fold and the browser is given no host to ask. The variable `NEXT_PUBLIC_RADAR` of the switch of 12 December is read no more. The map card, its legend, the picture's time and their texts stay for the next source.
+- Gone with it: the credit in the footer and on the More screen, the radar in the city pages' link, the line in the list on /terms, "rain radar" in the manifest, the search keywords and the feature list for search engines, and the provider's three hosts in the Content Security Policy.
+- The privacy notice names neither the radar nor its provider, in all 13 languages, the German first: the map tiles are for the heatmap and the route maps, the provider's item is gone, and the sentence on the legal basis names OpenStreetMap and OpenTopoMap.
+- The sitemap gives /privacy and /terms the day of this change. Google Play's descriptions lose the rain radar; the App Store's description and keywords keep it until the next version of the app, because they cannot change without one.
+- `docs/launch-checklist.md` records the provider's answer in its two passages.
+- Tests: `lib/radar-switch.test.js` (no source and no fold whatever the old variable says, no text that promises a radar, and a ban on the former provider's name and hosts over the tracked files), `lib/legal-pages.test.js` (the notice and the list on /terms in every language).
+
 ## 2026-12-22
 
 ### Internal: the privacy notice says where the Discord server's transcripts and log are kept
