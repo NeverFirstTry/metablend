@@ -120,7 +120,7 @@ const keyOf = ({ method, url, postData }) => { const u = new URL(url); return `$
 const byRoute = new Map()
 for (const [key, a] of Object.entries(recorded.answers)) { const route = key.split(/[? ]/, 2).join(' '); if (!byRoute.has(route)) byRoute.set(route, a) }
 const served = { exact: 0, route: 0, missing: new Set() }
-// requests the browser sends to other hosts (map tiles, the radar): counted, not answered
+// requests the browser sends to other hosts (map tiles): counted, not answered
 const outside = new Map()
 // what the Content Security Policy refused on the page being checked: a missing map or a dead button for
 // a visitor, and nobody hears of it (the policy has no report address)

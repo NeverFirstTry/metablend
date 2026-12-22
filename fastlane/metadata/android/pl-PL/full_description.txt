@@ -3,7 +3,7 @@
 Prognoza
 • Dziś, jutro i cały tydzień, godzina po godzinie
 • Jak bardzo zgodne są źródła
-• Najlepsza pora na dwór, radar opadów, UV, jakość powietrza i pyłki
+• Najlepsza pora na dwór, UV, jakość powietrza i pyłki
 
 Góry
 • Prognozy na szczytach na całym świecie: wiatr na górze, granica zamarzania, ryzyko burzy

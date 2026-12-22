@@ -3,7 +3,7 @@ Geen enkel weermodel zit elke dag goed. MetaBlend vergelijkt tot 20 weerbronnen 
 De verwachting
 • Vandaag, morgen en de week, uur voor uur
 • Hoe sterk de bronnen het eens zijn
-• Beste tijd buiten, regenradar, UV, luchtkwaliteit en pollen
+• Beste tijd buiten, UV, luchtkwaliteit en pollen
 
 Bergen
 • Topverwachtingen wereldwijd: wind, vriesgrens, onweerskans

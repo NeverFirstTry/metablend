@@ -3,7 +3,7 @@ Nenhum modelo meteorológico acerta todos os dias. O MetaBlend compara até 20 f
 A previsão
 • Hoje, amanhã e a semana, hora a hora
 • O quanto as fontes concordam
-• Melhor hora para sair, radar de chuva, UV, qualidade do ar e pólen
+• Melhor hora para sair, UV, qualidade do ar e pólen
 
 Montanhas
 • Previsões de cume no mundo todo: vento no topo, nível de congelamento, risco de tempestade

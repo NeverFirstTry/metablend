@@ -135,7 +135,6 @@ So after a deploy that changes the policy, walk this list in the real app
 **Anything that stays empty, grey or dead where it worked before: say so at once. The deploy is rolled back.**
 
 - [ ] The app opens on the forecast with its numbers; Today, Tomorrow and Week switch.
-- [ ] Today → Rain radar: the map shows streets and place names, and the rain layer loads. (Refused: a grey box, or a map without rain.)
 - [ ] Search box → type "Großglockner" → pick the summit: its forecast opens. A town from the suggestions opens too.
 - [ ] Mountains → Großglockner → Routes → open a route: the topographic map shows with the route's line, and the profile below it. (Refused: grey map tiles.)
 - [ ] Mountains → Import GPX → pick a file: it opens with map and profile and is listed under My routes.

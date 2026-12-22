@@ -3,7 +3,7 @@ Noben posamezen vremenski model ne zadene vsak dan. MetaBlend hkrati primerja do
 Napoved
 • Danes, jutri in ves teden, uro za uro
 • Kako zelo se viri strinjajo
-• Najboljši čas za ven, radar padavin, UV, kakovost zraka in cvetni prah
+• Najboljši čas za ven, UV, kakovost zraka in cvetni prah
 
 Gore
 • Napovedi za vrhove po vsem svetu: veter, ničta izoterma, nevarnost neviht

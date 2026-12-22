@@ -3,7 +3,7 @@
 Předpověď
 • Dnes, zítra a celý týden, hodinu po hodině
 • Jak moc se zdroje shodují
-• Nejlepší čas ven, srážkový radar, UV, kvalita ovzduší a pyl
+• Nejlepší čas ven, UV, kvalita ovzduší a pyl
 
 Hory
 • Předpovědi pro vrcholy po celém světě: vítr nahoře, nulová izoterma, riziko bouřek

@@ -60,7 +60,6 @@ export default function RootLayout({ children }) {
                 'Self-learning per-city forecast (MetaBlend Local)',
                 'Live weather source accuracy leaderboard',
                 '7-day consensus forecast',
-                'Live rain radar',
                 'UV index, air quality and pollen',
                 'Travel planner from 10 years of climate data',
               ],

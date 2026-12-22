@@ -3,7 +3,7 @@ Kein einzelnes Wettermodell liegt jeden Tag richtig. MetaBlend vergleicht bis zu
 Die Vorhersage
 • Heute, morgen und die Woche, Stunde für Stunde
 • Wie einig sich die Quellen sind
-• Beste Zeit draußen, Regenradar, UV, Luftqualität und Pollen
+• Beste Zeit draußen, UV, Luftqualität und Pollen
 
 Berge
 • Gipfelprognosen weltweit: Wind oben, Nullgradgrenze, Gewitterrisiko

@@ -10,7 +10,8 @@ export default function sitemap() {
   // claims "just now" — only genuinely live pages carry the current time.
   const legalUpdated = new Date('2026-07-07')
   const privacyUpdated = new Date('2026-12-22') // where the Discord server's transcripts and log are kept (the tester sign-up out and the first sentence: 21 December; routes, data security and Discord: 14 December)
-  const termsUpdated = new Date('2026-11-05') // + disclaimer, all 13 languages
+  const termsUpdated = new Date('2026-12-28') // the list of sources without the rain radar's line (the disclaimer, all 13 languages: 5 November)
+  const impressumUpdated = new Date('2026-11-05')
   // each language page names all the others (hreflang), here as in its own HTML
   const languages = Object.fromEntries(Object.entries(landingAlternates('en').languages).map(([tag, path]) => [tag, `${BASE}${path}`]))
   return [
@@ -22,7 +23,7 @@ export default function sitemap() {
     { url: `${BASE}/heatmap`, lastModified: now, changeFrequency: 'weekly', priority: 0.5 },
     { url: `${BASE}/privacy`, lastModified: privacyUpdated, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${BASE}/terms`, lastModified: termsUpdated, changeFrequency: 'yearly', priority: 0.3 },
-    { url: `${BASE}/impressum`, lastModified: termsUpdated, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${BASE}/impressum`, lastModified: impressumUpdated, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${BASE}/support`, lastModified: new Date('2026-11-09'), changeFrequency: 'yearly', priority: 0.3 },
     { url: `${BASE}/press`, lastModified: new Date('2026-11-11'), changeFrequency: 'monthly', priority: 0.3 },
     { url: `${BASE}/aviation`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },

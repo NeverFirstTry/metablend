@@ -3,7 +3,7 @@ Aucun modèle météo n’a raison tous les jours. MetaBlend compare jusqu’à 
 La prévision
 • Aujourd’hui, demain et la semaine, heure par heure
 • À quel point les sources sont d’accord
-• Meilleur moment pour sortir, radar de pluie, UV, qualité de l’air et pollen
+• Meilleur moment pour sortir, UV, qualité de l’air et pollen
 
 Montagnes
 • Prévisions au sommet dans le monde entier : vent, isotherme 0 °C, risque d’orage

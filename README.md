@@ -22,7 +22,7 @@ The short version is on the start page, under ["What is consensus forecasting?"]
 
 * **Now and ahead:** current conditions, then Today, Tomorrow and the Week, each opening with a one-sentence answer, with an hourly chart and hour by hour.
 * **Agreement in plain sight:** how far the sources agree, and which ones have been right most often where you are.
-* **Rain:** rain in the next two hours and a live rain radar.
+* **Rain:** rain in the next two hours.
 * **Official weather warnings** from Europe's national weather services.
 * **UV index, air quality and pollen**, and the best time to be outside today and tomorrow.
 * **Mountain weather:** summit forecasts with wind on top, freezing level, thunderstorm risk and the favourable window to be on the summit, plus avalanche danger levels from Europe's avalanche warning services.
@@ -63,7 +63,6 @@ Weather and map data come from these providers, under their own licences. The sa
 * [NOAA](https://www.weather.gov) (NWS and Aviation Weather METARs, US public domain)
 * [Bright Sky / DWD](https://brightsky.dev) (CC BY 4.0; Datenbasis: Deutscher Wetterdienst, eigene Bearbeitung: mit anderen Quellen gemittelt)
 * [SMHI](https://opendata.smhi.se) (CC BY 4.0): blended with other sources, so changed from the original
-* Radar: [Weather data by RainViewer](https://www.rainviewer.com/), the rain radar map
 * Source: [Meteostat](https://meteostat.net), Deutscher Wetterdienst (CC BY 4.0): reference measurements for scoring the sources
 * [OurAirports](https://ourairports.com) (public domain): airport and runway data on the Aviation pages
 * © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL): maps, routes, and the summits and huts in the hiking search (how our copy of them is made: [scripts/places](scripts/places))
@@ -81,7 +80,7 @@ Weather data remains the property of its respective providers and is used under 
 * **[Vercel](https://vercel.com)**: hosting and CDN caching
 * **[Capacitor](https://capacitorjs.com) 8**: the iPhone and Android apps, with native widgets and push notifications
 * **[Tailwind CSS](https://tailwindcss.com) 4**
-* **[Leaflet](https://leafletjs.com)**, self-hosted, with OpenStreetMap and OpenTopoMap: the radar and route maps
+* **[Leaflet](https://leafletjs.com)**, self-hosted, with OpenStreetMap and OpenTopoMap: the heatmap and route maps
 * **Node's built-in test runner** and ESLint; GitHub Actions checks the phone layout after every deploy
 
 ## Local development

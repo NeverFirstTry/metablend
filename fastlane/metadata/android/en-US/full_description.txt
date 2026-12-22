@@ -3,7 +3,7 @@ No single weather model gets every day right. MetaBlend compares up to 20 weathe
 The forecast
 • Today, tomorrow and the week, hour by hour
 • How strongly the sources agree
-• Best time out, rain radar, UV, air quality and pollen
+• Best time out, UV, air quality and pollen
 
 Mountains
 • Summit forecasts worldwide: wind on top, freezing level, storm risk

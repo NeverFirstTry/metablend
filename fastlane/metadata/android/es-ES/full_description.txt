@@ -3,7 +3,7 @@ Ningún modelo meteorológico acierta todos los días. MetaBlend compara hasta 2
 La previsión
 • Hoy, mañana y la semana, hora a hora
 • Cuánto coinciden las fuentes
-• Mejor momento para salir, radar de lluvia, UV, calidad del aire y polen
+• Mejor momento para salir, UV, calidad del aire y polen
 
 Montañas
 • Previsiones en la cumbre en todo el mundo: viento arriba, isoterma de 0 °C, riesgo de tormenta

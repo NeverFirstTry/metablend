@@ -4,13 +4,15 @@ import { useEffect, useRef, useState } from 'react'
 import { CloudRain } from 'lucide-react'
 import { loadLeaflet, OSM_TILES } from '@/lib/leaflet'
 import { useLang } from '@/lib/useLang'
-import { radarLegend, radarTime } from '@/lib/radar'
+import { t } from '@/lib/i18n'
+import { radarLegend, radarTime, RADAR_SOURCE } from '@/lib/radar'
 
-// RainViewer radar laid over an OpenStreetMap base. `bare` drops the card
+// The radar's picture laid over an OpenStreetMap base. `bare` drops the card
 // chrome for use inside a Fold, which already provides title and border.
-// The map is drawn in the theme (UX review D1): no Leaflet credit box (the line under the map credits RainViewer
-// and OpenStreetMap once), the theme's zoom buttons (globals.css), a plain dot for the place. The picture says
-// from when it is and what its colours mean (D2).
+// The map is drawn in the theme (UX review D1): no Leaflet credit box (the line under the map credits the radar's
+// source and OpenStreetMap once), the theme's zoom buttons (globals.css), a plain dot for the place. The picture
+// says from when it is and what its colours mean (D2). The picture comes from the source set in lib/radar.js;
+// while none is set the Today tab does not show this card (radarOn), and drawn anyway it is the map without rain.
 export default function RainRadar({ lat, lon, title = 'Rain Radar', bare = false }) {
   const containerRef = useRef(null)
   const mapRef = useRef(null)
@@ -43,19 +45,14 @@ export default function RainRadar({ lat, lon, title = 'Rain Radar', bare = false
         mapRef.current.setView([lat, lon], 7)
       }
 
-      // grab the most recent radar frame and drop it on top
+      // the source's newest picture, dropped on top
       try {
-        const res = await fetch('https://api.rainviewer.com/public/weather-maps.json')
-        const data = await res.json()
-        const frames = data.radar?.past ?? []
-        const last = frames[frames.length - 1]
-        if (last && mapRef.current) {
-          const host = data.host ?? 'https://tilecache.rainviewer.com'
-          const tileUrl = `${host}${last.path}/256/{z}/{x}/{y}/2/1_1.png`
+        const frame = await RADAR_SOURCE?.latest()
+        if (frame && mapRef.current) {
           if (radarLayerRef.current) mapRef.current.removeLayer(radarLayerRef.current)
-          radarLayerRef.current = L.tileLayer(tileUrl, { opacity: 0.6, zIndex: 10 })
+          radarLayerRef.current = L.tileLayer(frame.tiles, { opacity: 0.6, zIndex: 10 })
           radarLayerRef.current.addTo(mapRef.current)
-          if (!cancelled) setFrameAt(last.time)
+          if (!cancelled) setFrameAt(frame.time)
         }
       } catch {} // no radar is fine, the map still shows
 
@@ -83,7 +80,7 @@ export default function RainRadar({ lat, lon, title = 'Rain Radar', bare = false
         {radarLegend(lang).map(x => <span key={x.color} className="inline-flex items-center gap-1.5"><span aria-hidden className="inline-block w-3 h-3 rounded-sm" style={{ background: x.color, opacity: 0.6 }} />{x.label}</span>)}
       </div>
       <div className="text-zinc-500 text-xs mt-3">
-        Radar: <a href="https://www.rainviewer.com/" target="_blank" rel="noopener noreferrer" className="underline decoration-dotted underline-offset-2">Weather data by RainViewer</a> · Map: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="underline decoration-dotted underline-offset-2">© OpenStreetMap contributors</a>
+        {RADAR_SOURCE && <>{t(lang, 'creditRadar')}: <a href={RADAR_SOURCE.credit[1]} target="_blank" rel="noopener noreferrer" className="underline decoration-dotted underline-offset-2">{RADAR_SOURCE.credit[0]}</a> · </>}Map: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="underline decoration-dotted underline-offset-2">© OpenStreetMap contributors</a>
       </div>
     </>
   )

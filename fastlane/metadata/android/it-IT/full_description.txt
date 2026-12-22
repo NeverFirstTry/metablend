@@ -3,7 +3,7 @@ Nessun modello meteo ci azzecca ogni giorno. MetaBlend confronta fino a 20 fonti
 La previsione
 • Oggi, domani e la settimana, ora per ora
 • Quanto le fonti sono d’accordo
-• Momento migliore per uscire, radar pioggia, UV, qualità dell’aria e pollini
+• Momento migliore per uscire, UV, qualità dell’aria e pollini
 
 Montagne
 • Previsioni in vetta in tutto il mondo: vento in cima, zero termico, rischio temporali
