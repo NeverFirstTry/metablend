@@ -8,6 +8,9 @@ All notable changes to MetaBlend. Format loosely follows
 ### Update: the rain radar is paused
 The rain radar map is gone from the Today tab for now. The source of its pictures no longer allows them in MetaBlend, so we had to take the map out. We are looking into a radar of our own. The rain outlook for the next two hours and the hourly chance of rain stay as they are.
 
+### Update: avalanche levels for Hochschwab, Ötscher and their neighbours
+The warning services now split some avalanche regions into smaller ones: nine in Styria and Lower Austria and one in the Polish Tatras. There MetaBlend showed no avalanche level. It now shows the highest level of the smaller regions, on the summit's page and in the alerts for planned hikes.
+
 ### Internal: the rain radar is off in the code and out of the texts
 - No source for the radar's picture is set (`RADAR_SOURCE` in `lib/radar.js`), so the Today tab has no radar fold and the browser is given no host to ask. The variable `NEXT_PUBLIC_RADAR` of the switch of 12 December is read no more. The map card, its legend, the picture's time and their texts stay for the next source.
 - Gone with it: the credit in the footer and on the More screen, the radar in the city pages' link, the line in the list on /terms, "rain radar" in the manifest, the search keywords and the feature list for search engines, and the provider's three hosts in the Content Security Policy.
